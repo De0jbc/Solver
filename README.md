@@ -214,6 +214,17 @@ tested against a live OpenAI account** in this project build.
 headers and are not suitable for real enterprise authentication. Do not
 expose this server to a public network or use real business data.
 
+## Deploying to Render
+
+The root `render.yaml` defines a free Python web service. In Render, create a
+new Blueprint from this GitHub repository and deploy the `europe-supply-solver`
+service. It installs `backend/requirements.txt`, serves the FastAPI app, and
+uses `/health` for health checks. The demo uses local SQLite and in-memory
+workbench state; these are not durable across service restarts on the free
+instance. Ollama runs on the developer's machine and is not available to the
+hosted service by default. This prototype's demo approval roles are not
+production authentication.
+
 ## Optional React development with Node.js
 
 1. In a VS Code terminal:
