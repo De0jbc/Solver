@@ -11,3 +11,9 @@ services:
         value: 3.11.9
       - key: CORS_ORIGINS
         value: https://de0jbc.github.io
+      - key: AI_PROVIDER
+        value: openai
+      - key: OPENAI_MODEL
+        value: gpt-5-mini
+      - key: OPENAI_API_KEY
+        sync: false

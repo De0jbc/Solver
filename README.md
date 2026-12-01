@@ -25,7 +25,7 @@ The original React code remains in `frontend/` for further React development.
 
 The local UI includes scenario data maintenance, versioning, what-if planning,
 six real solver stages with measured timings, Europe CSV downloads, the
-interactive Ollama/offline AI decision workbench, Before/After comparisons, per-market flow
+interactive OpenAI/Ollama/offline AI decision workbench, Before/After comparisons, per-market flow
 tables and approval/mock publication. No `npm install` is needed.
 
 ### Solver-ready demand stress-test scenarios
@@ -54,16 +54,18 @@ python -m pytest -q test_stress_scenarios.py
 ### AI Supply Planner: interactive decision workbench
 
 Both the React screen and the Python-only dashboard now show structured,
-editable recommendation cards. Local Ollama uses a Pydantic JSON schema through
-its `format` parameter. The backend checks every action against real plants,
+editable recommendation cards. OpenAI and local Ollama use a strict JSON
+schema. The backend checks every action against real plants,
 DCs, SKUs, components, existing routes and the planning horizon. Unsupported
 features are explicitly marked **not implemented**. AI input proposals are
 unverified hypotheses; impact KPIs remain empty until HiGHS executes.
 
-1. Open **AI Planner**, choose **Ollama local** or **Offline deterministic**,
-   enter a planning objective, and generate options. The React planner uses the
-   original loaded baseline; the Python-only planner captures a baseline when
-   generating options and labels its snapshot.
+1. Open **AI Planner**, choose **Automatic**, **OpenAI**, **Ollama local**, or
+   **Offline deterministic**, enter a planning objective, and generate options.
+   Automatic uses OpenAI when `AI_PROVIDER=openai` or an OpenAI key is set;
+   otherwise it uses local Ollama. The React planner uses the original loaded
+   baseline; the Python-only planner captures a baseline when generating
+   options and labels its snapshot.
 2. Select cards or use **Add to scenario**. Edit parameters, remove actions and
    reorder the composition. Plant shutdown is a capacity factor of zero.
 3. Choose **Independent comparison** to evaluate each option against the same
@@ -79,15 +81,21 @@ unverified hypotheses; impact KPIs remain empty until HiGHS executes.
    baseline. Editing the composition invalidates its validation and confirmation.
 6. **Generate AI Report** uses the saved execution ID and case ID. It does not
    rerun edited inputs. Numeric findings are rendered deterministically from
-   stored solver evidence; optional local AI adds qualitative interpretation.
+   stored solver evidence; OpenAI or local AI can add model-written commentary.
    Download the report as Markdown.
 
-Install Ollama separately from https://ollama.com/download, run
+For local development, install Ollama separately from https://ollama.com/download, run
 `ollama pull llama3.2`, then start the server normally with `python app.py`.
 To choose another installed local model, set `$env:OLLAMA_MODEL = "model:tag"`
-before starting Python. No OpenAI key is required for this workbench. If Ollama
-is unavailable or its structured response is invalid, the UI identifies the
-fallback and returns deterministic templates grounded in the loaded network.
+before starting Python. To use OpenAI locally, set `OPENAI_API_KEY` in the
+server environment; optional `OPENAI_MODEL` selects the model (default
+`gpt-5-mini`). For Render, add `OPENAI_API_KEY` under the service's Environment
+settings as a secret; `render.yaml` sets `AI_PROVIDER=openai`. The OpenAI
+analytics page is not an API key page—create a key at
+https://platform.openai.com/api-keys. API usage may incur charges. If a
+provider is unavailable or returns invalid structured output, the UI labels
+the fallback and returns deterministic templates grounded in the loaded
+network.
 The older `/agent/chat` endpoint remains available for API compatibility.
 
 Workbench API:
@@ -222,8 +230,11 @@ service. It installs `backend/requirements.txt`, serves the FastAPI app, and
 uses `/health` for health checks. The demo uses local SQLite and in-memory
 workbench state; these are not durable across service restarts on the free
 instance. Ollama runs on the developer's machine and is not available to the
-hosted service by default. This prototype's demo approval roles are not
-production authentication.
+hosted service by default. The Blueprint selects OpenAI for the planner; add
+`OPENAI_API_KEY` as a secret in the Render service's Environment settings.
+Create the key at https://platform.openai.com/api-keys; the analytics URL is
+not a key. OpenAI API usage may incur charges. This prototype's demo approval
+roles are not production authentication.
 
 ## Publish the React app to GitHub Pages
 

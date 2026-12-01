@@ -1,6 +1,7 @@
 """Planner regressions: mocked Ollama, strict validation and real HiGHS execution."""
 from copy import deepcopy
 import json
+from types import SimpleNamespace
 import pytest
 from fastapi.testclient import TestClient
 import app as app_module
@@ -199,6 +200,38 @@ def test_ollama_structured_format_and_invalid_entity(monkeypatch,baseline):
     assert card["validation_status"] == "invalid"
     assert card["validation_errors"]
     assert card["estimated_impact"] is None
+
+
+def test_auto_provider_uses_openai_structured_output_when_configured(monkeypatch,baseline):
+    calls = []
+
+    class FakeResponses:
+        def create(self, **kwargs):
+            calls.append(kwargs)
+            bundle = planner_workbench._offline_bundle('Improve service', baseline)
+            return SimpleNamespace(output_text=bundle.model_dump_json())
+
+    monkeypatch.setenv('AI_PROVIDER', 'openai')
+    monkeypatch.setenv('OPENAI_API_KEY', 'test-key-not-used')
+    monkeypatch.setattr('openai.OpenAI', lambda **kwargs: SimpleNamespace(responses=FakeResponses()))
+    no_solve(monkeypatch)
+    response = client.post('/planner/recommendations', json={
+        'question': 'Suggest options to improve service', 'baseline': baseline})
+
+    assert response.status_code == 200, response.text
+    answer = response.json()
+    assert answer['mode'] == 'openai'
+    assert calls[0]['model'] == 'gpt-5-mini'
+    assert calls[0]['text']['format']['type'] == 'json_schema'
+    assert calls[0]['text']['format']['strict'] is True
+    schema = calls[0]['text']['format']['schema']
+    assert 'Action' not in schema['$defs']
+    assert 'const' not in json.dumps(schema)
+    assert 'oneOf' not in json.dumps(schema)
+    assert calls[0]['store'] is False
+    assert answer['recommendations']
+    assert all(item['estimated_impact'] is None for item in answer['recommendations'])
+
 
 @pytest.mark.parametrize("content",["plain text",'{"recommendations":[]}','{"planning_objective":"x","recommendations":[{"id":"x"}]}'])
 def test_malformed_ollama_output_has_labeled_fallback(monkeypatch,baseline,content):

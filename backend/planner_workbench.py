@@ -14,9 +14,11 @@ from time import monotonic
 from typing import Annotated, Literal
 from uuid import uuid4
 import json
+import os
 import re
 
 from fastapi import APIRouter, HTTPException
+from openai import OpenAIError
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError
 from decision_lab import OPTIONS, evaluate, modify
 from planning_report import create_report
@@ -123,7 +125,7 @@ class RecommendationBundle(StrictModel):
 class RecommendationRequest(StrictModel):
     question: str = Field(min_length=3, max_length=1200)
     baseline: dict | None = None
-    provider: Literal['ollama', 'offline'] = 'ollama'
+    provider: Literal['auto', 'openai', 'ollama', 'offline'] = 'auto'
     policy: Policy = 'balanced'
 
 
@@ -147,7 +149,7 @@ class SimulationRequest(SelectionRequest):
 
 class RunReportRequest(StrictModel):
     case_id: str = 'combined'
-    provider: Literal['ollama', 'offline'] = 'ollama'
+    provider: Literal['auto', 'openai', 'ollama', 'offline'] = 'auto'
     use_llm: bool = True
 
 
@@ -415,7 +417,27 @@ def _offline_bundle(question, base):
     return RecommendationBundle.model_validate({'planning_objective': question, 'recommendations': recommendations})
 
 
-def _generate(question, base):
+def _openai_schema(schema):
+    normalized = deepcopy(schema)
+    normalized.get('$defs', {}).pop('Action', None)
+
+    def convert(node):
+        if isinstance(node, dict):
+            const = node.pop('const', None)
+            if const is not None:
+                node['enum'] = [const]
+            node.pop('discriminator', None)
+            for value in node.values():
+                convert(value)
+        elif isinstance(node, list):
+            for value in node:
+                convert(value)
+
+    convert(normalized)
+    return normalized
+
+
+def _generate(question, base, provider='ollama'):
     # Keep the decoder schema strict while avoiding status metadata and repeated
     # schemas in the language-model context. Small local models are sensitive to
     # both prompt size and verbose output on CPU-only installations.
@@ -506,13 +528,41 @@ def _generate(question, base):
         'ABC classification and manufacturing eligibility changes. Such options use supported=false, actions=[]. '
         'For windowed actions use integer weeks within the network horizon. '
         'Supported actions and required fields: ' + json.dumps({key: list(value) for key, value in OPTIONS.items()}))
+    user_input = json.dumps({'question': question, 'network': network}, separators=(',', ':'))
+    if provider == 'openai':
+        import os
+        from openai import OpenAI
+
+        if not os.getenv('OPENAI_API_KEY'):
+            raise ValueError('OPENAI_API_KEY is not configured')
+        response = OpenAI(timeout=60, max_retries=1).responses.create(
+            model=os.getenv('OPENAI_MODEL', 'gpt-5-mini'),
+            instructions=instruction,
+            input=user_input,
+            text={'format': {'type': 'json_schema', 'name': 'planning_recommendations',
+                             'strict': True, 'schema': _openai_schema(schema)}},
+            max_output_tokens=4000,
+            store=False,
+        )
+        return RecommendationBundle.model_validate_json(response.output_text)
+
     payload = {'model': ollama_agent.model_name(),
                'messages': [{'role': 'system', 'content': instruction},
-                            {'role': 'user', 'content': json.dumps({'question': question, 'network': network}, separators=(',', ':'))}],
+                            {'role': 'user', 'content': user_input}],
                'format': schema, 'stream': False,
                'options': {'temperature': 0, 'num_predict': 1800}}
     response = ollama_agent._request('/api/chat', payload, timeout=120)
     return RecommendationBundle.model_validate_json(response['message']['content'])
+
+
+def _resolve_provider(requested):
+    if requested != 'auto':
+        return requested
+    configured = os.getenv('AI_PROVIDER', '').strip().lower()
+    if configured in {'openai', 'ollama', 'offline'}:
+        return configured
+    return 'openai' if os.getenv('OPENAI_API_KEY') else 'ollama'
+
 
 def _cards(bundle, source):
     cards = []
@@ -588,15 +638,17 @@ def create_router(default_base, validate_scenario):
     @router.post('/recommendations')
     def recommendations(req: RecommendationRequest):
         source = _source(req.baseline, default_base, validate_scenario)
+        provider = _resolve_provider(req.provider)
         mode, notice = 'offline', 'Deterministic planning templates; all impacts remain unverified.'
-        if req.provider == 'ollama':
+        if provider in {'openai', 'ollama'}:
             try:
-                bundle = _generate(req.question, source)
-                mode, notice = 'ollama', 'Local Ollama structured output; validated hypotheses await human selection and simulation.'
-            except (OSError, ValueError, KeyError, TypeError, TimeoutError) as exc:
+                bundle = _generate(req.question, source, provider=provider)
+                mode = provider
+                notice = f'{provider.title()} structured output; validated hypotheses await human selection and simulation.'
+            except (OpenAIError, OSError, ValueError, KeyError, TypeError, TimeoutError, ImportError) as exc:
                 bundle = _offline_bundle(req.question, source)
                 mode = 'offline_fallback'
-                notice = f'Ollama unavailable or invalid structured output ({type(exc).__name__}); deterministic templates returned.'
+                notice = f'{provider.title()} unavailable or invalid structured output ({type(exc).__name__}); deterministic templates returned.'
         else:
             bundle = _offline_bundle(req.question, source)
         return {'request_id': 'REQ-' + uuid4().hex[:12], 'planning_objective': bundle.planning_objective,
@@ -652,9 +704,14 @@ def create_router(default_base, validate_scenario):
             raise HTTPException(404, 'Case not found in the executed run')
         if case['status'] != 'optimal':
             raise HTTPException(409, 'A failed scenario has no feasible final result to report')
-        result = create_report(case['assessment'], use_llm=False, provider='offline')
-        result['notice'] = 'Measured report from stored solver evidence; no solver rerun.'
-        if req.use_llm and req.provider == 'ollama':
+        provider = _resolve_provider(req.provider)
+        if req.use_llm and provider == 'openai':
+            result = create_report(case['assessment'], use_llm=True, provider='openai')
+            result['notice'] += ' Report is generated from stored solver evidence; no solver rerun.'
+        else:
+            result = create_report(case['assessment'], use_llm=False, provider='offline')
+            result['notice'] = 'Measured report from stored solver evidence; no solver rerun.'
+        if req.use_llm and provider == 'ollama':
             try:
                 message = ollama_agent.chat([{'role': 'system', 'content':
                     'Write a short qualitative interpretation of the supplied synthetic solver evidence. '
@@ -676,9 +733,5 @@ def create_router(default_base, validate_scenario):
         return result
 
     return router
-
-
-
-
 
 
