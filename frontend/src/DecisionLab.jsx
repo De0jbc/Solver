@@ -26,7 +26,7 @@ export default function DecisionLab({base,call,onScenarioReady}){
  const[decisions,setDecisions]=useState([]),[policy,setPolicy]=useState('balanced');
  const[assessment,setAssessment]=useState(null),[report,setReport]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState('');
  const[useLLM,setUseLLM]=useState(true);
- const[provider,setProvider]=useState('ollama');
+ const[provider,setProvider]=useState('auto');
  if(!base)return null;
  const set=(index,key,value)=>setDecisions(all=>all.map((item,i)=>i===index?{...item,[key]:value}:item));
  function add(){if(decisions.length>=8)return;setDecisions([...decisions,defaultDecision('plant_capacity',base)]);setAssessment(null)}
@@ -53,7 +53,7 @@ export default function DecisionLab({base,call,onScenarioReady}){
  <div className="decision-list">{decisions.map((d,index)=>{const selected=OPTIONS.find(o=>o[0]===d.type);return <div className="decision-card" key={index}><div className="decision-header"><strong>Step {index+1}</strong><select value={d.type} onChange={e=>setDecisions(all=>all.map((item,i)=>i===index?defaultDecision(e.target.value,base):item))}>{OPTIONS.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select><button className="outline tiny" onClick={()=>setDecisions(all=>all.filter((_,i)=>i!==index))}>Remove</button></div><div className="decision-fields">{selected.slice(2).map(key=>field(index,d,key))}</div></div>})}</div>
  {error&&<p className="alert">{error}</p>}
  {assessment&&<><h3>Incremental plan evaluation</h3><div className="lab-results">{assessment.steps.map(step=><article key={step.index} className="lab-step"><span>STEP {step.index}</span><strong>{step.label}</strong><div>Fill rate <b>{step.result.fill_rate}%</b></div><div>Shortage <b>{step.result.shortage.toLocaleString()}</b></div><div>Physical cost <b>€{step.result.physical_cost_eur.toLocaleString()}</b></div>{step.delta_from_previous&&<small>Service delta: {step.delta_from_previous.fill_rate>=0?'+':''}{step.delta_from_previous.fill_rate} pp</small>}</article>)}</div><p className="footnote">{assessment.warning}</p></>}
- <div className="report-tools"><label>Report writer<select value={provider} onChange={e=>setProvider(e.target.value)}><option value="ollama">Local Ollama</option><option value="openai">OpenAI cloud</option><option value="offline">Deterministic offline</option></select></label><label className="check"><input type="checkbox" checked={useLLM} onChange={e=>setUseLLM(e.target.checked)}/> Enable LLM writing</label><button onClick={generateReport} disabled={busy}>Generate planning report</button>{report&&<button className="outline" onClick={download}>Download Markdown report</button>}</div>
+ <div className="report-tools"><label>Report writer<select value={provider} onChange={e=>setProvider(e.target.value)}><option value="auto">Automatic · OpenAI on Render, Ollama locally</option><option value="ollama">Local Ollama</option><option value="openai">OpenAI cloud</option><option value="offline">Deterministic offline</option></select></label><label className="check"><input type="checkbox" checked={useLLM} onChange={e=>setUseLLM(e.target.checked)}/> Enable LLM writing</label><button onClick={generateReport} disabled={busy}>Generate planning report</button>{report&&<button className="outline" onClick={download}>Download Markdown report</button>}</div>
  {report&&<div className="report-preview"><div className="report-meta">{report.mode} report · {report.notice}</div><pre>{report.report}</pre></div>}
  </section>
 }
