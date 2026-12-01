@@ -4,6 +4,7 @@ from copy import deepcopy
 from datetime import datetime,timezone
 from pathlib import Path
 import csv,io,json,sqlite3,uuid
+import os
 from fastapi import FastAPI,HTTPException,Header
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -20,7 +21,9 @@ ROOT=Path(__file__).resolve().parent.parent
 DB=ROOT/'data'/'plans.db'
 DB.parent.mkdir(exist_ok=True)
 app=FastAPI(title='European Supply Solver MVP',version='0.2')
-app.add_middleware(CORSMiddleware,allow_origins=['http://localhost:5173','http://127.0.0.1:5173'],allow_methods=['*'],allow_headers=['*'])
+cors_origins=['http://localhost:5173','http://127.0.0.1:5173']
+cors_origins.extend(origin.strip() for origin in os.getenv('CORS_ORIGINS','').split(',') if origin.strip())
+app.add_middleware(CORSMiddleware,allow_origins=cors_origins,allow_methods=['*'],allow_headers=['*'])
 BASE=generate()
 ENTERPRISE=ROOT/'data'/'enterprise_europe'
 STATIC=Path(__file__).resolve().parent/'static'

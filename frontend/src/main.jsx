@@ -8,9 +8,9 @@ import DecisionLab from './DecisionLab.jsx';
 import AIPlanner from './AIPlanner.jsx';
 import CSVUpload from './CSVUpload.jsx';
 import FmcgDataset from './FmcgDataset.jsx';
+import {API_BASE} from './api.js';
 import './style.css';
-const API='http://127.0.0.1:8000';
-async function call(path,opts){const r=await fetch(API+path,{headers:{'Content-Type':'application/json',...(opts?.headers||{})},...opts});const data=await r.json();if(!r.ok)throw new Error(typeof data.detail==='string'?data.detail:data.detail?JSON.stringify(data.detail):r.statusText);return data;}
+async function call(path,opts){const r=await fetch(API_BASE+path,{headers:{'Content-Type':'application/json',...(opts?.headers||{})},...opts});const data=await r.json();if(!r.ok)throw new Error(typeof data.detail==='string'?data.detail:data.detail?JSON.stringify(data.detail):r.statusText);return data;}
 function App(){
  const[base,setBase]=useState(null),[original,setOriginal]=useState(null),[baselineResult,setBaselineResult]=useState(null),[result,setResult]=useState(null),[comparison,setComparison]=useState([]),[policy,setPolicy]=useState('balanced');
  const[plant,setPlant]=useState('PLANT_ES'),[outage,setOutage]=useState(false),[loading,setLoading]=useState(false),[error,setError]=useState('');

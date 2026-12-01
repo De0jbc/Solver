@@ -225,6 +225,26 @@ instance. Ollama runs on the developer's machine and is not available to the
 hosted service by default. This prototype's demo approval roles are not
 production authentication.
 
+## Publish the React app to GitHub Pages
+
+The **Publish React to GitHub Pages** workflow builds the `frontend/` app and
+deploys it under the `/Solver/` project path.
+
+1. In GitHub, open **Settings → Pages** and set **Source** to **GitHub Actions**.
+2. Under **Settings → Secrets and variables → Actions → Variables**, add
+   `RENDER_API_URL` with the HTTPS base URL of the deployed Render service,
+   for example `https://europe-supply-solver.onrender.com` (no path).
+3. Ensure the Render service has `CORS_ORIGINS` set to
+   `https://de0jbc.github.io`. The root `render.yaml` sets this for Blueprint
+   deployments.
+4. Open **Actions → Publish React to GitHub Pages → Run workflow**.
+5. After deployment completes, open
+   `https://de0jbc.github.io/Solver/`.
+
+`RENDER_API_URL` is public build configuration, not a secret. The workflow
+fails clearly if the variable is missing. Deployment is manual; run the
+workflow again after frontend changes.
+
 ## Optional React development with Node.js
 
 1. In a VS Code terminal:
