@@ -1,0 +1,26 @@
+{
+  "seed": 20261130,
+  "periods": 4,
+  "source": "fully synthetic assumptions; no operational or company data",
+  "dataset_type": "solver-ready demand stress tests",
+  "solver_input": "compact JSON scenario format",
+  "supply_changed": false,
+  "scenarios": [
+    {
+      "demand_multiplier": 1,
+      "file": "baseline.json"
+    },
+    {
+      "demand_multiplier": 2,
+      "file": "demand_2x.json"
+    },
+    {
+      "demand_multiplier": 5,
+      "file": "demand_5x.json"
+    },
+    {
+      "demand_multiplier": 10,
+      "file": "demand_10x.json"
+    }
+  ]
+}

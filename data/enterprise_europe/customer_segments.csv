@@ -1,0 +1,3 @@
+segment_id,priority_weight,target_fill_rate
+KEY_ACCOUNT,4,0.98
+GENERAL_TRADE,1,0.93

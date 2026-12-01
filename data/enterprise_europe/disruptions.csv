@@ -1,0 +1,5 @@
+scenario_id,event_type,target_id,start_week,end_week,value,description
+PLANT_ES_OUTAGE,plant_capacity_multiplier,PLT001,12,14,0,Spanish factory outage three weeks
+SUMMER_DEMAND_SPIKE,market_demand_multiplier,MKT26,27,31,1.4,Summer demand +40 percent
+PORT_DISRUPTION,lane_capacity_multiplier,IN_00005,19,21,0.15,Inbound lane reduction
+HOLIDAY_TRANSPORT,lane_cost_multiplier,OUT_00009,48,52,1.8,Holiday freight cost shock

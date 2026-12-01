@@ -1,0 +1,16 @@
+{
+  "seed": 20261201,
+  "periods": 13,
+  "markets": 40,
+  "plants": 60,
+  "distribution_centers": 70,
+  "skus": 1000,
+  "segments": 2,
+  "weekly_demand_rows": 1040000,
+  "portfolio": "diversified",
+  "categories": 7,
+  "components": 24,
+  "source": "fully synthetic assumptions; no real company data",
+  "currency": "EUR synthetic normalized modeling currency",
+  "dataset_type": "enterprise stress-test fixture; not directly ingestible by compact demo solver"
+}

@@ -1,0 +1,343 @@
+# European Supply Chain Solver — VS Code project
+
+Runnable **reduced-scope** prototype connected to the Solution Design v2.2.
+The application is a functional demonstration, **not** the complete advanced
+MILP/enterprise product described in that document.
+
+## Quick start in Visual Studio Code (no npm, no Node.js)
+
+This version contains a **self-contained HTML/CSS/JavaScript control tower**
+served by FastAPI from `backend/static/index.html`. It mirrors the essential
+screens from the React project and requires no browser CDN or frontend build.
+The original React code remains in `frontend/` for further React development.
+
+1. Open the `europe_solver_vscode` folder in VS Code.
+2. Open a terminal and run:
+
+   ```powershell
+   cd backend
+   python -m pip install -r requirements.txt
+   python app.py
+   ```
+
+3. Open **http://localhost:8000** for the full local dashboard.
+4. Optional: **http://localhost:8000/docs** for REST API documentation.
+
+The local UI includes scenario data maintenance, versioning, what-if planning,
+six real solver stages with measured timings, Europe CSV downloads, the
+interactive Ollama/offline AI decision workbench, Before/After comparisons, per-market flow
+tables and approval/mock publication. No `npm install` is needed.
+
+### Solver-ready demand stress-test scenarios
+
+The default compact JSON scenario is intentionally supply-sufficient. To test
+shortages and visibly different solver KPIs, the separate
+`data/stress_test_scenarios/` folder contains a baseline and 2x, 5x and 10x
+demand variants. Supply and network capacity stay unchanged; only demand is
+multiplied. These JSON files can be passed directly to the compact solver.
+They do not overwrite `data/europe_synthetic.json` or the enterprise CSV
+fixtures. The enterprise CSV data gateway only stages CSV files and is not
+connected to the compact solver.
+
+Regenerate the files from the `backend/` directory:
+
+```powershell
+python generate_stress_scenarios.py
+```
+
+Run the focused checks from the same directory:
+
+```powershell
+python -m pytest -q test_stress_scenarios.py
+```
+
+### AI Supply Planner: interactive decision workbench
+
+Both the React screen and the Python-only dashboard now show structured,
+editable recommendation cards. Local Ollama uses a Pydantic JSON schema through
+its `format` parameter. The backend checks every action against real plants,
+DCs, SKUs, components, existing routes and the planning horizon. Unsupported
+features are explicitly marked **not implemented**. AI input proposals are
+unverified hypotheses; impact KPIs remain empty until HiGHS executes.
+
+1. Open **AI Planner**, choose **Ollama local** or **Offline deterministic**,
+   enter a planning objective, and generate options. The React planner uses the
+   original loaded baseline; the Python-only planner captures a baseline when
+   generating options and labels its snapshot.
+2. Select cards or use **Add to scenario**. Edit parameters, remove actions and
+   reorder the composition. Plant shutdown is a capacity factor of zero.
+3. Choose **Independent comparison** to evaluate each option against the same
+   baseline, or **Combined scenario** to apply actions in the chosen sequence.
+   There is a maximum of **eight underlying actions**, including multi-action
+   options. Multipliers compound and absolute values overwrite in sequence.
+4. **Validate Selection**, review the warnings, then explicitly confirm the
+   simulation. Selection and validation do not run the solver. Every completed
+   step has measured KPIs; infeasible steps retain previous feasible evidence
+   and display the solver failure without claiming a final solution.
+5. Compare saved simulations and select a successful result to show its
+   before/after network and KPIs. **Reset to Baseline** restores the input
+   baseline. Editing the composition invalidates its validation and confirmation.
+6. **Generate AI Report** uses the saved execution ID and case ID. It does not
+   rerun edited inputs. Numeric findings are rendered deterministically from
+   stored solver evidence; optional local AI adds qualitative interpretation.
+   Download the report as Markdown.
+
+Install Ollama separately from https://ollama.com/download, run
+`ollama pull llama3.2`, then start the server normally with `python app.py`.
+To choose another installed local model, set `$env:OLLAMA_MODEL = "model:tag"`
+before starting Python. No OpenAI key is required for this workbench. If Ollama
+is unavailable or its structured response is invalid, the UI identifies the
+fallback and returns deterministic templates grounded in the loaded network.
+The older `/agent/chat` endpoint remains available for API compatibility.
+
+Workbench API:
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /planner/capabilities` | Nine action schemas, limits and unsupported features |
+| `POST /planner/recommendations` | `{question, baseline?, provider, policy}`; no solver execution |
+| `POST /planner/validate` | `{baseline?, policy, mode, options, action_order?}`; input compatibility only |
+| `POST /planner/simulate` | Same selection plus `confirmed: true`; returns run ID and measured cases |
+| `POST /planner/runs/{run_id}/report` | `{case_id, provider, use_llm}`; report from stored results |
+
+An option has `{id, title, actions}`. `mode` is `independent` or `combined`.
+Action order entries use `OPTION_ID:zero_based_action_index` and must form an
+exact permutation of the selected actions. Simulation revalidates the request
+on the server, including the confirmation flag and action limit.
+
+Run evidence is kept in local process memory for **one hour**, with a maximum
+of **24 runs**, and is lost on backend restart. Simulations do not save, approve
+or publish operational plans. Safety stock is an end-of-horizon minimum;
+opening stock excludes acquisition cost, and plant capacity is a per-SKU bound
+in the current compact LP. Fill rate is quantity based rather than OTIF.
+
+Ollama structured-output contract:
+https://docs.ollama.com/capabilities/structured-outputs
+
+### New: Decision Lab, mathematical stages and CSV input gateway
+
+- **Decision Lab**: add up to eight sequential, independently solved planning
+  interventions. Nine bounded types are supported: plant capacity, labor,
+  component supply, inbound/outbound lane capacity and cost, market/SKU demand,
+  market priority, DC safety stock and opening inventory. The solver recomputes
+  KPIs after each intervention, and supports three objective profiles. Endpoint:
+  `POST /decision-lab`; discover parameter schemas at `GET /decision-options`.
+- **Planning report**: `POST /reports/scenario` produces an evidence-grounded
+  Markdown narrative describing before/after KPI changes and market effects.
+  An optional OpenAI Responses API writer runs only when the server has a key;
+  without one, the report generator uses a deterministic offline writer.
+  Reports are downloadable from both interfaces. Model-written commentary is
+  not validated operational advice.
+- **Mathematical execution screen**: six measured LP phases, mathematical
+  variable indexing, objective and key flow/resource constraints, model matrix
+  dimensions, objective value, status and cumulative timings. Measurements are
+  returned after the synchronous solve, not streamed live.
+- **16-file CSV Input Gateway**: `GET /datasets/schema` documents every
+  template, required columns and purpose. `POST /datasets/stage` accepts a JSON
+  batch of `{name, content}` CSV objects, validates recognized filenames,
+  headers and row width, and writes a unique *staging-only* batch under
+  `backend/staged_csv/` (200 MB aggregate limit). Both the Python-only interface
+  and React interface offer multiselect upload, feedback and template links.
+  This is *not* a complete ETL/integrity validation or integration with the
+  compact solver. Never upload confidential business data to this demo.
+- **Geographic network map (React)**: an illustrative Europe SVG with flows
+  before/after per market, weighted arcs, selectable topology view and route
+  explanations. Node locations use approximate **country centroids**: they are
+  not actual facilities, road routes or freight distances. The Python-only
+  UI retains textual flow comparisons and step details.
+
+### New: diversified European FMCG company with 1,000 SKUs
+
+The `data/enterprise_fmcg_1000/` directory contains **16 downloadable synthetic
+CSV input files** and a detailed `DATA_DICTIONARY.md` representing the planning
+complexity of a large European consumer-goods business with personal-care,
+home-care, food, ice-cream, nutrition, beauty and tea product families.
+
+| Dimension | Value |
+|---|---:|
+| SKUs | 1,000 |
+| European markets | 40 |
+| Manufacturing plants | 60 |
+| Distribution centers | 70 |
+| Components | 24 |
+| Planning horizon | 13 weeks |
+| Customer segments | 2 |
+| Demand CSV rows | 1,040,000 |
+
+The generator is deterministic (seed `20261201`); all values are fictional.
+The input schemas match the existing 16-file CSV gateway, so you can download,
+examine and stage the files through either the React or no-npm control tower.
+There is a separate API catalog: `GET /datasets/fmcg1000`, and individual CSVs
+can be downloaded at `/datasets/fmcg1000/{filename}`.
+
+To reproduce it locally from `backend/`:
+
+```bash
+python generate_enterprise_csv.py --out ../data/enterprise_fmcg_1000 --seed 20261201 --weeks 13 --skus 1000 --plants 60 --dcs 70 --portfolio diversified
+python test_fmcg1000_dataset.py
+```
+
+For a full year, choose a **different output directory** and use
+`--weeks 52`. This produces 4,160,000 weekly demand records and requires
+considerably more disk space. The current 13-week fixture keeps the complete
+VS Code ZIP manageable. No real Unilever products, commercial data, facility
+coordinates, pricing or performance metrics are included; it is *similar in
+diversified portfolio complexity*, not a representation of Unilever itself.
+
+**Critical boundary:** the existing interactive solver is still the compact
+40-market/2-SKU JSON LP demo. Neither the 1,000-SKU CSV fixture nor the original
+80-SKU CSV fixture is optimized end-to-end. The CSV gateway validates
+file names, headers and row widths only; it does not implement joins,
+referential integrity or a production-scale scenario converter. The separate
+`test_fmcg1000_dataset.py` verifies principal cross-file references in the
+generated sample.
+
+### Optional OpenAI Supply Planner
+
+The offline planner works without a key. To enable live LLM responses with
+bounded, read-only tool calling, set an API key **only on the Python server**.
+In Windows PowerShell, before launching `python app.py`:
+
+```powershell
+$env:OPENAI_API_KEY = "YOUR_API_KEY"
+$env:OPENAI_MODEL = "gpt-5-mini"
+python app.py
+```
+
+The model can call `get_network_overview`, `get_market_service` and
+`simulate_plant_outage`. All tool arguments are validated; no AI tool can
+approve, publish, edit the database or modify an ERP. Live OpenAI calls incur
+API usage charges. The live API path requires your own key and has **not been
+tested against a live OpenAI account** in this project build.
+
+**Security warning:** demonstration approval roles are passed in request
+headers and are not suitable for real enterprise authentication. Do not
+expose this server to a public network or use real business data.
+
+## Optional React development with Node.js
+
+1. In a VS Code terminal:
+
+   ```bash
+   cd backend
+   python -m venv .venv
+   # Windows PowerShell: .venv\Scripts\Activate.ps1
+   # macOS / Linux: source .venv/bin/activate
+   pip install -r requirements.txt
+   python generate_data.py
+   python -m uvicorn app:app --reload --port 8000
+   ```
+
+3. In a second terminal:
+
+   ```bash
+   cd frontend
+   npm install
+   npm run dev
+   ```
+
+3. Open http://localhost:5173. API docs: http://127.0.0.1:8000/docs.
+4. Run tests from `backend`: `python -m pytest -q`.
+
+VS Code: press **F5** for the Python API debugging configuration; use
+**Terminal → Run Task → Frontend dev server** for React.
+
+## What is implemented
+
+- Deterministic Europe sample (EU27, UK, EFTA and selected other countries),
+  with 40 markets, 6 plants/DCs, 2 SKUs, 2 BOM components per SKU and 4 weeks.
+- SciPy/HiGHS continuous linear programming across plants, DCs, SKUs and weeks.
+  Plant capacity, labor, component BOM availability, lane capacity, inbound lead
+  periods, DC stock carryover, simple end-stock safety minimum and unmet demand.
+- Balanced, service-first and cost-first penalty profiles.
+- FastAPI service, SQLite plan persistence and event history.
+- Before/After scenario comparison with consistent horizons and market-level
+  service deltas; production utilization, closing inventory and freight cost.
+- Approval then **mock** publication, with demonstration header roles.
+- Restricted offline natural-language parser for simple plant outage requests.
+- Optional OpenAI Responses API tool-calling agent for network overview,
+  market service and bounded plant-outage simulations (read-only).
+- React dashboard with KPIs, market fill-rate bars, what-if edits, scenario
+  comparison, schematic supply network per market, Before/After KPIs,
+  AI planner, plan approval, event history and enterprise CSV downloads.
+- Dedicated **Data Management** screen for maintaining the solver's compact
+  working scenario: edit market/SKU demand by week, plant capacity and labor
+  by week, DC opening inventory and safety stock; validate, persist versions in
+  local SQLite and import/export scenario JSON.
+- Dedicated **Solver Steps** screen with the six actual backend phases,
+  cumulative wall-clock timestamps, model dimensions and result KPIs. The
+  trace is returned after each synchronous solve, not streamed in real time.
+
+## Enterprise-scale European CSV test inputs
+
+The project includes **16 synthetic CSV files** under
+`data/enterprise_europe/`, plus `manifest.json`. This is an illustrative
+FMCG network sized for larger data ingestion and optimization benchmarking:
+
+- 40 markets: EU27, four EFTA countries, UK and eight additional European markets.
+- 30 manufacturing plants, 45 distribution centers, 80 SKUs, 12 components.
+- 52 weeks, two customer segments, 332,800 demand lines.
+- BOM, plant calendars, SKU manufacturing capabilities, component supply,
+  opening age-bucket inventory, reservations, safety stock, inbound/outbound
+  lanes, fixed truck dispatch costs, promotional demand and disruptions.
+- Seed `20261130`; generated values and prices are fictional EUR modeling
+  values, not actual PepsiCo volumes, facilities, costs or performance.
+
+Regenerate with:
+
+```bash
+cd backend
+python generate_enterprise_csv.py
+# Smaller test fixture:
+python generate_enterprise_csv.py --weeks 8 --skus 12 --out ../data/enterprise_small
+```
+
+React displays network dimensions and provides downloads for each CSV. The
+API exposes `GET /datasets/enterprise` and
+`GET /datasets/enterprise/{filename}`. **This is a stress-test data contract,
+not a solved 332,800-demand-row model**: the present interactive solver
+continues to use the compact 40-market, 6-plant, 2-SKU, 4-week JSON example.
+The large dataset requires ETL normalization and a sparse scalable MILP model
+before it can be optimized in its entirety.
+
+The Data Management screen intentionally edits the compact, JSON-format
+interactive solver scenario. The large CSV collection is a **read-only
+stress-test catalog** in React: it can be regenerated through the script, but
+the UI does not claim to persist edits to all 332,800 enterprise demand rows.
+
+## Important limitations versus v2.2 design
+
+| Capability | This repository |
+|---|---|
+| Multi-period, SKU, basic BOM/labor, inbound lead time | Implemented (continuous LP) |
+| Age buckets, expiry, reservations, shelf-life, FEFO | Not implemented |
+| Minimum batches, sequence-dependent changeovers | Not implemented |
+| Integer vehicles, departures, freight consolidation | Not implemented |
+| Contractual service constraints and true order-level OTIF | Not implemented; market priority weights only |
+| Real RabbitMQ broker/worker and Postgres migrations | Not implemented; synchronous local API + SQLite |
+| Enterprise authentication | Not implemented; demo role headers are **insecure** |
+| Real ERP/o9/WMS publication | Not implemented; mock state transition only |
+| Local Ollama model | Structured recommendations and qualitative reports; deterministic fallback |
+| OpenAI-hosted LLM planner | Optional live adapter; not verified with a live API key |
+
+All data and model costs are synthetic. The interface shows **fill rate, not
+OTIF**. Shortage penalties are optimization weights, not cash costs. This
+application is for learning and prototype validation only.
+
+## Project structure
+
+- `backend/solver.py`: LP model and solution KPI output.
+- `backend/generate_data.py`: deterministic synthetic network generator.
+- `backend/app.py`: API and local plan lifecycle.
+- `backend/planner_workbench.py`: validated recommendations, composition, simulations and run reports.
+- `frontend/src/AIPlanner.jsx`: React interactive decision workbench.
+- `backend/static/planner.js`: Python-only interactive decision workbench.
+- `backend/test_app.py`: automated test suite.
+- `frontend/src/`: React control tower.
+- `.vscode/`: Python debugger and tasks.
+
+## Open-source stack
+
+Python (PSF), SciPy (BSD), HiGHS (MIT), FastAPI (MIT), React (MIT),
+SQLite (public domain), Vite (MIT). No commercial solver license or paid LLM
+subscription is required. Hosting, compute and support may still have costs.

@@ -1,0 +1,1590 @@
+{
+  "metadata": {
+    "name": "Synthetic Europe demand stress 2x",
+    "seed": 20261130,
+    "coverage": [
+      "Austria",
+      "Belgium",
+      "Bulgaria",
+      "Croatia",
+      "Cyprus",
+      "Czechia",
+      "Denmark",
+      "Estonia",
+      "Finland",
+      "France",
+      "Germany",
+      "Greece",
+      "Hungary",
+      "Ireland",
+      "Italy",
+      "Latvia",
+      "Lithuania",
+      "Luxembourg",
+      "Malta",
+      "Netherlands",
+      "Poland",
+      "Portugal",
+      "Romania",
+      "Slovakia",
+      "Slovenia",
+      "Spain",
+      "Sweden",
+      "United Kingdom",
+      "Norway",
+      "Switzerland",
+      "Iceland",
+      "Liechtenstein",
+      "Albania",
+      "Bosnia and Herzegovina",
+      "Montenegro",
+      "North Macedonia",
+      "Serbia",
+      "Moldova",
+      "Ukraine",
+      "Türkiye"
+    ],
+    "currency": "EUR",
+    "note": "Synthetic only, not operational or country-specific demand data",
+    "demand_multiplier": 2,
+    "dataset_type": "solver-ready synthetic demand stress test"
+  },
+  "periods": 4,
+  "skus": {
+    "COLA_330": {
+      "labor_hours": 0.08,
+      "bom": {
+        "WATER": 1,
+        "CAN": 1
+      }
+    },
+    "SNACK_45": {
+      "labor_hours": 0.11,
+      "bom": {
+        "OIL": 0.2,
+        "BAG": 1
+      }
+    }
+  },
+  "plants": {
+    "PLANT_ES": {
+      "capacity": [
+        1200,
+        1200,
+        1200,
+        1200
+      ],
+      "labor_hours": [
+        250,
+        250,
+        250,
+        250
+      ],
+      "unit_cost": 2.5,
+      "components": {
+        "WATER": [
+          5000,
+          5000,
+          5000,
+          5000
+        ],
+        "CAN": [
+          5000,
+          5000,
+          5000,
+          5000
+        ],
+        "OIL": [
+          5000,
+          5000,
+          5000,
+          5000
+        ],
+        "BAG": [
+          5000,
+          5000,
+          5000,
+          5000
+        ]
+      }
+    },
+    "PLANT_FR": {
+      "capacity": [
+        1200,
+        1200,
+        1200,
+        1200
+      ],
+      "labor_hours": [
+        250,
+        250,
+        250,
+        250
+      ],
+      "unit_cost": 3,
+      "components": {
+        "WATER": [
+          5000,
+          5000,
+          5000,
+          5000
+        ],
+        "CAN": [
+          5000,
+          5000,
+          5000,
+          5000
+        ],
+        "OIL": [
+          5000,
+          5000,
+          5000,
+          5000
+        ],
+        "BAG": [
+          5000,
+          5000,
+          5000,
+          5000
+        ]
+      }
+    },
+    "PLANT_DE": {
+      "capacity": [
+        1200,
+        1200,
+        1200,
+        1200
+      ],
+      "labor_hours": [
+        250,
+        250,
+        250,
+        250
+      ],
+      "unit_cost": 3,
+      "components": {
+        "WATER": [
+          5000,
+          5000,
+          5000,
+          5000
+        ],
+        "CAN": [
+          5000,
+          5000,
+          5000,
+          5000
+        ],
+        "OIL": [
+          5000,
+          5000,
+          5000,
+          5000
+        ],
+        "BAG": [
+          5000,
+          5000,
+          5000,
+          5000
+        ]
+      }
+    },
+    "PLANT_PL": {
+      "capacity": [
+        1200,
+        1200,
+        1200,
+        1200
+      ],
+      "labor_hours": [
+        250,
+        250,
+        250,
+        250
+      ],
+      "unit_cost": 2.5,
+      "components": {
+        "WATER": [
+          5000,
+          5000,
+          5000,
+          5000
+        ],
+        "CAN": [
+          5000,
+          5000,
+          5000,
+          5000
+        ],
+        "OIL": [
+          5000,
+          5000,
+          5000,
+          5000
+        ],
+        "BAG": [
+          5000,
+          5000,
+          5000,
+          5000
+        ]
+      }
+    },
+    "PLANT_IT": {
+      "capacity": [
+        1200,
+        1200,
+        1200,
+        1200
+      ],
+      "labor_hours": [
+        250,
+        250,
+        250,
+        250
+      ],
+      "unit_cost": 3,
+      "components": {
+        "WATER": [
+          5000,
+          5000,
+          5000,
+          5000
+        ],
+        "CAN": [
+          5000,
+          5000,
+          5000,
+          5000
+        ],
+        "OIL": [
+          5000,
+          5000,
+          5000,
+          5000
+        ],
+        "BAG": [
+          5000,
+          5000,
+          5000,
+          5000
+        ]
+      }
+    },
+    "PLANT_UK": {
+      "capacity": [
+        1200,
+        1200,
+        1200,
+        1200
+      ],
+      "labor_hours": [
+        250,
+        250,
+        250,
+        250
+      ],
+      "unit_cost": 3,
+      "components": {
+        "WATER": [
+          5000,
+          5000,
+          5000,
+          5000
+        ],
+        "CAN": [
+          5000,
+          5000,
+          5000,
+          5000
+        ],
+        "OIL": [
+          5000,
+          5000,
+          5000,
+          5000
+        ],
+        "BAG": [
+          5000,
+          5000,
+          5000,
+          5000
+        ]
+      }
+    }
+  },
+  "dcs": {
+    "DC_ES": {
+      "opening_inventory": {
+        "COLA_330": 300,
+        "SNACK_45": 200
+      },
+      "safety_stock": {
+        "COLA_330": 20,
+        "SNACK_45": 20
+      }
+    },
+    "DC_FR": {
+      "opening_inventory": {
+        "COLA_330": 300,
+        "SNACK_45": 200
+      },
+      "safety_stock": {
+        "COLA_330": 20,
+        "SNACK_45": 20
+      }
+    },
+    "DC_DE": {
+      "opening_inventory": {
+        "COLA_330": 300,
+        "SNACK_45": 200
+      },
+      "safety_stock": {
+        "COLA_330": 20,
+        "SNACK_45": 20
+      }
+    },
+    "DC_PL": {
+      "opening_inventory": {
+        "COLA_330": 300,
+        "SNACK_45": 200
+      },
+      "safety_stock": {
+        "COLA_330": 20,
+        "SNACK_45": 20
+      }
+    },
+    "DC_IT": {
+      "opening_inventory": {
+        "COLA_330": 300,
+        "SNACK_45": 200
+      },
+      "safety_stock": {
+        "COLA_330": 20,
+        "SNACK_45": 20
+      }
+    },
+    "DC_UK": {
+      "opening_inventory": {
+        "COLA_330": 300,
+        "SNACK_45": 200
+      },
+      "safety_stock": {
+        "COLA_330": 20,
+        "SNACK_45": 20
+      }
+    }
+  },
+  "markets": {
+    "Austria": {
+      "priority": 1
+    },
+    "Belgium": {
+      "priority": 1
+    },
+    "Bulgaria": {
+      "priority": 1
+    },
+    "Croatia": {
+      "priority": 1
+    },
+    "Cyprus": {
+      "priority": 1
+    },
+    "Czechia": {
+      "priority": 1
+    },
+    "Denmark": {
+      "priority": 1
+    },
+    "Estonia": {
+      "priority": 1
+    },
+    "Finland": {
+      "priority": 1
+    },
+    "France": {
+      "priority": 3
+    },
+    "Germany": {
+      "priority": 3
+    },
+    "Greece": {
+      "priority": 1
+    },
+    "Hungary": {
+      "priority": 1
+    },
+    "Ireland": {
+      "priority": 1
+    },
+    "Italy": {
+      "priority": 1
+    },
+    "Latvia": {
+      "priority": 1
+    },
+    "Lithuania": {
+      "priority": 1
+    },
+    "Luxembourg": {
+      "priority": 1
+    },
+    "Malta": {
+      "priority": 1
+    },
+    "Netherlands": {
+      "priority": 1
+    },
+    "Poland": {
+      "priority": 1
+    },
+    "Portugal": {
+      "priority": 1
+    },
+    "Romania": {
+      "priority": 1
+    },
+    "Slovakia": {
+      "priority": 1
+    },
+    "Slovenia": {
+      "priority": 1
+    },
+    "Spain": {
+      "priority": 3
+    },
+    "Sweden": {
+      "priority": 1
+    },
+    "United Kingdom": {
+      "priority": 3
+    },
+    "Norway": {
+      "priority": 1
+    },
+    "Switzerland": {
+      "priority": 1
+    },
+    "Iceland": {
+      "priority": 1
+    },
+    "Liechtenstein": {
+      "priority": 1
+    },
+    "Albania": {
+      "priority": 1
+    },
+    "Bosnia and Herzegovina": {
+      "priority": 1
+    },
+    "Montenegro": {
+      "priority": 1
+    },
+    "North Macedonia": {
+      "priority": 1
+    },
+    "Serbia": {
+      "priority": 1
+    },
+    "Moldova": {
+      "priority": 1
+    },
+    "Ukraine": {
+      "priority": 1
+    },
+    "Türkiye": {
+      "priority": 1
+    }
+  },
+  "demand": {
+    "Austria": {
+      "COLA_330": [
+        138,
+        98,
+        126,
+        150
+      ],
+      "SNACK_45": [
+        92,
+        110,
+        146,
+        112
+      ]
+    },
+    "Belgium": {
+      "COLA_330": [
+        108,
+        94,
+        136,
+        132
+      ],
+      "SNACK_45": [
+        142,
+        136,
+        132,
+        144
+      ]
+    },
+    "Bulgaria": {
+      "COLA_330": [
+        130,
+        140,
+        132,
+        100
+      ],
+      "SNACK_45": [
+        108,
+        146,
+        90,
+        132
+      ]
+    },
+    "Croatia": {
+      "COLA_330": [
+        102,
+        96,
+        146,
+        136
+      ],
+      "SNACK_45": [
+        130,
+        144,
+        104,
+        110
+      ]
+    },
+    "Cyprus": {
+      "COLA_330": [
+        150,
+        130,
+        146,
+        114
+      ],
+      "SNACK_45": [
+        106,
+        94,
+        140,
+        142
+      ]
+    },
+    "Czechia": {
+      "COLA_330": [
+        126,
+        122,
+        126,
+        128
+      ],
+      "SNACK_45": [
+        150,
+        90,
+        94,
+        102
+      ]
+    },
+    "Denmark": {
+      "COLA_330": [
+        114,
+        140,
+        110,
+        102
+      ],
+      "SNACK_45": [
+        100,
+        94,
+        144,
+        150
+      ]
+    },
+    "Estonia": {
+      "COLA_330": [
+        102,
+        102,
+        112,
+        140
+      ],
+      "SNACK_45": [
+        94,
+        106,
+        146,
+        150
+      ]
+    },
+    "Finland": {
+      "COLA_330": [
+        144,
+        138,
+        140,
+        140
+      ],
+      "SNACK_45": [
+        126,
+        134,
+        144,
+        108
+      ]
+    },
+    "France": {
+      "COLA_330": [
+        106,
+        126,
+        98,
+        94
+      ],
+      "SNACK_45": [
+        128,
+        146,
+        132,
+        106
+      ]
+    },
+    "Germany": {
+      "COLA_330": [
+        118,
+        124,
+        110,
+        142
+      ],
+      "SNACK_45": [
+        98,
+        108,
+        92,
+        146
+      ]
+    },
+    "Greece": {
+      "COLA_330": [
+        136,
+        112,
+        92,
+        124
+      ],
+      "SNACK_45": [
+        118,
+        124,
+        102,
+        116
+      ]
+    },
+    "Hungary": {
+      "COLA_330": [
+        134,
+        100,
+        146,
+        122
+      ],
+      "SNACK_45": [
+        98,
+        136,
+        132,
+        96
+      ]
+    },
+    "Ireland": {
+      "COLA_330": [
+        142,
+        116,
+        104,
+        94
+      ],
+      "SNACK_45": [
+        90,
+        134,
+        140,
+        94
+      ]
+    },
+    "Italy": {
+      "COLA_330": [
+        136,
+        138,
+        114,
+        120
+      ],
+      "SNACK_45": [
+        128,
+        130,
+        98,
+        106
+      ]
+    },
+    "Latvia": {
+      "COLA_330": [
+        102,
+        128,
+        118,
+        150
+      ],
+      "SNACK_45": [
+        110,
+        142,
+        130,
+        102
+      ]
+    },
+    "Lithuania": {
+      "COLA_330": [
+        94,
+        122,
+        108,
+        146
+      ],
+      "SNACK_45": [
+        138,
+        102,
+        100,
+        92
+      ]
+    },
+    "Luxembourg": {
+      "COLA_330": [
+        142,
+        138,
+        104,
+        98
+      ],
+      "SNACK_45": [
+        112,
+        104,
+        112,
+        90
+      ]
+    },
+    "Malta": {
+      "COLA_330": [
+        116,
+        146,
+        106,
+        148
+      ],
+      "SNACK_45": [
+        90,
+        134,
+        106,
+        142
+      ]
+    },
+    "Netherlands": {
+      "COLA_330": [
+        104,
+        120,
+        116,
+        130
+      ],
+      "SNACK_45": [
+        130,
+        118,
+        138,
+        116
+      ]
+    },
+    "Poland": {
+      "COLA_330": [
+        132,
+        118,
+        120,
+        130
+      ],
+      "SNACK_45": [
+        112,
+        120,
+        114,
+        94
+      ]
+    },
+    "Portugal": {
+      "COLA_330": [
+        146,
+        120,
+        124,
+        108
+      ],
+      "SNACK_45": [
+        132,
+        116,
+        140,
+        132
+      ]
+    },
+    "Romania": {
+      "COLA_330": [
+        116,
+        124,
+        114,
+        110
+      ],
+      "SNACK_45": [
+        146,
+        116,
+        126,
+        90
+      ]
+    },
+    "Slovakia": {
+      "COLA_330": [
+        118,
+        126,
+        110,
+        108
+      ],
+      "SNACK_45": [
+        140,
+        120,
+        124,
+        122
+      ]
+    },
+    "Slovenia": {
+      "COLA_330": [
+        110,
+        94,
+        120,
+        142
+      ],
+      "SNACK_45": [
+        112,
+        148,
+        122,
+        98
+      ]
+    },
+    "Spain": {
+      "COLA_330": [
+        112,
+        138,
+        102,
+        118
+      ],
+      "SNACK_45": [
+        128,
+        112,
+        102,
+        92
+      ]
+    },
+    "Sweden": {
+      "COLA_330": [
+        108,
+        110,
+        136,
+        122
+      ],
+      "SNACK_45": [
+        108,
+        98,
+        106,
+        128
+      ]
+    },
+    "United Kingdom": {
+      "COLA_330": [
+        126,
+        136,
+        142,
+        150
+      ],
+      "SNACK_45": [
+        138,
+        142,
+        94,
+        102
+      ]
+    },
+    "Norway": {
+      "COLA_330": [
+        102,
+        132,
+        148,
+        102
+      ],
+      "SNACK_45": [
+        146,
+        120,
+        92,
+        102
+      ]
+    },
+    "Switzerland": {
+      "COLA_330": [
+        110,
+        94,
+        122,
+        118
+      ],
+      "SNACK_45": [
+        102,
+        90,
+        100,
+        104
+      ]
+    },
+    "Iceland": {
+      "COLA_330": [
+        92,
+        130,
+        126,
+        120
+      ],
+      "SNACK_45": [
+        102,
+        148,
+        116,
+        120
+      ]
+    },
+    "Liechtenstein": {
+      "COLA_330": [
+        126,
+        116,
+        134,
+        144
+      ],
+      "SNACK_45": [
+        134,
+        106,
+        120,
+        140
+      ]
+    },
+    "Albania": {
+      "COLA_330": [
+        116,
+        148,
+        104,
+        124
+      ],
+      "SNACK_45": [
+        114,
+        128,
+        92,
+        142
+      ]
+    },
+    "Bosnia and Herzegovina": {
+      "COLA_330": [
+        104,
+        140,
+        124,
+        114
+      ],
+      "SNACK_45": [
+        110,
+        124,
+        108,
+        124
+      ]
+    },
+    "Montenegro": {
+      "COLA_330": [
+        142,
+        148,
+        120,
+        130
+      ],
+      "SNACK_45": [
+        148,
+        90,
+        116,
+        100
+      ]
+    },
+    "North Macedonia": {
+      "COLA_330": [
+        126,
+        110,
+        150,
+        114
+      ],
+      "SNACK_45": [
+        142,
+        138,
+        112,
+        148
+      ]
+    },
+    "Serbia": {
+      "COLA_330": [
+        96,
+        108,
+        100,
+        134
+      ],
+      "SNACK_45": [
+        100,
+        102,
+        122,
+        144
+      ]
+    },
+    "Moldova": {
+      "COLA_330": [
+        92,
+        102,
+        130,
+        108
+      ],
+      "SNACK_45": [
+        90,
+        112,
+        142,
+        116
+      ]
+    },
+    "Ukraine": {
+      "COLA_330": [
+        96,
+        92,
+        144,
+        120
+      ],
+      "SNACK_45": [
+        114,
+        126,
+        130,
+        110
+      ]
+    },
+    "Türkiye": {
+      "COLA_330": [
+        128,
+        122,
+        110,
+        106
+      ],
+      "SNACK_45": [
+        144,
+        126,
+        90,
+        142
+      ]
+    }
+  },
+  "inbound_lanes": [
+    {
+      "from": "PLANT_ES",
+      "to": "DC_ES",
+      "capacity": 1500,
+      "cost": 0.4,
+      "lead_periods": 0
+    },
+    {
+      "from": "PLANT_FR",
+      "to": "DC_FR",
+      "capacity": 1500,
+      "cost": 0.4,
+      "lead_periods": 0
+    },
+    {
+      "from": "PLANT_DE",
+      "to": "DC_DE",
+      "capacity": 1500,
+      "cost": 0.4,
+      "lead_periods": 0
+    },
+    {
+      "from": "PLANT_PL",
+      "to": "DC_PL",
+      "capacity": 1500,
+      "cost": 0.4,
+      "lead_periods": 0
+    },
+    {
+      "from": "PLANT_IT",
+      "to": "DC_IT",
+      "capacity": 1500,
+      "cost": 0.4,
+      "lead_periods": 0
+    },
+    {
+      "from": "PLANT_UK",
+      "to": "DC_UK",
+      "capacity": 1500,
+      "cost": 0.4,
+      "lead_periods": 0
+    }
+  ],
+  "outbound_lanes": [
+    {
+      "from": "DC_ES",
+      "to": "Austria",
+      "capacity": 350,
+      "cost": 2.07
+    },
+    {
+      "from": "DC_DE",
+      "to": "Austria",
+      "capacity": 350,
+      "cost": 1.55
+    },
+    {
+      "from": "DC_FR",
+      "to": "Belgium",
+      "capacity": 350,
+      "cost": 1.47
+    },
+    {
+      "from": "DC_PL",
+      "to": "Belgium",
+      "capacity": 350,
+      "cost": 1.83
+    },
+    {
+      "from": "DC_DE",
+      "to": "Bulgaria",
+      "capacity": 350,
+      "cost": 2.18
+    },
+    {
+      "from": "DC_IT",
+      "to": "Bulgaria",
+      "capacity": 350,
+      "cost": 0.8
+    },
+    {
+      "from": "DC_PL",
+      "to": "Croatia",
+      "capacity": 350,
+      "cost": 0.52
+    },
+    {
+      "from": "DC_UK",
+      "to": "Croatia",
+      "capacity": 350,
+      "cost": 1.89
+    },
+    {
+      "from": "DC_IT",
+      "to": "Cyprus",
+      "capacity": 350,
+      "cost": 1.03
+    },
+    {
+      "from": "DC_ES",
+      "to": "Cyprus",
+      "capacity": 350,
+      "cost": 1.52
+    },
+    {
+      "from": "DC_UK",
+      "to": "Czechia",
+      "capacity": 350,
+      "cost": 0.83
+    },
+    {
+      "from": "DC_FR",
+      "to": "Czechia",
+      "capacity": 350,
+      "cost": 1.79
+    },
+    {
+      "from": "DC_ES",
+      "to": "Denmark",
+      "capacity": 350,
+      "cost": 1.09
+    },
+    {
+      "from": "DC_DE",
+      "to": "Denmark",
+      "capacity": 350,
+      "cost": 1.04
+    },
+    {
+      "from": "DC_FR",
+      "to": "Estonia",
+      "capacity": 350,
+      "cost": 0.63
+    },
+    {
+      "from": "DC_PL",
+      "to": "Estonia",
+      "capacity": 350,
+      "cost": 1.08
+    },
+    {
+      "from": "DC_DE",
+      "to": "Finland",
+      "capacity": 350,
+      "cost": 0.88
+    },
+    {
+      "from": "DC_IT",
+      "to": "Finland",
+      "capacity": 350,
+      "cost": 0.94
+    },
+    {
+      "from": "DC_PL",
+      "to": "France",
+      "capacity": 350,
+      "cost": 1.81
+    },
+    {
+      "from": "DC_UK",
+      "to": "France",
+      "capacity": 350,
+      "cost": 0.95
+    },
+    {
+      "from": "DC_IT",
+      "to": "Germany",
+      "capacity": 350,
+      "cost": 2.31
+    },
+    {
+      "from": "DC_ES",
+      "to": "Germany",
+      "capacity": 350,
+      "cost": 2.11
+    },
+    {
+      "from": "DC_UK",
+      "to": "Greece",
+      "capacity": 350,
+      "cost": 0.61
+    },
+    {
+      "from": "DC_FR",
+      "to": "Greece",
+      "capacity": 350,
+      "cost": 0.77
+    },
+    {
+      "from": "DC_ES",
+      "to": "Hungary",
+      "capacity": 350,
+      "cost": 0.57
+    },
+    {
+      "from": "DC_DE",
+      "to": "Hungary",
+      "capacity": 350,
+      "cost": 0.6
+    },
+    {
+      "from": "DC_FR",
+      "to": "Ireland",
+      "capacity": 350,
+      "cost": 1.78
+    },
+    {
+      "from": "DC_PL",
+      "to": "Ireland",
+      "capacity": 350,
+      "cost": 1.43
+    },
+    {
+      "from": "DC_DE",
+      "to": "Italy",
+      "capacity": 350,
+      "cost": 1.93
+    },
+    {
+      "from": "DC_IT",
+      "to": "Italy",
+      "capacity": 350,
+      "cost": 0.85
+    },
+    {
+      "from": "DC_PL",
+      "to": "Latvia",
+      "capacity": 350,
+      "cost": 0.68
+    },
+    {
+      "from": "DC_UK",
+      "to": "Latvia",
+      "capacity": 350,
+      "cost": 1.42
+    },
+    {
+      "from": "DC_IT",
+      "to": "Lithuania",
+      "capacity": 350,
+      "cost": 1.15
+    },
+    {
+      "from": "DC_ES",
+      "to": "Lithuania",
+      "capacity": 350,
+      "cost": 0.52
+    },
+    {
+      "from": "DC_UK",
+      "to": "Luxembourg",
+      "capacity": 350,
+      "cost": 1.01
+    },
+    {
+      "from": "DC_FR",
+      "to": "Luxembourg",
+      "capacity": 350,
+      "cost": 2.0
+    },
+    {
+      "from": "DC_ES",
+      "to": "Malta",
+      "capacity": 350,
+      "cost": 1.08
+    },
+    {
+      "from": "DC_DE",
+      "to": "Malta",
+      "capacity": 350,
+      "cost": 0.81
+    },
+    {
+      "from": "DC_FR",
+      "to": "Netherlands",
+      "capacity": 350,
+      "cost": 2.19
+    },
+    {
+      "from": "DC_PL",
+      "to": "Netherlands",
+      "capacity": 350,
+      "cost": 2.49
+    },
+    {
+      "from": "DC_DE",
+      "to": "Poland",
+      "capacity": 350,
+      "cost": 1.1
+    },
+    {
+      "from": "DC_IT",
+      "to": "Poland",
+      "capacity": 350,
+      "cost": 1.25
+    },
+    {
+      "from": "DC_PL",
+      "to": "Portugal",
+      "capacity": 350,
+      "cost": 2.14
+    },
+    {
+      "from": "DC_UK",
+      "to": "Portugal",
+      "capacity": 350,
+      "cost": 1.67
+    },
+    {
+      "from": "DC_IT",
+      "to": "Romania",
+      "capacity": 350,
+      "cost": 1.18
+    },
+    {
+      "from": "DC_ES",
+      "to": "Romania",
+      "capacity": 350,
+      "cost": 2.37
+    },
+    {
+      "from": "DC_UK",
+      "to": "Slovakia",
+      "capacity": 350,
+      "cost": 0.56
+    },
+    {
+      "from": "DC_FR",
+      "to": "Slovakia",
+      "capacity": 350,
+      "cost": 2.25
+    },
+    {
+      "from": "DC_ES",
+      "to": "Slovenia",
+      "capacity": 350,
+      "cost": 0.72
+    },
+    {
+      "from": "DC_DE",
+      "to": "Slovenia",
+      "capacity": 350,
+      "cost": 0.59
+    },
+    {
+      "from": "DC_FR",
+      "to": "Spain",
+      "capacity": 350,
+      "cost": 0.94
+    },
+    {
+      "from": "DC_PL",
+      "to": "Spain",
+      "capacity": 350,
+      "cost": 1.34
+    },
+    {
+      "from": "DC_DE",
+      "to": "Sweden",
+      "capacity": 350,
+      "cost": 1.77
+    },
+    {
+      "from": "DC_IT",
+      "to": "Sweden",
+      "capacity": 350,
+      "cost": 0.52
+    },
+    {
+      "from": "DC_PL",
+      "to": "United Kingdom",
+      "capacity": 350,
+      "cost": 0.95
+    },
+    {
+      "from": "DC_UK",
+      "to": "United Kingdom",
+      "capacity": 350,
+      "cost": 1.25
+    },
+    {
+      "from": "DC_IT",
+      "to": "Norway",
+      "capacity": 350,
+      "cost": 0.73
+    },
+    {
+      "from": "DC_ES",
+      "to": "Norway",
+      "capacity": 350,
+      "cost": 0.76
+    },
+    {
+      "from": "DC_UK",
+      "to": "Switzerland",
+      "capacity": 350,
+      "cost": 0.55
+    },
+    {
+      "from": "DC_FR",
+      "to": "Switzerland",
+      "capacity": 350,
+      "cost": 1.6
+    },
+    {
+      "from": "DC_ES",
+      "to": "Iceland",
+      "capacity": 350,
+      "cost": 1.82
+    },
+    {
+      "from": "DC_DE",
+      "to": "Iceland",
+      "capacity": 350,
+      "cost": 0.7
+    },
+    {
+      "from": "DC_FR",
+      "to": "Liechtenstein",
+      "capacity": 350,
+      "cost": 0.64
+    },
+    {
+      "from": "DC_PL",
+      "to": "Liechtenstein",
+      "capacity": 350,
+      "cost": 1.75
+    },
+    {
+      "from": "DC_DE",
+      "to": "Albania",
+      "capacity": 350,
+      "cost": 1.9
+    },
+    {
+      "from": "DC_IT",
+      "to": "Albania",
+      "capacity": 350,
+      "cost": 1.52
+    },
+    {
+      "from": "DC_PL",
+      "to": "Bosnia and Herzegovina",
+      "capacity": 350,
+      "cost": 1.12
+    },
+    {
+      "from": "DC_UK",
+      "to": "Bosnia and Herzegovina",
+      "capacity": 350,
+      "cost": 1.1
+    },
+    {
+      "from": "DC_IT",
+      "to": "Montenegro",
+      "capacity": 350,
+      "cost": 2.46
+    },
+    {
+      "from": "DC_ES",
+      "to": "Montenegro",
+      "capacity": 350,
+      "cost": 1.5
+    },
+    {
+      "from": "DC_UK",
+      "to": "North Macedonia",
+      "capacity": 350,
+      "cost": 1.3
+    },
+    {
+      "from": "DC_FR",
+      "to": "North Macedonia",
+      "capacity": 350,
+      "cost": 1.82
+    },
+    {
+      "from": "DC_ES",
+      "to": "Serbia",
+      "capacity": 350,
+      "cost": 2.08
+    },
+    {
+      "from": "DC_DE",
+      "to": "Serbia",
+      "capacity": 350,
+      "cost": 1.89
+    },
+    {
+      "from": "DC_FR",
+      "to": "Moldova",
+      "capacity": 350,
+      "cost": 1.39
+    },
+    {
+      "from": "DC_PL",
+      "to": "Moldova",
+      "capacity": 350,
+      "cost": 1.14
+    },
+    {
+      "from": "DC_DE",
+      "to": "Ukraine",
+      "capacity": 350,
+      "cost": 1.8
+    },
+    {
+      "from": "DC_IT",
+      "to": "Ukraine",
+      "capacity": 350,
+      "cost": 0.64
+    },
+    {
+      "from": "DC_PL",
+      "to": "Türkiye",
+      "capacity": 350,
+      "cost": 1.01
+    },
+    {
+      "from": "DC_UK",
+      "to": "Türkiye",
+      "capacity": 350,
+      "cost": 2.48
+    }
+  ],
+  "shortage_penalty": 200
+}

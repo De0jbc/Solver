@@ -1,0 +1,7 @@
+import React from 'react';
+export default function BeforeAfter({baseline,candidate,market}){
+ if(!candidate)return <section id="before-after" className="panel"><h2>Before vs After</h2><p>Run a scenario to compare results with the unchanged baseline.</p></section>;
+ const keys=[['Demand','demand','cases'],['Fulfilled','fulfilled','cases'],['Unmet demand','shortage','cases'],['Fill rate','fill_rate','%'],['Physical cost','physical_cost_eur','€'],['Freight cost','freight_cost_eur','€'],['Objective with penalties','objective_with_penalties','weighted cost']];
+ const b=baseline||candidate;
+ return <section id="before-after" className="panel"><h2>Before vs After Optimization</h2><p>Baseline and candidate use the same demand horizon, markets and SKU sets. Differences reflect scenario inputs and solver policies.</p><table><thead><tr><th>Measure</th><th>Before solver</th><th>After solver</th><th>Change</th></tr></thead><tbody>{keys.map(([label,key,unit])=>{const a=Number(b[key]),c=Number(candidate[key]),delta=c-a;const num=v=>v.toLocaleString('en-GB',{maximumFractionDigits:2});return <tr key={key}><td>{label}</td><td>{num(a)} {unit}</td><td>{num(c)} {unit}</td><td className={delta<0?'delta-down':'delta-up'}>{delta>0?'+':''}{num(delta)} {unit}</td></tr>})}</tbody></table><p className="footnote">Shortage penalties influence the objective but are not cash expenditure. A reduced physical cost with worse service is not necessarily a better business outcome.</p></section>
+}

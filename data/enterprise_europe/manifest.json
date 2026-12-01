@@ -1,0 +1,13 @@
+{
+  "seed": 20261130,
+  "periods": 52,
+  "markets": 40,
+  "plants": 30,
+  "distribution_centers": 45,
+  "skus": 80,
+  "segments": 2,
+  "weekly_demand_rows": 332800,
+  "source": "fully synthetic assumptions; not PepsiCo data",
+  "currency": "EUR synthetic normalized modeling currency",
+  "dataset_type": "enterprise stress-test fixture; not directly ingestible by compact demo solver"
+}

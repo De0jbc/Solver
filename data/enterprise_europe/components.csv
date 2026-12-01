@@ -1,0 +1,13 @@
+component_id,unit_cost_eur,uom
+WATER,0.586,component_units
+SWEETENER,0.496,component_units
+FLAVOR,0.103,component_units
+CAN,0.225,component_units
+PET,0.397,component_units
+CARTON,0.496,component_units
+POTATO,0.158,component_units
+OIL,0.551,component_units
+SEASONING,0.135,component_units
+FILM,0.542,component_units
+LABEL,0.489,component_units
+PALLET,0.459,component_units
