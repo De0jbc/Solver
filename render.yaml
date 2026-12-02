@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: europe-supply-solver
+    name: javier-berlinches-solver
     runtime: python
     plan: free
     buildCommand: python -m pip install -r backend/requirements.txt
