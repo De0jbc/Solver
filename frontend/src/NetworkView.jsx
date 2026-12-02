@@ -1,39 +1,59 @@
 import React,{useMemo,useState} from 'react';
-import EuropeMap from './EuropeMap.jsx';
+import EuropeanNetworkMap from './EuropeanNetworkMap.jsx';
 
 function groupFlows(plan,market){
- const out=(plan?.flows||[]).filter(f=>f.kind==='out'&&f.route[1]===market);
- const dcNames=[...new Set(out.map(f=>f.route[0]))];
- const inbound=(plan?.flows||[]).filter(f=>f.kind==='in'&&dcNames.includes(f.route[1]));
- const aggregate=arr=>Object.values(arr.reduce((acc,f)=>{const id=f.route[0]+'|'+f.route[1];if(!acc[id])acc[id]={source:f.route[0],target:f.route[1],quantity:0};acc[id].quantity+=f.quantity;return acc},{}));
- return {outbound:aggregate(out),inbound:aggregate(inbound)};
+ const outbound=(plan?.flows||[]).filter(flow=>flow.kind==='out'&&flow.route[1]===market);
+ const dcs=new Set(outbound.map(flow=>flow.route[0]));
+ const inbound=(plan?.flows||[]).filter(flow=>flow.kind==='in'&&dcs.has(flow.route[1]));
+ const aggregate=flows=>Object.values(flows.reduce((groups,flow)=>{
+  const key=flow.route[0]+'|'+flow.route[1];
+  if(!groups[key])groups[key]={source:flow.route[0],target:flow.route[1],quantity:0};
+  groups[key].quantity+=flow.quantity;return groups;
+ },{}));
+ return {outbound:aggregate(outbound),inbound:aggregate(inbound)};
 }
 
 function Graph({plan,market,title}){
  const data=useMemo(()=>groupFlows(plan,market),[plan,market]);
- const plants=[...new Set(data.inbound.map(f=>f.source))].sort(),dcs=[...new Set(data.outbound.map(f=>f.source))].sort();
- const ypos=(index,total)=>95+index*(350/Math.max(1,total-1));
- const nodes=[...plants.map((id,i)=>({id,x:90,y:ypos(i,plants.length),type:'plant'})),...dcs.map((id,i)=>({id,x:300,y:ypos(i,dcs.length),type:'dc'})),{id:market,x:530,y:250,type:'market'}];
- const byId=Object.fromEntries(nodes.map(n=>[n.id,n]));
- const lanes=[...data.inbound.map(f=>({...f,type:'in'})),...data.outbound.map(f=>({...f,type:'out'}))];
- return <div className="network-board"><div className="network-heading"><strong>{title}</strong><span>{lanes.length} active lane groups</span></div><svg viewBox="0 0 650 515" role="img" aria-label={`Schematic supply network serving ${market}`}>
-   <text x="60" y="30" className="node-heading">Plants</text><text x="270" y="30" className="node-heading">Distribution centers</text><text x="490" y="30" className="node-heading">Market</text>
-   {lanes.map((f,i)=>{const a=byId[f.source],b=byId[f.target];if(!a||!b)return null;return <g key={i}><line x1={a.x+17} y1={a.y} x2={b.x-18} y2={b.y} stroke={f.type==='in'?'#79adc4':'#2f9a88'} strokeWidth={Math.max(2,Math.min(10,2+Math.log10(f.quantity+1)*1.8))} strokeOpacity=".72"/><title>{f.source} → {f.target}: {f.quantity.toFixed(1)} cases</title></g>})}
-   {nodes.map(n=><g key={n.id}><circle cx={n.x} cy={n.y} r="18" fill={n.type==='plant'?'#245a92':n.type==='dc'?'#15937b':'#d37d2e'}/><text x={n.x} y={n.y+4} textAnchor="middle" fill="white" fontSize="12" fontWeight="bold">{n.type==='plant'?'P':n.type==='dc'?'D':'M'}</text><text x={n.x} y={n.y+33} textAnchor="middle" fontSize="11" fill="#14283f">{n.id}</text></g>)}
- </svg><div className="network-note">Schematic topology, not a geographic route map. Inbound volumes are DC receipts shared across markets; they are not traced specifically to this market.</div></div>
+ if(!plan)return <article className="network-board"><div className="network-heading"><strong>{title}</strong></div><p className="empty">No executed result is available for this plan.</p></article>;
+ const plants=[...new Set(data.inbound.map(flow=>flow.source))].sort(),dcs=[...new Set(data.outbound.map(flow=>flow.source))].sort();
+ const ypos=(index,total)=>total<=1?250:95+index*350/(total-1);
+ const nodes=[...plants.map((id,index)=>({id,x:90,y:ypos(index,plants.length),type:'plant'})),...dcs.map((id,index)=>({id,x:300,y:ypos(index,dcs.length),type:'dc'})),{id:market,x:530,y:250,type:'market'}];
+ const lookup=Object.fromEntries(nodes.map(node=>[node.id,node]));
+ const lanes=[...data.inbound.map(flow=>({...flow,type:'in'})),...data.outbound.map(flow=>({...flow,type:'out'}))];
+ return <article className="network-board"><div className="network-heading"><strong>{title}</strong><span>{lanes.length} active lane groups</span></div>
+  <svg viewBox="0 0 650 515" role="img" aria-label={'Schematic supply network serving '+market}>
+   <text x="60" y="30" className="node-heading" style={{fill:'currentColor'}}>Plants</text><text x="270" y="30" className="node-heading" style={{fill:'currentColor'}}>Distribution centers</text><text x="490" y="30" className="node-heading" style={{fill:'currentColor'}}>Market</text>
+   {lanes.map((flow,index)=>{const a=lookup[flow.source],b=lookup[flow.target];if(!a||!b)return null;return <g key={index}><line x1={a.x+17} y1={a.y} x2={b.x-18} y2={b.y} stroke={flow.type==='in'?'#79adc4':'#2f9a88'} strokeWidth={Math.max(2,Math.min(10,2+Math.log10(flow.quantity+1)*1.8))} strokeOpacity=".72"/><title>{flow.source+' → '+flow.target+': '+flow.quantity.toFixed(1)+' cases'}</title></g>;})}
+   {nodes.map(node=><g key={node.id}><circle cx={node.x} cy={node.y} r="18" fill={node.type==='plant'?'#245a92':node.type==='dc'?'#15937b':'#d37d2e'}/><text x={node.x} y={node.y+4} textAnchor="middle" fill="currentColor" fontSize="12" fontWeight="bold">{node.type==='plant'?'P':node.type==='dc'?'D':'M'}</text><text x={node.x} y={node.y+33} textAnchor="middle" fontSize="11" fill="currentColor">{node.id}</text></g>)}
+  </svg>
+  <p className="network-note">Schematic topology. Inbound DC receipts are shared across markets and are not allocated specifically to this market.</p>
+ </article>;
 }
 
-export default function NetworkView({baseline,candidate,market,onMarketChange,marketList=[]}){
- const[view,setView]=useState('side');
- const[mode,setMode]=useState('map');
- const a=baseline?.service_by_market?.[market],b=candidate?.service_by_market?.[market];
- return <section id="network" className="panel"><div className="section-title"><div><h2>European Market Supply Network</h2><p>Inspect the distribution and production flow network supporting an individual market, before and after optimization.</p></div><label>Market<select value={market} onChange={e=>onMarketChange(e.target.value)}>{marketList.map(x=><option key={x}>{x}</option>)}</select></label></div>
- <div className="network-actions"><button className={mode==='map'?'':'outline'} onClick={()=>setMode('map')}>Geographic map</button><button className={mode==='topology'?'':'outline'} onClick={()=>setMode('topology')}>Flow topology</button><span className="network-action-divider"/><button className={view==='side'?'':'outline'} onClick={()=>setView('side')}>Side by side</button><button className={view==='before'?'':'outline'} onClick={()=>setView('before')}>Baseline</button><button className={view==='after'?'':'outline'} onClick={()=>setView('after')}>Optimized</button></div>
- <div className={'network-columns '+(view==='side'?'':'single')}>
- {(view==='side'||view==='before')&&(mode==='map'?<EuropeMap plan={baseline} market={market} title="Before solver"/>:<Graph plan={baseline} market={market} title="Before solver"/>)}
- {(view==='side'||view==='after')&&(mode==='map'?<EuropeMap plan={candidate} market={market} title="After solver"/>:<Graph plan={candidate} market={market} title="After solver"/>)}
- </div>
- {a&&b&&<div className="network-metrics"><span>Market fill rate: <b>{a.fill_rate}%</b> → <b>{b.fill_rate}%</b></span><span>Delta <b>{(b.fill_rate-a.fill_rate).toFixed(2)} pp</b></span><span>Unmet demand: <b>{a.shortage.toLocaleString()}</b> → <b>{b.shortage.toLocaleString()}</b></span></div>}
- {!candidate&&<p className="muted">Run a scenario to visualize live solver output.</p>}
- </section>
+const format=value=>typeof value==='number'&&Number.isFinite(value)?value.toLocaleString('en-GB',{maximumFractionDigits:2}):'—';
+
+export default function NetworkView({scenario,baselineScenario,baseline,candidate,market='All',onMarketChange,marketList=[]}){
+ const[view,setView]=useState('side'),[mode,setMode]=useState('map');
+ const selectedMarket=market&&market!=='All'?market:null;
+ const markets=[...new Set([...marketList,...Object.keys(scenario?.markets||baselineScenario?.markets||{})])].filter(value=>value!=='All');
+ const before=selectedMarket?baseline?.service_by_market?.[selectedMarket]:baseline;
+ const after=selectedMarket?candidate?.service_by_market?.[selectedMarket]:candidate;
+ const fillDelta=Number.isFinite(before?.fill_rate)&&Number.isFinite(after?.fill_rate)?Math.round((after.fill_rate-before.fill_rate)*100)/100:null;
+ function mapPanel(plan,source,title){
+  return <article className="network-board network-map-board"><div className="network-heading"><strong>{title}</strong><span>{plan?'Executed solver result':'Network structure'}</span></div>
+   {source?<EuropeanNetworkMap scenario={source} plan={plan} market={selectedMarket} compact={false} onMarketSelect={onMarketChange}/>:<p className="empty">Load a scenario to inspect the European network.</p>}
+   {!plan&&<p className="network-note">No solver result is available for this plan. A simulation is required to display its shipment flows.</p>}
+  </article>;
+ }
+ return <section id="network" className="panel"><div className="section-title"><div><h2>European Supply Network</h2><p>Inspect plant-to-DC and DC-to-market flows over the planning horizon. Choose all markets for the full network or focus on an individual market.</p></div><label>Market<select aria-label="Network market" value={selectedMarket||'All'} onChange={event=>onMarketChange?.(event.target.value)}><option value="All">All European markets</option>{markets.map(value=><option key={value} value={value}>{value}</option>)}</select></label></div>
+  <div className="network-actions"><button type="button" className={mode==='map'?'':'outline'} aria-pressed={mode==='map'} onClick={()=>setMode('map')}>Geographic map</button><button type="button" className={mode==='topology'?'':'outline'} aria-pressed={mode==='topology'} onClick={()=>setMode('topology')}>Flow topology</button><span className="network-action-divider" aria-hidden="true"/><button type="button" className={view==='side'?'':'outline'} aria-pressed={view==='side'} onClick={()=>setView('side')}>Side by side</button><button type="button" className={view==='before'?'':'outline'} aria-pressed={view==='before'} onClick={()=>setView('before')}>Reference baseline</button><button type="button" className={view==='after'?'':'outline'} aria-pressed={view==='after'} onClick={()=>setView('after')}>Current plan</button></div>
+  {mode==='topology'&&!selectedMarket?<p className="empty">Choose an individual market to inspect its flow topology.</p>:<div className={'network-columns '+(view==='side'?'':'single')}>
+   {(view==='side'||view==='before')&&(mode==='map'?mapPanel(baseline,baselineScenario||scenario,'Reference baseline'):<Graph plan={baseline} market={selectedMarket} title="Reference baseline"/>)}
+   {(view==='side'||view==='after')&&(mode==='map'?mapPanel(candidate,scenario||baselineScenario,'Current plan'):<Graph plan={candidate} market={selectedMarket} title="Current plan"/>)}
+  </div>}
+  {before&&after&&<div className="network-metrics"><span>{selectedMarket?'Market':'Network'} fill rate: <b>{format(before.fill_rate)}%</b> → <b>{format(after.fill_rate)}%</b></span><span>Change <b className={fillDelta===null||fillDelta===0?'delta-neutral':fillDelta>0?'delta-good':'delta-bad'}>{fillDelta!==null&&fillDelta>0?'+':''}{format(fillDelta)} pp</b></span><span>Unmet demand: <b>{format(before.shortage)}</b> → <b>{format(after.shortage)}</b></span></div>}
+  {!baseline&&<p className="network-note">A reference baseline result is required for a measured before-and-after comparison.</p>}
+  {!candidate&&<p className="network-note">Run a scenario to inspect its measured supply flows.</p>}
+ </section>;
 }

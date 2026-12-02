@@ -21,6 +21,8 @@ ROOT=Path(__file__).resolve().parent.parent
 DB=ROOT/'data'/'plans.db'
 DB.parent.mkdir(exist_ok=True)
 app=FastAPI(title='European Supply Solver MVP',version='0.2')
+from auth import install_auth
+install_auth(app)
 cors_origins=['http://localhost:5173','http://127.0.0.1:5173']
 cors_origins.extend(origin.strip() for origin in os.getenv('CORS_ORIGINS','').split(',') if origin.strip())
 app.add_middleware(CORSMiddleware,allow_origins=cors_origins,allow_methods=['*'],allow_headers=['*'])
@@ -64,6 +66,7 @@ class DecisionLabRequest(BaseModel):
     baseline:dict|None=None
 
 class ReportRequest(DecisionLabRequest):
+    format:str=Field(default='markdown',pattern='^(markdown|pptx)$')
     use_llm:bool=True
     provider:str=Field(default='auto',pattern='^(auto|openai|ollama|offline)$')
 
@@ -74,6 +77,7 @@ class ScenarioDraft(BaseModel):
 def guard(role,expected):
     if role!=expected:raise HTTPException(403,f'Prototype role {expected} required')
 
+@app.head('/health',include_in_schema=False)
 @app.get('/health')
 def health():return {'status':'ok','mode':'local-demo'}
 
@@ -141,7 +145,11 @@ def report_scenario(req:ReportRequest):
     validate_scenario_data(source)
     try:assessment=evaluate(source,req.decisions,req.policy)
     except (ValueError,TypeError,KeyError,RuntimeError) as exc:raise HTTPException(422,str(exc)) from exc
-    return create_report(assessment,use_llm=req.use_llm,provider=req.provider)
+    report=create_report(assessment,use_llm=req.use_llm,provider=req.provider)
+    if req.format=='pptx':
+        from powerpoint_report import create_powerpoint_report
+        return create_powerpoint_report(report)
+    return report
 
 @app.post('/scenarios')
 def save_scenario(req:ScenarioDraft):
@@ -277,7 +285,7 @@ def plan(pid:str):
     with connect() as con:
         r=con.execute('SELECT * FROM plans WHERE id=?',(pid,)).fetchone()
     if not r:raise HTTPException(404,'Plan not found')
-    return {'id':pid,'status':r['status'],'policy':r['policy'],'result':json.loads(r['result'])}
+    return {'id':pid,'status':r['status'],'policy':r['policy'],'scenario':json.loads(r['scenario']),'result':json.loads(r['result'])}
 
 @app.post('/plans/{pid}/approve')
 def approve(pid:str,x_demo_role:str|None=Header(default=None)):
@@ -337,6 +345,7 @@ app.include_router(create_router(BASE, validate_scenario_data))
 # Standalone, npm-free frontend. The React/Vite source remains in /frontend.
 app.mount('/ui',StaticFiles(directory=STATIC,html=True),name='static-ui')
 
+@app.head('/',include_in_schema=False)
 @app.get('/',include_in_schema=False)
 def home():return FileResponse(STATIC/'index.html')
 

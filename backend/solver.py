@@ -1,4 +1,4 @@
-"""Multi-period, multi-SKU LP planning engine. Continuous approximation to MILP.
+﻿"""Multi-period, multi-SKU LP planning engine. Continuous approximation to MILP.
 
 The v2.2 document's lot, age, vehicle, and changeover binaries are not included.
 """
@@ -130,10 +130,54 @@ def optimize(data: dict, policy: str = 'balanced') -> dict:
             'utilization_percent':round(100*used/available,2) if available>0 else None}
     closing_inventory={dc:{s:round(float(result.x[lookup['stock',dc,s,periods[-1]]]),2)
                             for s in skus} for dc in dcs}
+    # Additive dashboard evidence. Read the original solution vector rather than
+    # the rounded flow records; no objective, bound or constraint is modified.
+    production_cost=sum(float(x)*c for (kind,key),x,c in zip(variables,result.x,costs) if kind=='prod')
+    holding_cost=sum(float(x)*c for (kind,key),x,c in zip(variables,result.x,costs) if kind=='stock')
+    weekly_summary=[]
+    for t in periods:
+        weekly_demand=sum(float(demand[m][s][t]) for m in markets for s in skus)
+        weekly_shortage=sum(float(result.x[lookup['short',m,s,t]]) for m in markets for s in skus)
+        weekly_production=sum(float(result.x[lookup['prod',p,s,t]]) for p in plants for s in skus)
+        weekly_summary.append({'week':t+1,'demand':round(weekly_demand,2),
+            'fulfilled':round(weekly_demand-weekly_shortage,2),'shortage':round(weekly_shortage,2),
+            'production':round(weekly_production,2)})
+    labor_utilization={}
+    for p,pd in plants.items():
+        used_hours=sum(float(result.x[lookup['prod',p,s,t]])*float(skus[s]['labor_hours'])
+                       for s in skus for t in periods)
+        available_hours=sum(float(pd['labor_hours'][t]) for t in periods)
+        labor_utilization[p]={'used_hours':round(used_hours,2),'available_hours':round(available_hours,2),
+            'utilization_percent':round(100*used_hours/available_hours,2) if available_hours>0 else None}
+    inventory_by_dc={}
+    for dc,dd in dcs.items():
+        opening=sum(float(dd['opening_inventory'].get(s,0)) for s in skus)
+        shipped=sum(float(result.x[lookup['out',dc,lane['to'],s,t]])
+                    for lane in outbound if lane['from']==dc for s in skus for t in periods)
+        closing=sum(float(result.x[lookup['stock',dc,s,periods[-1]]]) for s in skus)
+        safety=sum(float((dd.get('safety_stock') or {}).get(s,0)) for s in skus)
+        inventory_by_dc[dc]={'opening':round(opening,2),'shipped':round(shipped,2),
+            'closing':round(closing,2),'safety_target':round(safety,2),'buffer':round(closing-safety,2)}
+    lane_utilization=[]
+    for lane_kind,collection,variable_kind in [('inbound',inbound,'in'),('outbound',outbound,'out')]:
+        for lane in collection:
+            quantities=[(float(result.x[lookup[variable_kind,lane['from'],lane['to'],s,t]]),s,t)
+                        for s in skus for t in periods]
+            peak_quantity,peak_sku,peak_period=max(quantities,key=lambda item:item[0])
+            capacity=float(lane['capacity'])
+            lane_utilization.append({'kind':lane_kind,'source':lane['from'],'target':lane['to'],
+                'peak_week':peak_period+1 if peak_quantity>0 else None,
+                'peak_sku':peak_sku if peak_quantity>0 else None,'peak_quantity':round(peak_quantity,6),
+                'total_quantity':round(sum(quantity for quantity,_,_ in quantities),2),
+                'capacity':capacity,'utilization_percent':round(100*peak_quantity/capacity,2) if capacity>0 else None,
+                'capacity_basis':'per_sku_per_week','per_sku_capacity':True})
     stage('Evaluate and publish results',f'{len(flows):,} active flow and shortage records')
     return {'status':'optimal','policy':policy,'demand':round(total,2),'fulfilled':round(total-short,2),
       'shortage':round(short,2),'fill_rate':round(100*(1-short/total),2) if total else 100,
       'physical_cost_eur':round(physical,2),'freight_cost_eur':round(freight,2),
+      'production_cost_eur':round(production_cost,2),'inventory_holding_cost_eur':round(holding_cost,2),
+      'weekly_summary':weekly_summary,'labor_utilization':labor_utilization,
+      'inventory_by_dc':inventory_by_dc,'lane_utilization':lane_utilization,
       'production_utilization':production_utilization,'closing_inventory':closing_inventory,
       'objective_with_penalties':round(float(result.fun),2),
       'service_by_market':{m:{'fill_rate':round(100*(1-v['shortage']/v['demand']),2) if v['demand'] else 100,

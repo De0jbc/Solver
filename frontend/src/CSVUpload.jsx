@@ -1,5 +1,5 @@
 import React,{useEffect,useState} from 'react';
-import {API_BASE} from './api.js';
+import {ProtectedCsvLink} from './Auth.jsx';
 
 export default function CSVUpload({call,dataset,benchmark}){
  const[schema,setSchema]=useState(null),[files,setFiles]=useState({}),[status,setStatus]=useState(null),[error,setError]=useState(''),[uploading,setUploading]=useState(false);
@@ -16,7 +16,7 @@ export default function CSVUpload({call,dataset,benchmark}){
  <div className="csv-actions"><button onClick={stage} disabled={!added.length||uploading}>{uploading?'Validating & staging…':'Validate and stage selected CSVs'}</button><button className="outline" onClick={()=>{setFiles({});setStatus(null)}}>Clear selection</button><span className="muted">Batch limit 200 MB; no production data recommended</span></div>
  {error&&<p className="alert">{error}</p>}
  {status&&<div className="csv-result"><strong>Validated batch {status.batch_id.slice(0,8)} · {status.status}</strong><p>{status.notice}</p><p>{status.files.reduce((n,f)=>n+f.rows,0).toLocaleString()} rows validated · {status.files.length} files · {status.complete?'Complete interface set':'Incomplete — missing '+status.missing.join(', ')}</p></div>}
- <div className="csv-contracts"><table><thead><tr><th>Interface / CSV template</th><th>Data purpose</th><th>Required columns</th><th>Selected</th><th>Template</th></tr></thead><tbody>{rows.map(r=><tr key={r.name}><td><strong>{r.name}</strong></td><td>{r.description}</td><td><code>{r.required_columns.join(', ')}</code></td><td><span className={'csv-state '+(files[r.name]?'ok':'missing')}>{files[r.name]?'Ready':'Missing'}</span></td><td><a href={API_BASE+'/datasets/'+templateSet+'/'+r.name} download>Download</a></td></tr>)}</tbody></table></div>
+ <div className="csv-contracts"><table><thead><tr><th>Interface / CSV template</th><th>Data purpose</th><th>Required columns</th><th>Selected</th><th>Template</th></tr></thead><tbody>{rows.map(r=><tr key={r.name}><td><strong>{r.name}</strong></td><td>{r.description}</td><td><code>{r.required_columns.join(', ')}</code></td><td><span className={'csv-state '+(files[r.name]?'ok':'missing')}>{files[r.name]?'Ready':'Missing'}</span></td><td><ProtectedCsvLink path={'/datasets/'+templateSet+'/'+r.name}>Download</ProtectedCsvLink></td></tr>)}</tbody></table></div>
  <div className="csv-guidance"><h3>Data ingestion workflow</h3><ol><li>Download templates; preserve column names and comma delimiters.</li><li>Prepare consistent IDs for plants, DCs, SKUs, markets and weekly periods.</li><li>Select all files to validate structure, headers and row shapes; review missing interfaces.</li><li>Stage the batch and record its ID. Referential integrity checks, production ETL and full-scale optimization require further implementation.</li></ol><p>Sample inputs are fully synthetic. The current compact LP consumes its JSON example, not the uploaded enterprise CSV batch.</p></div>
  </section>
 }

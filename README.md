@@ -9,7 +9,7 @@ MILP/enterprise product described in that document.
 This version contains a **self-contained HTML/CSS/JavaScript control tower**
 served by FastAPI from `backend/static/index.html`. It mirrors the essential
 screens from the React project and requires no browser CDN or frontend build.
-The original React code remains in `frontend/` for further React development.
+The React control tower in `frontend/` has the screenshot-based dark dashboard; run it separately with Node.js as described below.
 
 1. Open the `europe_solver_vscode` folder in VS Code.
 2. Open a terminal and run:
@@ -20,13 +20,59 @@ The original React code remains in `frontend/` for further React development.
    python app.py
    ```
 
-3. Open **http://localhost:8000** for the full local dashboard.
+3. Create a local user from the project root, then open **http://localhost:8000**:
+
+   ```powershell
+   python backend/manage_users.py add My.User --display-name "My User"
+   ```
+
+   Enter and confirm a password at the hidden prompts.
 4. Optional: **http://localhost:8000/docs** for REST API documentation.
 
 The local UI includes scenario data maintenance, versioning, what-if planning,
 six real solver stages with measured timings, Europe CSV downloads, the
 interactive OpenAI/Ollama/offline AI decision workbench, Before/After comparisons, per-market flow
 tables and approval/mock publication. No `npm install` is needed.
+
+### Sign-in with a private user registry
+
+Both interfaces require username/password sign-in before loading dashboard or
+business API data. Create accounts with `backend/manage_users.py`; passwords
+are entered at hidden prompts and stored as salted PBKDF2-HMAC-SHA256 hashes.
+
+The default registry is the private, Git-ignored **`data/users.csv`** file.
+Never commit or publish it. Usernames are case-insensitive; passwords are
+case-sensitive. The registry is not exposed through the web API.
+
+To add a user or change a password, run the administrator utility from the
+project root. Passwords are entered through a hidden prompt:
+
+```powershell
+python backend/manage_users.py add New.User --display-name "New User"
+python backend/manage_users.py update Fernando
+python backend/manage_users.py update Fernando --active false --keep-password
+```
+
+Changes use an atomic CSV replacement. Existing sessions are revoked when their
+user is removed, disabled or has a changed password hash. `USERS_CSV_PATH` can
+point the backend and utility to another private CSV; `--file` overrides the
+utility destination. Keep the five-column header and use `true`/`false` in the
+`active` column. The credentials file is never exposed by the file download API.
+
+Sessions expire after eight hours and are lost on backend restart. The browser
+keeps its bearer session token in tab-scoped sessionStorage; logout revokes the
+session and clears the dashboard. Requests with an expired session return to
+sign-in. Failed sign-ins are rate limited. CSV downloads use short-lived,
+single-use tickets so large files can still download directly.
+
+`POST /auth/login` accepts `{username,password}` and returns
+`{access_token,token_type,expires_at,user}`. Business API requests require
+`Authorization: Bearer <access_token>`. `GET /auth/me` verifies the session;
+`POST /auth/logout` revokes it. The user interfaces handle these headers and
+`POST /auth/download-ticket` automatically. `/health`, the login screen and
+static assets remain public for initial loading and deployment health checks.
+This adds CSV-based sign-in; the existing approval headers still demonstrate
+mock plan roles rather than enterprise role administration.
 
 ### Solver-ready demand stress-test scenarios
 
@@ -63,9 +109,10 @@ unverified hypotheses; impact KPIs remain empty until HiGHS executes.
 1. Open **AI Planner**, choose **Automatic**, **OpenAI**, **Ollama local**, or
    **Offline deterministic**, enter a planning objective, and generate options.
    Automatic uses OpenAI when `AI_PROVIDER=openai` or an OpenAI key is set;
-   otherwise it uses local Ollama. The React planner uses the original loaded
-   baseline; the Python-only planner captures a baseline when generating
-   options and labels its snapshot.
+   otherwise it uses local Ollama. The React planner starts from the loaded
+   baseline; its context controls can explicitly adopt the plan in view or a
+   working-draft snapshot. The Python-only planner captures a baseline when
+   generating options and labels its snapshot.
 2. Select cards or use **Add to scenario**. Edit parameters, remove actions and
    reorder the composition. Plant shutdown is a capacity factor of zero.
 3. Choose **Independent comparison** to evaluate each option against the same
@@ -82,7 +129,7 @@ unverified hypotheses; impact KPIs remain empty until HiGHS executes.
 6. **Generate AI Report** uses the saved execution ID and case ID. It does not
    rerun edited inputs. Numeric findings are rendered deterministically from
    stored solver evidence; OpenAI or local AI can add model-written commentary.
-   Download the report as Markdown.
+   The report downloads automatically as an editable PowerPoint (`.pptx`). Use **Download PowerPoint** to download the same generated file again.
 
 For local development, install Ollama separately from https://ollama.com/download, run
 `ollama pull llama3.2`, then start the server normally with `python app.py`.
@@ -106,7 +153,7 @@ Workbench API:
 | `POST /planner/recommendations` | `{question, baseline?, provider, policy}`; no solver execution |
 | `POST /planner/validate` | `{baseline?, policy, mode, options, action_order?}`; input compatibility only |
 | `POST /planner/simulate` | Same selection plus `confirmed: true`; returns run ID and measured cases |
-| `POST /planner/runs/{run_id}/report` | `{case_id, provider, use_llm}`; report from stored results |
+| `POST /planner/runs/{run_id}/report` | `{case_id, provider, use_llm, format}`; report from stored results |
 
 An option has `{id, title, actions}`. `mode` is `independent` or `combined`.
 Action order entries use `OPTION_ID:zero_based_action_index` and must form an
@@ -121,6 +168,26 @@ in the current compact LP. Fill rate is quantity based rather than OTIF.
 
 Ollama structured-output contract:
 https://docs.ollama.com/capabilities/structured-outputs
+
+### PowerPoint planning reports
+
+**Generate AI Report (PowerPoint)** in the AI Planner and **Generate PowerPoint
+report** in Decision Lab create an editable 16:9 presentation with measured
+baseline/final KPIs, intervention parameters, step progression, market effects,
+production utilization, interpretation and model limitations. The report is
+built from solver evidence; the saved-run AI Planner report does not rerun the
+solver. AI commentary uses the selected provider and keeps its provenance.
+
+Install the updated backend requirements (`python -m pip install -r
+backend/requirements.txt`) to include `python-pptx`. Microsoft PowerPoint and
+LibreOffice are not required on the server. Both the React frontend and the
+Python-only UI download a `.pptx` automatically and offer a repeat download.
+
+Both report APIs accept `"format":"pptx"` and return a `presentation` object
+with `filename`, `mime_type`, `content_base64` and `slide_count`, alongside the
+source `report` and `evidence`. Markdown remains the API default for existing
+clients. The stored-run report still requires a successful, unexpired run and
+case ID. Numeric findings use the executed solver metrics.
 
 ### New: Decision Lab, mathematical stages and CSV input gateway
 
@@ -270,7 +337,7 @@ workflow again after frontend changes.
    python -m uvicorn app:app --reload --port 8000
    ```
 
-3. In a second terminal:
+2. In a second terminal:
 
    ```bash
    cd frontend
@@ -283,6 +350,44 @@ workflow again after frontend changes.
 
 VS Code: press **F5** for the Python API debugging configuration; use
 **Terminal → Run Task → Frontend dev server** for React.
+
+## React control tower dashboard
+
+The React interface at http://localhost:5173 follows the supplied reference
+screens: a fixed dark sidebar, a sticky **Plan in view** selector, a live API
+badge, a light/dark theme switch and an adaptive navigation drawer.
+
+Nine views organize the executive dashboard, geographic network, before/after
+comparison, AI Supply Planner, Decision Lab, solver trace, data maintenance,
+scenario management and PowerPoint reports. Planner selections and completed
+evaluations stay mounted when navigating. Context changes discard responses
+belonging to an older input snapshot.
+
+The six KPI cards, weekly chart, cost split, plant labour, lowest-service
+markets, DC inventory and bottlenecks use the selected solver result, paired
+with its scenario inputs. Screenshot figures are illustrative; the application
+shows the actual synthetic network output. Labour is shared across SKUs.
+Lane alerts compare the peak **SKU-week** flow with its capacity bound; 99.5%
+is the alert threshold. Geographic outlines are bundled locally from Natural
+Earth v5.1.2 public-domain data; node positions are representative and curves
+are shipment relationships.
+
+**Start guided demo** opens eight steps. **Simulate +30% demand** explicitly
+evaluates Italy and France across every modeled SKU and week without changing
+the original baseline. The header can switch between this result, AI/Decision
+Lab runs, working-draft optimizations and saved plans. The saved-plan API
+includes its scenario inputs alongside its result.
+
+**AI Reports** generates an editable PowerPoint for an executed supported
+scenario and lists reports generated in either planning workbench. Its archive
+lasts for the signed-in page session; refresh or logout clears it. Saved plans
+remain in SQLite. Reports from stored AI runs require that run to remain
+available on the backend.
+
+The FastAPI-only interface at http://localhost:8000 remains the separate
+no-Node interface. To see the new React design, use the frontend URL or its
+GitHub Pages deployment. Set VITE_API_URL before building if the API is hosted
+elsewhere, and include the frontend origin in backend CORS_ORIGINS.
 
 ## What is implemented
 
@@ -357,7 +462,7 @@ the UI does not claim to persist edits to all 332,800 enterprise demand rows.
 | Integer vehicles, departures, freight consolidation | Not implemented |
 | Contractual service constraints and true order-level OTIF | Not implemented; market priority weights only |
 | Real RabbitMQ broker/worker and Postgres migrations | Not implemented; synchronous local API + SQLite |
-| Enterprise authentication | Not implemented; demo role headers are **insecure** |
+| Authentication | CSV-backed sign-in, expiring sessions and logout implemented; enterprise SSO and role administration are outside this prototype |
 | Real ERP/o9/WMS publication | Not implemented; mock state transition only |
 | Local Ollama model | Structured recommendations and qualitative reports; deterministic fallback |
 | OpenAI-hosted LLM planner | Optional live adapter; not verified with a live API key |

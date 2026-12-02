@@ -1,4 +1,4 @@
-﻿"""Human-reviewed planning options, strict solver edits, and immutable run evidence.
+"""Human-reviewed planning options, strict solver edits, and immutable run evidence.
 
 Ollama schema contract: https://docs.ollama.com/capabilities/structured-outputs
 Runs are local process memory, expire after one hour, and never publish plans.
@@ -148,6 +148,7 @@ class SimulationRequest(SelectionRequest):
 
 
 class RunReportRequest(StrictModel):
+    format: Literal['markdown', 'pptx'] = 'markdown'
     case_id: str = 'combined'
     provider: Literal['auto', 'openai', 'ollama', 'offline'] = 'auto'
     use_llm: bool = True
@@ -730,6 +731,9 @@ def create_router(default_base, validate_scenario):
                 result['mode'] = 'offline_fallback'
                 result['notice'] += f' AI commentary unavailable or rejected ({type(exc).__name__}); measured report retained.'
         result.update({'run_id': run_id, 'case_id': case['id'], 'executed_at': run['created_at']})
+        if req.format == 'pptx':
+            from powerpoint_report import create_powerpoint_report
+            return create_powerpoint_report(result)
         return result
 
     return router
