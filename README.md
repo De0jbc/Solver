@@ -44,6 +44,17 @@ The default registry is the private, Git-ignored **`data/users.csv`** file.
 Never commit or publish it. Usernames are case-insensitive; passwords are
 case-sensitive. The registry is not exposed through the web API.
 
+For Render, set `INITIAL_ADMIN_USERNAME` and `INITIAL_ADMIN_PASSWORD` as
+service environment variables before the first login: open the service's
+**Environment** page and set both values there. `render.yaml` declares these
+as unsynced variables so secret values are not stored in Git. The app creates
+`data/users.csv` on first sign-in and stores only a salted password hash. The
+Render free filesystem is ephemeral: the initial account can be recreated from
+those environment variables after a restart, but any additional users or
+password changes in the CSV will not persist across redeploys. Persistent
+multi-user registries require a persistent disk and `USERS_CSV_PATH` set to its
+mount path.
+
 To add a user or change a password, run the administrator utility from the
 project root. Passwords are entered through a hidden prompt:
 

@@ -156,6 +156,41 @@ def load_users(path=None) -> dict[str, dict]:
     return users
 
 
+def ensure_initial_user(path=None) -> dict[str, dict]:
+    target = users_csv_path(path)
+    if target.exists():
+        users = load_users(target)
+        if users:
+            return users
+
+    username = os.getenv('INITIAL_ADMIN_USERNAME', '').strip()
+    password = os.getenv('INITIAL_ADMIN_PASSWORD', '')
+    if not username and not password:
+        return load_users(target)
+    if not username or not password:
+        raise AuthConfigurationError('Initial administrator credentials are incomplete')
+    try:
+        key = normalize_username(username)
+        if not 1 <= len(password) <= 1024:
+            raise ValueError('Invalid password length')
+        password_hash = hash_password(password)
+    except ValueError as exc:
+        raise AuthConfigurationError('Initial administrator configuration is invalid') from exc
+
+    target.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        with target.open('x', newline='', encoding='utf-8') as stream:
+            writer = csv.DictWriter(stream, fieldnames=USER_COLUMNS)
+            writer.writeheader()
+            writer.writerow({'username': username, 'display_name': username, 'password': '',
+                             'password_hash': password_hash, 'active': 'true'})
+            stream.flush()
+            os.fsync(stream.fileno())
+    except FileExistsError:
+        return load_users(target)
+    return load_users(target)
+
+
 def _digest(token: str) -> str:
     return hashlib.sha256(token.encode('ascii')).hexdigest()
 
@@ -324,7 +359,7 @@ def install_auth(app):
         _rate_limit(request, key)
         try:
             path = users_csv_path()
-            user = load_users(path).get(key)
+            user = ensure_initial_user(path).get(key)
         except AuthConfigurationError as exc:
             raise HTTPException(503, 'User authentication is unavailable') from exc
         encoded = user['password_hash'] if user and user['active'] else _DUMMY_PASSWORD_HASH

@@ -78,6 +78,34 @@ def test_fixture_credentials_are_hashes_and_private_files_are_not_served(client,
         assert response.status_code == 404
         assert "pbkdf2_sha256$" not in response.text
 
+
+def test_initial_admin_is_created_from_environment_without_storing_plaintext(client,isolated_auth,monkeypatch):
+    isolated_auth.unlink()
+    monkeypatch.setenv("INITIAL_ADMIN_USERNAME","Render.Admin")
+    monkeypatch.setenv("INITIAL_ADMIN_PASSWORD","RenderSecret2026!")
+
+    response = client.post("/auth/login",json={
+        "username":"render.admin","password":"RenderSecret2026!"})
+
+    assert response.status_code == 200,response.text
+    users = auth.load_users(isolated_auth)
+    user = users["render.admin"]
+    assert user["display_name"] == "Render.Admin"
+    assert auth.verify_password("RenderSecret2026!",user["password_hash"])
+    assert b"RenderSecret2026!" not in isolated_auth.read_bytes()
+
+
+def test_partial_initial_admin_configuration_fails_closed(client,isolated_auth,monkeypatch):
+    isolated_auth.unlink()
+    monkeypatch.setenv("INITIAL_ADMIN_USERNAME","Render.Admin")
+    monkeypatch.delenv("INITIAL_ADMIN_PASSWORD",raising=False)
+
+    response = client.post("/auth/login",json={"username":"Render.Admin","password":"x"})
+
+    assert response.status_code == 503
+    assert not isolated_auth.exists()
+
+
 @pytest.mark.parametrize("username",["Javier.Berlinches","javier.berlinches","JAVIER.BERLINCHES","Fernando","fernando"])
 def test_login_is_case_insensitive_and_returns_canonical_identity(client,username):
     session = login(client,username)

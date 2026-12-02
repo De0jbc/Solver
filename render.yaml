@@ -17,3 +17,9 @@ services:
         value: gpt-5-mini
       - key: OPENAI_API_KEY
         sync: false
+      - key: USERS_CSV_PATH
+        value: data/users.csv
+      - key: INITIAL_ADMIN_USERNAME
+        sync: false
+      - key: INITIAL_ADMIN_PASSWORD
+        sync: false
