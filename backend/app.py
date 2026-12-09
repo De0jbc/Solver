@@ -12,6 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel,Field
 from solver import optimize
 from generate_data import generate
+from master_data_scenario import build_test_scenario
 from ai_agent import reply as agent_reply
 from decision_lab import OPTIONS, evaluate
 from planning_report import create_report
@@ -83,6 +84,13 @@ def health():return {'status':'ok','mode':'local-demo'}
 
 @app.get('/scenario')
 def scenario():return BASE
+
+@app.get('/scenario/master-data-test')
+def master_data_test_scenario(periods:int=4,sku_count:int=2,plant_count:int=3,dc_count:int=3,market_count:int=4):
+    try:
+        return build_test_scenario(periods,sku_count,plant_count,dc_count,market_count)
+    except ValueError as exc:
+        raise HTTPException(422,str(exc)) from exc
 
 def validate_scenario_data(data):
     for required in ('periods','skus','plants','dcs','markets','demand','inbound_lanes','outbound_lanes'):

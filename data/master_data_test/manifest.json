@@ -1,0 +1,15 @@
+{
+  "seed": 20261209,
+  "source_dataset": "enterprise_europe",
+  "source_dimensions": {
+    "skus": 80,
+    "plants": 30,
+    "distribution_centers": 45,
+    "markets": 40,
+    "components": 12
+  },
+  "supplemental_tables": 26,
+  "synthetic_test_data_only": true,
+  "not_used_by_solver": true,
+  "source": "Fully synthetic test values; not real company master data."
+}

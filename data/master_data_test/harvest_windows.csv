@@ -1,0 +1,4 @@
+component_id,origin_country,start_week,end_week,available_quantity,quality_grade,season_name
+POTATO,Austria,1,8,18866,A,SYNTHETIC_HARVEST
+OIL,Belgium,8,15,23780,B,SYNTHETIC_HARVEST
+SEASONING,Bulgaria,15,22,5933,B,SYNTHETIC_HARVEST

@@ -18,6 +18,18 @@ def test_optimizer_baseline_and_outage():
     shocked=optimize(original)
     assert shocked['shortage']>base['shortage']
 
+def test_master_data_scenario_uses_existing_solver_endpoint():
+    response=client.get('/scenario/master-data-test')
+    assert response.status_code==200,response.text
+    scenario=response.json()
+    assert scenario['metadata']['synthetic_only'] is True
+    solved=client.post('/solve',json={'scenario':scenario,'save':False})
+    assert solved.status_code==200,solved.text
+    result=solved.json()
+    assert result['status']=='optimal'
+    assert result['solver_engine']=='scipy_highs_milp'
+    assert result['model_stats']['integer_variables']>0
+
 def test_api_planner_and_approval_gate(tmp_path):
     module.DB=tmp_path/'plans.db'
     proposal=client.post('/planner/propose',json={'question':'What if Spain plant is closed?'})

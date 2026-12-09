@@ -463,15 +463,54 @@ interactive solver scenario. The large CSV collection is a **read-only
 stress-test catalog** in React: it can be regenerated through the script, but
 the UI does not claim to persist edits to all 332,800 enterprise demand rows.
 
+### Supplemental synthetic master-data fixtures
+
+`data/master_data_test/` contains 26 supplemental CSV tables with synthetic
+test values for product/quality attributes, recipe versions, materials,
+production lines, suppliers, warehouse zones, customer rules, transport,
+resource calendars, costs, allergen controls, certifications, traceability
+profiles, unit conversions, and example lot/expiry genealogy records. Their
+IDs link to the `enterprise_europe` fixture and are **synthetic test data only**.
+
+`GET /scenario/master-data-test` builds a bounded scenario from the enterprise
+CSV fixture and the supplemental tables. Its default is 2 SKUs, 3 plants, 3 DCs,
+4 markets and 4 weeks; dimensions can be set up to 8. Submit the returned
+scenario to the existing `POST /solve` endpoint. It uses the existing solver,
+not a separate optimization engine.
+
+The adapter currently models SKU/plant production limits, weekly production
+line capacity and min/max batch bounds, supplier/material capacity and minimum
+orders, warehouse capacity, DC/SKU compatibility, and market fill-rate targets.
+The rest of the supplemental tables (including allergens, organic
+certification, expiry, and traceability) remain test data and are not yet
+enforced by the optimization model. The bounded line formulation represents at
+most one batch per line/SKU/week; sequencing, changeovers, shifts as decisions,
+and order-level traceability are not implemented.
+
+Regenerate from the repository root with:
+
+```powershell
+python backend/generate_master_data_test.py
+```
+
+Validate the fixture from `backend/` with:
+
+```powershell
+python -m pytest -q test_master_data_test.py
+```
+
 ## Important limitations versus v2.2 design
 
 | Capability | This repository |
 |---|---|
-| Multi-period, SKU, basic BOM/labor, inbound lead time | Implemented (continuous LP) |
+| Multi-period, SKU, BOM/labor, inbound lead time | Implemented (LP) |
+| SKU/plant eligibility, line selection and batch bounds | Partial (bounded MILP; one batch per line/SKU/week) |
+| Supplier selection, minimum order quantities and raw-material inventory | Partial (bounded MILP) |
+| DC/SKU compatibility, storage capacity and market fill-rate targets | Implemented for the bounded master-data scenario |
 | Age buckets, expiry, reservations, shelf-life, FEFO | Not implemented |
-| Minimum batches, sequence-dependent changeovers | Not implemented |
+| Sequence-dependent setup/changeover, overtime and shift selection | Not implemented |
 | Integer vehicles, departures, freight consolidation | Not implemented |
-| Contractual service constraints and true order-level OTIF | Not implemented; market priority weights only |
+| Order-level service constraints and true OTIF | Not implemented; market fill-rate targets are aggregate |
 | Real RabbitMQ broker/worker and Postgres migrations | Not implemented; synchronous local API + SQLite |
 | Authentication | CSV-backed sign-in, expiring sessions and logout implemented; enterprise SSO and role administration are outside this prototype |
 | Real ERP/o9/WMS publication | Not implemented; mock state transition only |

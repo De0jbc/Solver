@@ -1,0 +1,13 @@
+supplier_id,supplier_name,country,active,reliability_score,valid_from,valid_to
+SUP-001,Synthetic Supplier 1,Austria,true,0.824,2027-01-01,2027-12-31
+SUP-002,Synthetic Supplier 2,Belgium,true,0.822,2027-01-01,2027-12-31
+SUP-003,Synthetic Supplier 3,Bulgaria,true,0.885,2027-01-01,2027-12-31
+SUP-004,Synthetic Supplier 4,Croatia,true,0.942,2027-01-01,2027-12-31
+SUP-005,Synthetic Supplier 5,Cyprus,true,0.93,2027-01-01,2027-12-31
+SUP-006,Synthetic Supplier 6,Czechia,true,0.953,2027-01-01,2027-12-31
+SUP-007,Synthetic Supplier 7,Denmark,true,0.908,2027-01-01,2027-12-31
+SUP-008,Synthetic Supplier 8,Estonia,true,0.886,2027-01-01,2027-12-31
+SUP-009,Synthetic Supplier 9,Finland,true,0.864,2027-01-01,2027-12-31
+SUP-010,Synthetic Supplier 10,France,true,0.926,2027-01-01,2027-12-31
+SUP-011,Synthetic Supplier 11,Germany,true,0.908,2027-01-01,2027-12-31
+SUP-012,Synthetic Supplier 12,Greece,true,0.874,2027-01-01,2027-12-31
