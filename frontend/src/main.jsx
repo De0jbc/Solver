@@ -14,6 +14,7 @@ import {request as call} from './authClient.js';
 import {downloadPowerPoint} from './reportDownload.js';
 import ExecutiveDashboard from './ExecutiveDashboard.jsx';
 import GuidedDemo from './GuidedDemo.jsx';
+import ImplementationReadiness from './ImplementationReadiness.jsx';
 import {Icon} from './icons.jsx';
 import './style.css';
 import './workspace.css';
@@ -34,7 +35,8 @@ const NAV=[
  ['constraint-violations','Constraint Violations','alert'],
  ['prompt-catalogue','AI Prompt Catalogue','file'],
  ['prompt-management','AI Prompt Management','database'],
- ['prompt-playground','Prompt Playground','flask']
+ ['prompt-playground','Prompt Playground','flask'],
+ ['readiness','Implementation Readiness','activity']
 ];
 const WORKSPACE_ROUTES=['constraint-builder','constraint-assistant','constraints','constraint-violations','prompt-catalogue','prompt-management','prompt-playground'];
 const NAV_GROUPS=[['Control Tower',NAV.filter(item=>item[0]!=='ai'&&!WORKSPACE_ROUTES.includes(item[0]))],['Constraint Workbench',NAV.filter(item=>item[0].startsWith('constraint'))],['AI Workspace',NAV.filter(item=>item[0]==='ai'||item[0].startsWith('prompt-'))]];
@@ -214,6 +216,7 @@ function App(){
     <div className="workspace-view" data-view="reports" hidden={active!=='reports'}><PageHeading eyebrow="AI REPORTS" title="Turn solver evidence into a decision brief">Editable PowerPoint reports with actual KPIs, intervention details, market effects and the selected AI provider's interpretation.</PageHeading><section className="panel workspace-report-generator"><div><Icon name="file" size={28}/><h2>{selected.title}</h2><p>{selected.reportContext?'Generate a report for this executed scenario.':'Choose an executed AI or Decision Lab scenario, or generate a report from either planning workbench.'}</p></div><div className="workspace-report-controls"><label>Report writer<select value={reportProvider} onChange={event=>setReportProvider(event.target.value)}><option value="auto">Automatic</option><option value="offline">Deterministic offline</option><option value="openai">OpenAI</option><option value="ollama">Ollama local</option></select></label><button disabled={!selected.reportContext||reportBusy} onClick={generateCurrentReport}><Icon name="download" size={17}/>{reportBusy?'Generating PowerPoint...':'Generate PowerPoint'}</button></div></section>{reportError&&<div className="alert" role="alert">{reportError}</div>}<section className="panel"><div className="workspace-section-heading"><h2>Generated reports</h2><span className="workspace-outline-tag">{reports.length} reports this session</span></div>{reports.length?<div className="workspace-report-list">{reports.map(item=><article key={item.id}><div className="workspace-report-icon"><Icon name="file" size={23}/></div><div><strong>{item.title}</strong><small>{item.response.presentation.filename}</small><span>{item.response.presentation.slide_count} slides | {item.response.mode} | {date(item.createdAt)}</span></div><button className="outline" onClick={()=>downloadReport(item)}><Icon name="download" size={17}/> Download .pptx</button></article>)}</div>:<div className="workspace-report-empty"><Icon name="file" size={38}/><h3>Your decision briefs will appear here</h3><p>Generate a report after simulating a scenario. Its downloadable PowerPoint stays available while this session is open.</p><div className="actions"><button className="outline" onClick={()=>navigate('ai')}>Open AI Supply Planner</button><button className="outline" onClick={()=>navigate('decision-lab')}>Open Decision Lab</button></div></div>}</section></div>
     <div className="workspace-view" hidden={!WORKSPACE_ROUTES.includes(active)}>{original&&<AIWorkspace route={WORKSPACE_ROUTES.includes(active)?active:"constraint-builder"} baseline={selectedScenario||original} call={call} onNavigate={navigate} onScenario={(scenario,before,after,meta)=>acceptScenario("Constraint Workbench",scenario,before,after,meta,selectedScenario||original)} onPrompt={text=>{setPlannerBase(selectedScenario||original);setPlannerLabel(selected.title);setPlannerPrompt({id:crypto.randomUUID(),text});navigate("ai");}}/>}</div>
     <p className="workspace-data-note">All network data is synthetic and built for this demonstration. It describes no real company, facility or market.</p>
+    <div className="workspace-view" data-view="readiness" hidden={active!=='readiness'}><ImplementationReadiness call={call}/></div>
    </main>
    <footer className="workspace-footer">Product demonstration on a synthetic network. Results come from the European Supply Chain Solver LP engine (HiGHS); a reduced-scope model for planning exploration.</footer>
   </div>

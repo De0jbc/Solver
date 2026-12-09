@@ -368,11 +368,11 @@ The React interface at http://localhost:5173 follows the supplied reference
 screens: a fixed dark sidebar, a sticky **Plan in view** selector, a live API
 badge, a light/dark theme switch and an adaptive navigation drawer.
 
-Nine views organize the executive dashboard, geographic network, before/after
+Ten views organize the executive dashboard, geographic network, before/after
 comparison, AI Supply Planner, Decision Lab, solver trace, data maintenance,
-scenario management and PowerPoint reports. Planner selections and completed
-evaluations stay mounted when navigating. Context changes discard responses
-belonging to an older input snapshot.
+scenario management, PowerPoint reports and implementation readiness. Planner
+selections and completed evaluations stay mounted when navigating. Context
+changes discard responses belonging to an older input snapshot.
 
 The six KPI cards, weekly chart, cost split, plant labour, lowest-service
 markets, DC inventory and bottlenecks use the selected solver result, paired
@@ -725,3 +725,26 @@ backend dependencies. `--output` optionally saves synthetic test screenshots.
 Python (PSF), SciPy (BSD), HiGHS (MIT), FastAPI (MIT), React (MIT),
 SQLite (public domain), Vite (MIT). No commercial solver license or paid LLM
 subscription is required. Hosting, compute and support may still have costs.
+
+## Decision Management foundation
+
+The authenticated **Implementation Readiness** view is available in both
+interfaces. It reads the 30-item P0–P4 delivery backlog and the matching
+requirements traceability matrix from `docs/implementation_backlog.csv` and
+`docs/requirements_traceability.csv`. Its technical and business gates are
+separate; evidence-path checks confirm that referenced files exist, not that
+their tests have passed or business owners have approved them.
+
+`GET /planning/catalogues` exposes the read-only catalogue of 57 decisions
+across Production, Location, Calendar, Purchasing and Inventory, plus objective,
+KPI, constraint and master-data definitions. `GET /implementation/readiness`
+returns priority counts, implementation coverage, food-safety gate blockers and
+traceability metrics. Both endpoints require an authenticated session.
+
+This is the framework foundation, not a configurable decision-authorization
+feature: `FIXED` and `BOUNDED` modes are catalogued but not configurable in the
+solver, and the catalogue does not enable unimplemented food-safety constraints.
+The current backlog therefore reports no technically or business-validated
+requirements. `docs/solver_benchmark_baseline.csv` records the compact LP
+baseline and its measurement limitations; it is not an enterprise-scale
+performance certification. All repository example data remains synthetic.

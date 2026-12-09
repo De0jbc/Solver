@@ -17,6 +17,8 @@ from ai_agent import reply as agent_reply
 from decision_lab import OPTIONS, evaluate
 from planning_report import create_report
 from ollama_agent import status as ollama_status
+from planning_catalog import get_catalogues
+from implementation_readiness import get_implementation_readiness
 
 ROOT=Path(__file__).resolve().parent.parent
 DB=Path(os.getenv('PLANS_DB_PATH') or ROOT/'data'/'plans.db')
@@ -81,6 +83,14 @@ def guard(role,expected):
 @app.head('/health',include_in_schema=False)
 @app.get('/health')
 def health():return {'status':'ok','mode':'local-demo'}
+
+@app.get('/planning/catalogues')
+def planning_catalogues():return get_catalogues()
+
+@app.get('/implementation/readiness')
+def implementation_readiness():
+    try:return get_implementation_readiness()
+    except ValueError as exc:raise HTTPException(503,str(exc)) from exc
 
 @app.get('/scenario')
 def scenario():return BASE

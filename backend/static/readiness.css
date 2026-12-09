@@ -1,0 +1,6 @@
+body[data-readiness-active=true] .layout main>:not(#readiness):not(#sa-session){display:none!important}
+.standalone-readiness{scroll-margin-top:20px}
+.standalone-readiness .wb-table{overflow:auto}
+.standalone-readiness .wb-table table{min-width:1050px}
+.standalone-readiness .wb-alert,.standalone-readiness .wb-success{margin:0 0 18px}
+.standalone-readiness .wb-stats{margin:18px 0}

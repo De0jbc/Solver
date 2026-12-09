@@ -79,6 +79,19 @@ def test_fixture_credentials_are_hashes_and_private_files_are_not_served(client,
         assert "pbkdf2_sha256$" not in response.text
 
 
+def test_planning_catalogues_and_readiness_require_authenticated_session(client):
+    assert client.get('/planning/catalogues').status_code == 401
+    assert client.get('/implementation/readiness').status_code == 401
+    session = login(client)
+    headers = bearer(session)
+    catalogues = client.get('/planning/catalogues', headers=headers)
+    readiness = client.get('/implementation/readiness', headers=headers)
+    assert catalogues.status_code == 200
+    assert len(catalogues.json()['decisions']) == 57
+    assert readiness.status_code == 200
+    assert readiness.json()['summary']['total'] == 30
+
+
 def test_initial_admin_is_created_from_environment_without_storing_plaintext(client,isolated_auth,monkeypatch):
     isolated_auth.unlink()
     monkeypatch.setenv("INITIAL_ADMIN_USERNAME","Render.Admin")
