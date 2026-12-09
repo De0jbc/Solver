@@ -8,8 +8,8 @@ export default function EnterpriseShell({active,onNavigate,context,datasets=[],s
  const [collapsed,setCollapsed]=useState(()=>{try{return localStorage.getItem('supplysolver-sidebar-collapsed')==='true';}catch{return false;}});
  const [groups,setGroups]=useState(()=>{try{return JSON.parse(localStorage.getItem('supplysolver-nav-groups'))||[];}catch{return [];}});
  const [mobile,setMobile]=useState(false),[drawer,setDrawer]=useState(''),[search,setSearch]=useState(''),[matches,setMatches]=useState([]),[searching,setSearching]=useState(false),[form,setForm]=useState(context||{}),[language,setLang]=useState(getLanguage),[applying,setApplying]=useState(false),[error,setError]=useState('');
- const root=useRef(null),copilotRoot=useRef(null),copilot=useRef(null),current=useRef({context,getCopilotContext,onProposal,onNavigate});
- current.current={context,getCopilotContext,onProposal,onNavigate};
+ const root=useRef(null),copilotRoot=useRef(null),copilot=useRef(null),current=useRef({context,getCopilotContext,onProposal,onNavigate,onRun});
+ current.current={context,getCopilotContext,onProposal,onNavigate,onRun};
  const info=routeInfo(active)||{label:active,group:''};
  const activeGroup=info.group;
  useEffect(()=>subscribeLanguage(()=>setLang(getLanguage())),[]);
@@ -17,7 +17,7 @@ export default function EnterpriseShell({active,onNavigate,context,datasets=[],s
  useEffect(()=>{try{localStorage.setItem('supplysolver-sidebar-collapsed',String(collapsed));localStorage.setItem('supplysolver-nav-groups',JSON.stringify(groups));}catch{}},[collapsed,groups]);
  useEffect(()=>{setMobile(false);setGroups(old=>old.includes(activeGroup)?old:[...old,activeGroup]);},[active,activeGroup]);
  useEffect(()=>{if(drawer!=='context')setForm(context||{});},[context,drawer]);
- useEffect(()=>{let alive=true;import('../../backend/static/enterprise-copilot.js').then(module=>{if(alive)copilot.current=module.mountCopilot({root:copilotRoot.current,call,getContext:()=>current.current.getCopilotContext(),onNavigate:id=>current.current.onNavigate(id),onProposal:proposal=>current.current.onProposal(proposal)});});return()=>{alive=false;copilot.current?.destroy();};},[call]);
+ useEffect(()=>{let alive=true;import('../../backend/static/enterprise-copilot.js').then(module=>{if(alive)copilot.current=module.mountCopilot({root:copilotRoot.current,call,getContext:()=>current.current.getCopilotContext(),onNavigate:id=>current.current.onNavigate(id),onProposal:proposal=>current.current.onProposal(proposal),onRun:options=>current.current.onRun(options)});});return()=>{alive=false;copilot.current?.destroy();};},[call]);
  useEffect(()=>{copilot.current?.update?.();},[context,active]);
  useEffect(()=>{const ai=e=>copilot.current?.open(e.detail),ctx=()=>{setForm(current.current.context||{});setDrawer('context');};window.addEventListener('supplysolver-open-copilot',ai);window.addEventListener('supplysolver-open-context',ctx);return()=>{window.removeEventListener('supplysolver-open-copilot',ai);window.removeEventListener('supplysolver-open-context',ctx);};},[]);
  useEffect(()=>{const key=e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();setDrawer('search');}if(e.key==='Escape'){setDrawer('');setMobile(false);}};document.addEventListener('keydown',key);return()=>document.removeEventListener('keydown',key);},[]);

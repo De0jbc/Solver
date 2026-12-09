@@ -370,6 +370,15 @@ scenario and planning-horizon context; a light theme by default with a
 persisted dark-theme option; and a contextual AI Copilot shortcut. Existing
 route IDs and their legacy aliases remain supported.
 
+The Overview resolves and validates the active dataset, scenario, horizon and
+objective before enabling **Run Optimization**. Starting a run is asynchronous;
+the interface polls the owned execution record and displays the actual solver
+result when complete, including after a page refresh. The readiness panel shows
+the effective configuration and keeps **Advanced Configuration** available.
+Copilot also accepts exact “run optimization” commands in English, Spanish or
+Catalan; voice recognition is browser-dependent, and other spoken instructions
+are shown for review rather than applied.
+
 The Control Tower prioritizes total physical cost, customer fill rate, closing
 inventory in cases and aggregate plant labour utilization, followed by
 unserved demand, production and transportation cost. The weekly chart, cost

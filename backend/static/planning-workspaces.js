@@ -1,5 +1,6 @@
 /* Shared operational workspaces. Presentation and validated API orchestration only. */
 import {t,translateDOM,formatNumber,formatDate,subscribeLanguage} from './enterprise-core.js';
+import {startExecution} from './execution-client.js';
 import './report-download.js';
 
 const clone=value=>value==null?value:structuredClone(value);
@@ -448,7 +449,7 @@ export function mountPlanningWorkspace(initial){
    }
    if(action==='run-optimization'){
     if(!current())throw Error('Select a dataset first.');
-    const inputSnapshot=clone(current()),data=await call('/api/ui/execute',{scenario:inputSnapshot,policy:state.policy,context:context()});
+    const inputSnapshot=clone(current()),data=await startExecution(call,{scenario:inputSnapshot,policy:state.policy,context:context(),channel:'template',instruction:'Run optimization from Guided Planning'});
     const result=data.result||data;
     if(data.context)options.context={...context(),...data.context};
     if(result.status!=='optimal'){

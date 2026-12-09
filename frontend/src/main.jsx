@@ -4,6 +4,7 @@ import {createPortal} from 'react-dom';
 import Auth from './Auth.jsx';
 import {request as call} from './authClient.js';
 import {downloadPowerPoint} from './reportDownload.js';
+import {startExecution,waitForExecution} from '../../backend/static/execution-client.js';
 import {Icon} from './icons.jsx';
 import EnterpriseShell from './EnterpriseShell.jsx';
 import {getRoute,routeInfo,t,getLanguage,subscribeLanguage,translateDOM} from '../../backend/static/enterprise-core.js';
@@ -36,7 +37,7 @@ function WorkspaceCache({cacheKey,children}){
 }
 function App(){
  const [active,setActive]=useState(getRoute),[language,setLanguage]=useState(getLanguage),[theme,setTheme]=useState(()=>{try{return localStorage.getItem('supply-control-theme')==='dark'?'dark':'light';}catch{return 'light';}});
- const [uiContext,setUiContext]=useState(null),[datasets,setDatasets]=useState([]),[uiUser,setUiUser]=useState(null),[scenarioOptions,setScenarioOptions]=useState([]),[failure,setFailure]=useState(null),[proposalRequest,setProposalRequest]=useState(null);
+ const [uiContext,setUiContext]=useState(null),[datasets,setDatasets]=useState([]),[uiUser,setUiUser]=useState(null),[scenarioOptions,setScenarioOptions]=useState([]),[failure,setFailure]=useState(null),[proposalRequest,setProposalRequest]=useState(null),[readiness,setReadiness]=useState(null);
  const [original,setOriginal]=useState(null),[working,setWorking]=useState(null),[baseline,setBaseline]=useState(null);
  const [snapshots,setSnapshots]=useState([]),[selectedId,setSelectedId]=useState('baseline');
  const [loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState(''),[apiOnline,setApiOnline]=useState(null),[planLoading,setPlanLoading]=useState(false);
@@ -47,7 +48,7 @@ function App(){
  const [labBase,setLabBase]=useState(null),[labLabel,setLabLabel]=useState('Baseline plan');
  const [reports,setReports]=useState([]),[reportProvider,setReportProvider]=useState('auto'),[reportBusy,setReportBusy]=useState(false),[reportError,setReportError]=useState('');
  const [tourOpen,setTourOpen]=useState(false),[tourStep,setTourStep]=useState(0),[demoBusy,setDemoBusy]=useState(false),[demoError,setDemoError]=useState(''),[demoId,setDemoId]=useState(null);
- const mounted=useRef(true),snapshotsRef=useRef([]),knownResults=useRef(new WeakMap()),serial=useRef(0),tourPlanner=useRef(null),contextRef=useRef(null),pendingProposals=useRef(null);
+ const mounted=useRef(true),snapshotsRef=useRef([]),knownResults=useRef(new WeakMap()),serial=useRef(0),tourPlanner=useRef(null),contextRef=useRef(null),pendingProposals=useRef(null),monitoredExecutions=useRef(new Set());
  const baselinePlan={id:'baseline',title:t('Baseline plan'),scenario:original,result:baseline,before:baseline,baselineScenario:original,source:'Baseline',createdAt:null};
  const selected=snapshots.find(item=>item.id===selectedId)||baselinePlan;
  const selectedResult=selected.result,selectedScenario=selected.scenario||original;
@@ -61,8 +62,8 @@ function App(){
  useEffect(()=>{const changed=()=>setActive(getRoute());window.addEventListener('hashchange',changed);return()=>window.removeEventListener('hashchange',changed);},[]);
  useEffect(()=>{document.body.classList.add('workspace-mounted');document.documentElement.style.colorScheme=theme;try{localStorage.setItem('supply-control-theme',theme);}catch{}return()=>{document.body.classList.remove('workspace-mounted');document.documentElement.style.colorScheme='';};},[theme]);
  const navigate=useCallback(value=>{const id=getRoute(value);setActive(id);if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);window.scrollTo({top:0,left:0,behavior:'instant'});},[]);
- const refresh=useCallback(async()=>{const values=await Promise.allSettled([call('/api/ui/events'),call('/api/constraints/scenarios')]);if(!mounted.current)return;if(values[0].status==='fulfilled')setEvents(values[0].value.events||[]);if(values[1].status==='fulfilled')setScenarioOptions(values[1].value.scenarios||[]);},[]);
- useEffect(()=>{let alive=true;mounted.current=true;(async()=>{try{const boot=await call('/api/ui/bootstrap');if(!alive)return;setUiContext(boot.context);setDatasets(boot.datasets||[]);setUiUser(boot.user);setEvents(boot.events||[]);setOriginal(boot.scenario);setWorking(copy(boot.scenario));setPolicy(boot.context?.policy||'balanced');setPlannerBase(boot.scenario);setLabBase(boot.scenario);setApiOnline(true);if(boot.execution?.result){const e=boot.execution;recordSnapshot({id:e.execution_id||e.id,title:t('Restored execution'),source:'Saved execution',scenario:e.scenario||boot.scenario,result:e.result,before:null,baselineScenario:boot.scenario,planId:e.plan_id,createdAt:e.executed_at||e.created_at});}await refresh();}catch(exc){if(alive){setError(exc.message);setApiOnline(false);}}finally{if(alive)setLoading(false);}})();return()=>{alive=false;mounted.current=false;};},[]);
+ const refresh=useCallback(async()=>{const values=await Promise.allSettled([call('/api/ui/events'),call('/api/constraints/scenarios'),call('/api/ui/readiness')]);if(!mounted.current)return;if(values[0].status==='fulfilled')setEvents(values[0].value.events||[]);if(values[1].status==='fulfilled')setScenarioOptions(values[1].value.scenarios||[]);if(values[2].status==='fulfilled')setReadiness(values[2].value);},[]);
+ useEffect(()=>{let alive=true;mounted.current=true;(async()=>{try{const boot=await call('/api/ui/bootstrap');if(!alive)return;setUiContext(boot.context);setDatasets(boot.datasets||[]);setUiUser(boot.user);setEvents(boot.events||[]);setReadiness(boot.readiness||null);setOriginal(boot.scenario);setWorking(copy(boot.scenario));setPolicy(boot.context?.policy||'balanced');setPlannerBase(boot.scenario);setLabBase(boot.scenario);setApiOnline(true);if(boot.execution?.result){const e=boot.execution;recordSnapshot({id:e.execution_id||e.id,title:t('Restored execution'),source:'Saved execution',scenario:e.scenario||boot.scenario,result:e.result,before:null,baselineScenario:boot.scenario,planId:e.plan_id,createdAt:e.executed_at||e.created_at});}await refresh();if(alive&&boot.readiness?.active_execution_id)void resumeOptimization(boot.readiness.active_execution_id,boot.scenario);}catch(exc){if(alive){setError(exc.message);setApiOnline(false);}}finally{if(alive)setLoading(false);}})();return()=>{alive=false;mounted.current=false;};},[]);
  useEffect(()=>{if(!['scenarios','approvals','reports'].includes(active))return;let alive=true;call('/plans').then(rows=>{if(alive)setPlans(rows);}).catch(exc=>{if(alive)setError(exc.message);});return()=>{alive=false;};},[active]);
  async function applyContext(next,{preferencesOnly=false}={}){
   const current=contextRef.current?.context||uiContext;
@@ -135,18 +136,35 @@ function App(){
   if(outage){source.plants[chosen].capacity=source.plants[chosen].capacity.map(()=>0);source.plants[chosen].labor_hours=source.plants[chosen].labor_hours.map(()=>0);}
   return source;
  }
- async function runOptimization(){
-  if(!working||busy)return;setBusy(true);setError('');setFailure(null);setUiContext(current=>({...current,status:'running'}));
+ function applyOptimizationResult(response,source){
+  const result=response.result;
+  if(response.baseline&&!response.baseline.workspace_constraints)setOriginal(copy(response.baseline));
+  setUiContext(response.context||{...uiContext,status:response.status||result?.status,last_execution:new Date().toISOString()});
+  if(response.status!=='completed'||result?.status!=='optimal'){
+   setFailure({status:response.status||result?.status||'failed',error:response.error||result?.message,execution_id:response.execution_id});
+   setBaseline(null);setSelectedId('baseline');return;
+  }
+  setFailure(null);
+  const prior=selectedResult,scenario=response.scenario||source;
+  recordSnapshot({id:response.execution_id,title:contextLabel+' · '+(response.effective_configuration?.policy||uiContext?.policy||policy),source:'Standard planning',scenario,result,before:prior&&comparable(selectedScenario,source)?prior:null,baselineScenario:original,planId:response.plan_id,createdAt:response.context?.last_execution});
+  setWorking(copy(source));
+ }
+ async function resumeOptimization(executionId,fallbackScenario){
+  if(monitoredExecutions.current.has(executionId))return;
+  monitoredExecutions.current.add(executionId);setBusy(true);setError('');setUiContext(current=>({...current,status:'running'}));
+  try{const response=await waitForExecution(call,executionId);if(mounted.current){applyOptimizationResult(response,response.baseline||fallbackScenario);await refresh();}}
+  catch(exc){if(mounted.current){setError(exc.message);setFailure({status:'failed',error:exc.message});setUiContext(current=>({...current,status:'failed'}));}}
+  finally{monitoredExecutions.current.delete(executionId);if(mounted.current)setBusy(false);}
+ }
+ async function runOptimization({channel='one_click',instruction=''}={}){
+  if(!working||busy)return null;setBusy(true);setError('');setFailure(null);setUiContext(current=>({...current,status:'running'}));
   try{
-   const source=candidate(),response=await call('/api/ui/execute',{method:'POST',body:JSON.stringify({scenario:source,policy:uiContext?.policy||policy,expected_version:uiContext?.version})});
-   const result=response.result;
-   if(response.baseline&&!response.baseline.workspace_constraints)setOriginal(copy(response.baseline));
-   setUiContext(response.context||{...uiContext,status:response.status||result?.status,last_execution:new Date().toISOString()});
-   if(result?.status!=='optimal'){setFailure(response);setBaseline(null);setSelectedId('baseline');await refresh();return;}
-   const prior=selectedResult;
-   recordSnapshot({id:response.execution_id,title:contextLabel+' · '+(response.context?.policy||policy),source:'Standard planning',scenario:response.scenario||source,result,before:prior&&comparable(selectedScenario,source)?prior:null,baselineScenario:original,planId:response.plan_id,createdAt:response.context?.last_execution});
-   setWorking(copy(source));await refresh();
-  }catch(exc){setError(exc.message);setFailure({status:'failed',error:exc.message});setBaseline(null);setSelectedId('baseline');setUiContext(current=>({...current,status:'failed'}));}finally{setBusy(false);}
+   const source=candidate(),response=await startExecution(call,{scenario:source,policy:uiContext?.policy||policy,expected_version:uiContext?.version,channel,instruction},execution=>{
+    if(execution.status==='queued'||execution.status==='running')setReadiness(current=>({...current,status:'EXECUTING',can_execute:false,active_execution_id:execution.execution_id}));
+   });
+   applyOptimizationResult(response,source);await refresh();return response;
+  }catch(exc){setError(exc.message);setFailure({status:'failed',error:exc.message});setBaseline(null);setSelectedId('baseline');setUiContext(current=>({...current,status:'failed'}));return {status:'failed',error:exc.message};}
+  finally{setBusy(false);}
  }
  async function comparePolicies(){
   if(!working||!original)return;setBusy(true);setError('');
@@ -201,7 +219,7 @@ function App(){
  function renderWorkspace(){
   if(loading)return <section className="panel ss-empty" role="status"><span className="ss-loading-dot"/><h2>{t('Loading planning context…')}</h2><p>{t('No optimization is started automatically.')}</p></section>;
   if(!original)return <EmptyPanel onNavigate={navigate}>{error||t('No dataset selected. Choose a validated dataset to begin.')}</EmptyPanel>;
-  if(active==='dashboard'||active==='alerts')return <ExecutiveDashboard scenario={selectedScenario} plan={selectedResult} baselinePlan={referencePlan} baselineScenario={selected.baselineScenario||original} context={uiContext} status={busy?'running':failure?.status||uiContext?.status} stale={stale||['outdated','results_outdated'].includes(uiContext?.status)} failure={failure} events={events} alertsOnly={active==='alerts'} onNavigate={navigate} onOpenPlanner={()=>openCopilot()} onRun={runOptimization} loading={loading||busy} demoSignal={selected.demoSignal}/>;
+  if(active==='dashboard'||active==='alerts')return <ExecutiveDashboard scenario={selectedScenario} plan={selectedResult} baselinePlan={referencePlan} baselineScenario={selected.baselineScenario||original} context={uiContext} readiness={readiness} status={busy?'running':failure?.status||uiContext?.status} stale={stale||['outdated','results_outdated'].includes(uiContext?.status)} failure={failure} events={events} alertsOnly={active==='alerts'} onNavigate={navigate} onOpenPlanner={()=>openCopilot()} onRun={runOptimization} loading={loading||busy} demoSignal={selected.demoSignal}/>;
   if(PLANNING_ROUTES.includes(active))return <PlanningWorkspaces {...commonPlanning} route={active}/>;
   if(active==='network')return selectedResult?<><PageHeading eyebrow="Control Tower" title="Supply Chain Network">{t('Explore the actual executed flows in the selected planning scenario.')}</PageHeading><NetworkView baseline={referencePlan} candidate={selectedResult} market={marketList.includes(networkMarket)?networkMarket:'All'} onMarketChange={setNetworkMarket} marketList={marketList} scenario={selectedScenario} baselineScenario={selected.baselineScenario||original}/></>:<EmptyPanel onNavigate={navigate}/>;
   if(active==='ai')return <><div className="workspace-context-bar"><span>{t('Planning reference')}: <strong>{plannerLabel}</strong></span><button className="outline" onClick={()=>{setPlannerBase(working);setPlannerLabel(t('Working draft snapshot'));}}>{t('Use working draft')}</button></div><AIPlanner base={plannerBase} call={call} onScenarioReady={acceptAI} onReportGenerated={onAIReport} promptRequest={plannerPrompt}/></>;

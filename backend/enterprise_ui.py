@@ -13,7 +13,7 @@ from typing import Any, Literal
 from uuid import uuid4
 import json
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field
 
 from auth import get_current_user
@@ -100,6 +100,8 @@ class ExecuteInput(StrictModel):
     expected_version: int | None = Field(default=None, ge=1)
     prompt_id: str | None = Field(default=None, max_length=100)
     prompt_version: int | None = Field(default=None, ge=1)
+    channel: Literal["one_click", "text", "voice", "template"] = "one_click"
+    instruction: str = Field(default="", max_length=1200)
 
 
 class EventInput(StrictModel):
@@ -182,7 +184,8 @@ def _datasets(default_base):
 
 
 def _public_execution(row):
-    return {key: value for key, value in row.items() if key not in {"scenario", "result", "owner_user_id"}}
+    return {key: value for key, value in row.items()
+            if key not in {"scenario", "result", "baseline_scenario", "context_snapshot", "owner_user_id"}}
 
 
 def create_router(default_base, validate_scenario, solve_callback,
@@ -231,6 +234,97 @@ def create_router(default_base, validate_scenario, solve_callback,
             if evidence.get("stale"):
                 context["status"] = "outdated"
         return context, source
+
+    def resolve_configuration(user, body=None, active_context=None, active_source=None):
+        body = body or ExecuteInput()
+        context, stored = (active_context, active_source) if active_context is not None else current(user)
+        supplied = body.context or {}
+        if supplied.get("scenario_id") not in (None, context.get("scenario_id")):
+            raise HTTPException(409, "The requested scenario is no longer active")
+        if supplied.get("dataset_id") not in (None, context.get("dataset_id")):
+            raise HTTPException(409, "The planning dataset changed; reload before running")
+        source = validated(body.scenario if body.scenario is not None else stored or default_base)
+        policy_value = body.policy or supplied.get("policy") or context.get("policy") or settings().get("default_policy") or "balanced"
+        policy = _policy(policy_value)
+        dataset_id = context.get("dataset_id") or "compact"
+        dataset = next((item for item in _datasets(default_base) if item["id"] == dataset_id), None)
+        if not dataset or not dataset["solver_ready"]:
+            raise HTTPException(409, "The active dataset is not optimization-ready; select a supported dataset")
+        if source["periods"] > dataset["max_horizon"]:
+            raise HTTPException(422, "The active dataset does not support this planning horizon")
+        requested_horizon = supplied.get("horizon")
+        if requested_horizon is not None:
+            if isinstance(requested_horizon, bool) or not isinstance(requested_horizon, int):
+                raise HTTPException(422, "Planning horizon must be an integer")
+            if requested_horizon != source["periods"] and body.scenario is None:
+                raise HTTPException(409, "The planning horizon changed; reload the active context before running")
+        selected_plants = supplied.get("selected_plants", context.get("selected_plants", []))
+        if (not isinstance(selected_plants, list)
+                or any(not isinstance(plant, str) for plant in selected_plants)
+                or len(set(selected_plants)) != len(selected_plants)):
+            raise HTTPException(422, "Selected plants must be a unique list")
+        if set(selected_plants) - set(source["plants"]):
+            raise HTTPException(422, "Selected plants must belong to the active mathematical scenario")
+        persisted = any(row.get("owner_user_id") == user_id(user) for row in store().read(TABLE_CONTEXT))
+        scenario_source = "explicit_request" if body.scenario is not None else (
+            "saved_workspace_context" if persisted and stored is not None else "application_default")
+        policy_source = "explicit_request" if body.policy is not None else (
+            "saved_workspace_context" if persisted else "workspace_preference")
+        configuration = {
+            "company": context["company"],
+            "industry": context["industry"],
+            "dataset_id": dataset_id,
+            "dataset_name": dataset["name"],
+            "dataset_version": None,
+            "scenario_fingerprint": baseline_id(source),
+            "planning_context_version": context["version"],
+            "scenario_id": context.get("scenario_id"),
+            "horizon": source["periods"],
+            "granularity": context.get("granularity", "weekly"),
+            "selected_plants": selected_plants,
+            "policy": policy,
+            "resolution_sources": {"scenario": scenario_source, "policy": policy_source},
+            "mandatory_constraint_service": bool(constraint_run_callback),
+        }
+        return context, source, policy, configuration
+
+    def active_execution(user):
+        return next((row for row in reversed(store().read(TABLE_EXECUTIONS))
+                     if row.get("owner_user_id") == user_id(user)
+                     and row.get("status") in {"queued", "running"}), None)
+
+    def readiness_snapshot(user, active_context=None, active_source=None):
+        context, source = (active_context, active_source) if active_context is not None else current(user)
+        running = active_execution(user)
+        try:
+            _, _, _, configuration = resolve_configuration(user, active_context=context, active_source=source)
+            blocker = ""
+        except HTTPException as exc:
+            detail_value = exc.detail
+            detail = detail_value if isinstance(detail_value, str) else (
+                detail_value.get("message", str(detail_value)) if isinstance(detail_value, dict) else str(detail_value))
+            code = "MISSING_PERMISSIONS" if exc.status_code == 403 else (
+                "MISSING_DATA" if exc.status_code == 404 or "dataset" in detail.lower()
+                or "scenario" in detail.lower() else "INVALID_CONFIGURATION")
+            return {"status": code, "can_execute": False, "blocker": detail,
+                    "active_execution_id": None, "configuration": None}
+        if running:
+            status, blocker = "EXECUTING", ""
+        elif context.get("status") == "outdated":
+            status = "STALE_CONFIGURATION"
+        elif context.get("status") == "completed":
+            status = "COMPLETED"
+        elif context.get("status") == "infeasible":
+            status = "INFEASIBLE"
+        elif context.get("status") == "failed":
+            status = "FAILED"
+        elif context.get("status") == "running":
+            status, blocker = "FAILED", "The previous execution was interrupted; it can be safely retried."
+        else:
+            status = "READY"
+        return {"status": status, "can_execute": status != "EXECUTING",
+                "blocker": blocker, "active_execution_id": running.get("execution_id") if running else None,
+                "configuration": configuration}
 
     def own_scenario(sid, user, fallback=None):
         uid = user_id(user)
@@ -315,9 +409,12 @@ def create_router(default_base, validate_scenario, solve_callback,
         execution = next((row for row in store().read(TABLE_EXECUTIONS) if
                           row.get("owner_user_id") == user_id(user) and row.get("execution_id") == (context.get("last_execution_id") or context.get("last_execution"))), None)
         execution = {**_public_execution(execution), "result": _parse(execution.get("result")),
-                     "scenario": _parse(execution.get("scenario"))} if execution else None
+                     "scenario": _parse(execution.get("scenario")),
+                     "baseline": _parse(execution.get("baseline_scenario")),
+                     "effective_configuration": _parse(execution.get("effective_configuration"))} if execution else None
         return {"context": context, "scenario": source, "execution": execution, "datasets": _datasets(default_base),
             "user": {**user, "is_admin": is_admin(user)}, "settings": settings(),
+            "readiness": readiness_snapshot(user, context, source),
             "events": sorted(events, key=lambda row: row["created_at"], reverse=True)[:30],
             "capabilities": {"granularities": ["weekly"], "policies": list(POLICIES),
                 "decision_domains": ["Production", "Location", "Calendar", "Purchasing", "Inventory"],
@@ -326,6 +423,10 @@ def create_router(default_base, validate_scenario, solve_callback,
                 "decision_catalogue_endpoint": "/planning/catalogues",
                 "readiness_endpoint": "/implementation/readiness",
                 "selected_plants_filter_only": True, "cancellation": False, "live_progress": False}}
+
+    @router.get("/readiness")
+    def planning_readiness(request: Request):
+        return readiness_snapshot(get_current_user(request))
 
     @router.get("/context")
     def get_context(request: Request):
@@ -390,73 +491,127 @@ def create_router(default_base, validate_scenario, solve_callback,
         return {"scenario": source, "dataset": item, "context": context, "status": "optimization_ready",
                 "validation": {"valid": True, "source": "existing_scenario_validator"}}
 
-    @router.post("/execute")
-    def execute(body: ExecuteInput, request: Request):
-        user = get_current_user(request)
+    def prepare_execution(body, user):
         context, stored = current(user)
         if body.expected_version is not None and context["version"] != body.expected_version:
             raise HTTPException(409, "Planning context changed; review it before running")
-        if body.context and body.context.get("scenario_id") not in (None, context.get("scenario_id")):
-            raise HTTPException(409, "The requested scenario is no longer active")
-        source = validated(body.scenario if body.scenario is not None else stored)
-        policy = _policy(body.policy or context["policy"])
+        context, source, policy, configuration = resolve_configuration(user, body, context, stored)
         sid = link_scenario(user, source, context)
         if sid != context.get("scenario_id") or baseline_id(source) != baseline_id(stored or {}):
             context = {**context, "scenario_id": sid, "horizon": source["periods"],
                        "selected_plants": list(source["plants"]), "status": "not_executed"}
-            context = commit_context(user, context, source, context["version"], "scenario_changed")
-        execution_id = _id("UIRUN")
-        started, stamp = perf_counter(), _now()
+        execution_id, stamp = _id("UIRUN"), _now()
         row = {"execution_id": execution_id, "owner_user_id": user_id(user), "scenario_id": sid or "",
-            "dataset_id": context["dataset_id"], "policy": policy, "baseline_id": baseline_id(source),
-            "status": "running", "started_at": stamp, "completed_at": "", "duration_ms": "",
-            "plan_id": "", "scenario": _dump(source), "result": "", "error": ""}
+            "dataset_id": configuration["dataset_id"], "policy": policy, "baseline_id": baseline_id(source),
+            "status": "queued", "started_at": stamp, "completed_at": "", "duration_ms": "",
+            "plan_id": "", "channel": body.channel, "instruction": body.instruction.strip(),
+            "effective_configuration": _dump(configuration), "context_snapshot": _dump(context),
+            "baseline_scenario": _dump(source), "scenario": _dump(source), "result": "",
+            "comparison": "", "violations": "", "error": "", "error_status_code": ""}
         with store().transaction() as tx:
+            contexts = tx.rows(TABLE_CONTEXT)
+            prior = next((item for item in contexts if item.get("owner_user_id") == user_id(user)), None)
+            saved_context = _parse(prior.get("context"), default_context(user)) if prior else default_context(user)
+            if saved_context.get("version") != context.get("version"):
+                raise HTTPException(409, "Planning context changed; reload before running")
+            active = next((item for item in reversed(tx.rows(TABLE_EXECUTIONS))
+                           if item.get("owner_user_id") == user_id(user)
+                           and item.get("status") in {"queued", "running"}), None)
+            if active:
+                raise HTTPException(409, {"message": "An optimization is already running",
+                                          "execution_id": active["execution_id"], "status": active["status"]})
+            context = {**context, "policy": policy, "status": "running",
+                       "last_execution_id": execution_id, "version": int(saved_context["version"]) + 1}
+            context_row = {"owner_user_id": user_id(user), "context": _dump(context),
+                           "scenario": _dump(source), "updated_at": stamp}
+            if prior:
+                contexts[contexts.index(prior)] = context_row
+            else:
+                contexts.append(context_row)
             tx.rows(TABLE_EXECUTIONS).append(row)
-            _event(tx, user_id(user), "optimization_started", workspace="planning", reference=execution_id)
+            _event(tx, user_id(user), "optimization_started", body.instruction.strip(),
+                   "planning", execution_id, body.channel)
+        return {"body": body, "user": user, "context": context, "source": source, "policy": policy,
+                "scenario_id": sid, "execution_id": execution_id, "configuration": configuration}
+
+    def run_execution(prepared, raise_errors=True):
+        execution_id, user = prepared["execution_id"], prepared["user"]
+        source, policy, sid = prepared["source"], prepared["policy"], prepared["scenario_id"]
+        started = perf_counter()
+        with store().transaction() as tx:
+            row = next(item for item in tx.rows(TABLE_EXECUTIONS) if item["execution_id"] == execution_id)
+            row["status"] = "running"
         try:
             if constraint_run_callback and sid:
                 raw = constraint_run_callback({"scenario_id": sid, "policy": policy,
-                    "prompt_id": body.prompt_id, "prompt_version": body.prompt_version}, user)
+                    "prompt_id": prepared["body"].prompt_id,
+                    "prompt_version": prepared["body"].prompt_version}, user)
+                if not isinstance(raw, dict):
+                    raise RuntimeError("The planning service returned an invalid response")
                 result = raw.get("result", raw)
                 actual_scenario = raw.get("scenario", source)
             else:
                 raw = solve_callback(source, policy)
-                result = raw
-                actual_scenario = source
-            if not isinstance(result, dict):
+                result, actual_scenario = raw, source
+            if not isinstance(raw, dict) or not isinstance(result, dict):
                 raise RuntimeError("The planning service returned an invalid response")
-            status = "infeasible" if result.get("status") == "infeasible" or raw.get("status") == "infeasible" else "completed"
-            plan_id = raw.get("plan_id") or result.get("plan_id")
-            error = ""
+            solver_status = result.get("status", raw.get("status"))
+            if solver_status == "infeasible":
+                status = "infeasible"
+            elif solver_status in {"optimal", "feasible"}:
+                status = "completed"
+            else:
+                raise RuntimeError("The planning service returned no recognized solver status")
+            plan_id, error, failure = raw.get("plan_id") or result.get("plan_id"), "", None
         except Exception as exc:
             status = "infeasible" if "infeasible" in str(getattr(exc, "detail", exc)).lower() else "failed"
             error = str(getattr(exc, "detail", exc))[:1000]
-            result, raw, actual_scenario, plan_id = None, {}, source, None
-            failure = exc
-        duration = round((perf_counter() - started) * 1000, 2)
+            result, raw, actual_scenario, plan_id, failure = None, {}, source, None, exc
+        duration, completed_at = round((perf_counter() - started) * 1000, 2), _now()
         with store().transaction() as tx:
             target = next(item for item in tx.rows(TABLE_EXECUTIONS) if item["execution_id"] == execution_id)
-            target.update(status=status, completed_at=_now(), duration_ms=str(duration), plan_id=plan_id or "",
-                          result=_dump({key: value for key, value in result.items() if key != "flows"} if result else None),
-                          scenario=_dump(actual_scenario), error=error)
-            _event(tx, user_id(user), "optimization_" + status, error, "planning", execution_id)
-        latest, latest_source = current(user)
-        same = (latest.get("scenario_id") == sid and baseline_id(latest_source or {}) == baseline_id(source)
-                and latest.get("policy") == context.get("policy"))
-        latest["last_execution"] = _now()
-        latest["last_execution_id"] = execution_id
-        latest["status"] = status if same else "outdated"
-        if same:
-            latest["policy"] = policy
-        latest = commit_context(user, latest, latest_source, latest["version"])
-        if error:
-            if isinstance(failure, HTTPException):
-                raise HTTPException(failure.status_code, {"message": error, "status": status, "execution_id": execution_id})
-            raise HTTPException(422, {"message": error, "status": status, "execution_id": execution_id})
-        return {"result": result, "scenario": actual_scenario, "baseline": source, "context": latest,
-                "execution_id": execution_id, "plan_id": plan_id, "status": status,
-                "comparison": raw.get("comparison"), "violations": raw.get("violations", [])}
+            target.update(status=status, completed_at=completed_at, duration_ms=str(duration), plan_id=plan_id or "",
+                result=_dump({key: value for key, value in result.items() if key != "flows"} if result else None),
+                scenario=_dump(actual_scenario), comparison=_dump(raw.get("comparison")) if raw else "",
+                violations=_dump(raw.get("violations", [])) if raw else "", error=error,
+                error_status_code=str(getattr(failure, "status_code", 422) if failure else ""))
+            _event(tx, user_id(user), "optimization_" + status, error, "planning", execution_id,
+                   prepared["body"].channel)
+            contexts = tx.rows(TABLE_CONTEXT)
+            saved = next((item for item in contexts if item.get("owner_user_id") == user_id(user)), None)
+            latest = _parse(saved.get("context"), prepared["context"]) if saved else prepared["context"]
+            latest_source = _parse(saved.get("scenario"), source) if saved else source
+            same = (latest.get("last_execution_id") == execution_id and latest.get("status") == "running"
+                    and latest.get("scenario_id") == sid and baseline_id(latest_source or {}) == baseline_id(source)
+                    and latest.get("policy") == policy)
+            if latest.get("last_execution_id") == execution_id:
+                latest = {**latest, "last_execution": completed_at,
+                          "status": status if same else "outdated",
+                          "version": int(latest.get("version", 1)) + 1}
+                if saved:
+                    saved["context"] = _dump(latest)
+                    saved["updated_at"] = completed_at
+        response_context = _parse(saved.get("context"), latest) if saved else latest
+        if error and raise_errors:
+            detail = {"message": error, "status": status, "execution_id": execution_id}
+            raise HTTPException(getattr(failure, "status_code", 422), detail) from failure
+        return {"result": result, "scenario": actual_scenario, "baseline": source,
+                "context": response_context, "execution_id": execution_id, "plan_id": plan_id,
+                "status": status, "comparison": raw.get("comparison") if raw else None,
+                "violations": raw.get("violations", []) if raw else [],
+                "effective_configuration": prepared["configuration"]}
+
+    @router.post("/execute")
+    def execute(body: ExecuteInput, request: Request):
+        return run_execution(prepare_execution(body, get_current_user(request)))
+
+    @router.post("/executions/start", status_code=202)
+    def start_execution(body: ExecuteInput, request: Request, background_tasks: BackgroundTasks):
+        prepared = prepare_execution(body, get_current_user(request))
+        background_tasks.add_task(run_execution, prepared, False)
+        return {"execution_id": prepared["execution_id"], "status": "queued",
+                "context": prepared["context"], "effective_configuration": prepared["configuration"],
+                "progress": None, "cancellable": False}
 
     @router.get("/executions")
     def executions(request: Request):
@@ -471,8 +626,15 @@ def create_router(default_base, validate_scenario, solve_callback,
                     and row.get("owner_user_id") == uid), None)
         if not row:
             raise HTTPException(404, "Execution not found")
+        context, _ = current(get_current_user(request))
         return {**_public_execution(row), "result": _parse(row.get("result")),
-                "scenario": _parse(row.get("scenario"))}
+                "scenario": _parse(row.get("scenario")),
+                "baseline": _parse(row.get("baseline_scenario")),
+                "effective_configuration": _parse(row.get("effective_configuration")),
+                "comparison": _parse(row.get("comparison")),
+                "violations": _parse(row.get("violations"), []),
+                "context": context if context.get("last_execution_id") == execution_id else None,
+                "progress": None, "cancellable": False}
 
     @router.get("/events")
     def events(request: Request, limit: int = 50):

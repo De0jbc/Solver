@@ -154,6 +154,28 @@ def test_execution_uses_canonical_service_preserves_real_evidence_and_events(ui_
     assert owner.post("/api/ui/events", json={"type": "optimization_completed"}).status_code == 422
 
 
+def test_async_execution_persists_audit_configuration_and_enforces_ownership(ui_clients):
+    owner, other, calls, _ = ui_clients
+    response = owner.post("/api/ui/executions/start", json={
+        "channel": "text", "instruction": "run optimization", "policy": "service_first"})
+    assert response.status_code == 202, response.text
+    started = response.json()
+    assert started["status"] == "queued" and started["execution_id"]
+    assert started["effective_configuration"]["policy"] == "service_first"
+    detail = owner.get("/api/ui/executions/" + started["execution_id"])
+    assert detail.status_code == 200, detail.text
+    execution = detail.json()
+    assert execution["status"] == "completed" and execution["result"]["fill_rate"] == 88.5
+    assert execution["channel"] == "text" and execution["instruction"] == "run optimization"
+    assert execution["effective_configuration"]["dataset_id"] == "compact"
+    assert other.get("/api/ui/executions/" + started["execution_id"]).status_code == 404
+    assert owner.get("/api/ui/readiness").json()["status"] == "COMPLETED"
+    event = next(row for row in owner.get("/api/ui/events").json()["events"]
+                 if row["type"] == "optimization_started")
+    assert event["source"] == "text" and event["reference_id"] == started["execution_id"]
+    assert calls[-1][0] == "constraints"
+
+
 def test_edited_snapshot_creates_new_existing_scenario_and_preserves_old_baseline(ui_clients):
     owner, _, calls, _ = ui_clients
     loaded = owner.post("/api/ui/datasets/compact/load", json={}).json()
@@ -320,6 +342,7 @@ def test_untrusted_or_nonfinite_draft_input_is_rejected_without_internal_errors(
     source = owner.get("/api/ui/context").json()["scenario"]
     source["metadata"] = "invalid metadata"
     assert owner.post("/api/ui/execute", json={"scenario": source}).status_code == 422
+    assert owner.post("/api/ui/execute", json={"context": {"horizon": []}}).status_code == 422
     assert owner.post("/api/ui/copilot", json={"question": "   "}).status_code == 422
     assert owner.post("/api/ui/sequences", json={"name": " ", "decisions": []}).status_code == 422
     raw = owner.post("/api/ui/sessions", content='{"configuration":{"value":NaN}}',

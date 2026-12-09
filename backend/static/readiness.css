@@ -4,3 +4,8 @@ body[data-readiness-active=true] .layout main>:not(#readiness):not(#sa-session){
 .standalone-readiness .wb-table table{min-width:1050px}
 .standalone-readiness .wb-alert,.standalone-readiness .wb-success{margin:0 0 18px}
 .standalone-readiness .wb-stats{margin:18px 0}
+.ss2-optimization-readiness{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 18px;margin:0 0 18px;border:1px solid var(--ss-border,#d0d5dd);border-radius:10px;background:var(--ss-surface,#fff)}
+.ss2-optimization-readiness>div{display:grid;gap:4px;min-width:0}
+.ss2-optimization-readiness strong{font-size:14px;text-transform:capitalize}
+.ss2-optimization-readiness small{color:var(--ss-muted,#667085);font-size:12px}
+.ss2-optimization-readiness [role=alert]{color:var(--ss-error,#b42318)}

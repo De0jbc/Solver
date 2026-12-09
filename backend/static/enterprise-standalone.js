@@ -4,6 +4,7 @@ import {mountPlanningWorkspace} from './planning-workspaces.js';
 import {renderOverview} from './enterprise-overview.js';
 import {mountUtilityWorkspace} from './enterprise-utility.js';
 import {mountCopilot} from './enterprise-copilot.js';
+import {startExecution,waitForExecution} from './execution-client.js';
 for(const name of ['enterprise-design','enterprise-static','enterprise-copilot','planning-workspaces','readiness']){if(!document.querySelector('link[data-ss-style="'+name+'"]')){const link=document.createElement('link');link.rel='stylesheet';link.href='/ui/'+name+'.css';link.dataset.ssStyle=name;document.head.append(link);}}
 document.title='SupplySolver | Supply Chain Overview';
 const layout=document.querySelector('.layout'),sidebar=layout.querySelector('aside'),main=layout.querySelector('main');
@@ -13,20 +14,20 @@ document.body.classList.add('enterprise-shell','ss2-body');document.body.dataset
 layout.classList.add('ss2-shell');sidebar.className='ss2-sidebar';main.className='ss2-main';
 const header=document.createElement('header'),host=document.createElement('div'),drawer=document.createElement('div'),modal=document.createElement('div'),cpHost=document.createElement('div');
 header.className='ss2-header';host.className='ss2-workspace';drawer.className='ss2-context-drawer';drawer.hidden=true;modal.className='ss2-modal-root';main.replaceChildren(header,host);document.body.append(drawer,modal,cpHost);
-const state={ready:false,error:'',route:getRoute(),context:null,scenario:null,result:null,resultScenario:null,baseline:null,user:null,events:[],datasets:[],plans:[],stale:false,busy:false,started:0,palette:false,profile:false,notifications:false,contextOpen:false,menuOpen:false,collapsed:storageGet('supplysolver-static-sidebar-collapsed',false),groups:storageGet('supplysolver-v2-nav-groups',['Control Tower','Planning Workspace']),theme:storageGet('supplysolver-v2-theme','light')};
+const state={ready:false,error:'',route:getRoute(),context:null,scenario:null,result:null,resultScenario:null,baseline:null,user:null,events:[],datasets:[],plans:[],readiness:null,stale:false,busy:false,started:0,palette:false,profile:false,notifications:false,contextOpen:false,menuOpen:false,collapsed:storageGet('supplysolver-static-sidebar-collapsed',false),groups:storageGet('supplysolver-v2-nav-groups',['Control Tower','Planning Workspace']),theme:storageGet('supplysolver-v2-theme','light')};
 const scrim=document.createElement('button');scrim.className='ss2-sidebar-scrim';scrim.hidden=true;scrim.setAttribute('aria-label',t('Close navigation'));scrim.onclick=()=>{state.menuOpen=false;renderNav();};document.body.append(scrim);
 const call=(...args)=>window.SupplyAuth.request(...args),post=(path,body={})=>call(path,{method:'POST',body:JSON.stringify(body)});
 const opHost=document.createElement('div'),wbHost=document.createElement('div'),utilityHost=document.createElement('div');wbHost.id='intelligent-workspace-root';
-let op=null,wb=null,utility=null,searchTimer=null,renderEpoch=0,progressTimer=null,wbScenario='',bootPromise=null;
+let op=null,wb=null,utility=null,searchTimer=null,renderEpoch=0,progressTimer=null,wbScenario='',bootPromise=null,monitoredExecution='';
 function current(){return {...state,workspace:state.route,plan_id:state.result?.plan_id||null};}
 const copilot=mountCopilot({root:cpHost,call,getContext:current,onNavigate:navigate,onProposal:payload=>{
  if(payload.scenario_id&&payload.scenario_id!==state.context?.scenario_id){state.error=t('The planning context changed. Review the proposal in its original scenario.');render();return;}
  navigate('constraint-assistant');ensureWorkbench();wb.update({route:'constraint-assistant',scenarioId:state.context?.scenario_id,proposals:payload.proposals,explanation:payload.explanation});
-}});
+},onRun:options=>execute(options)});
 function navigate(id){const next=getRoute(id);if(location.hash!=='#'+next){location.hash=next;return;}state.route=next;state.menuOpen=false;render();window.scrollTo({top:0,behavior:'instant'});}
 async function bootstrap(){
  if(bootPromise)return bootPromise;
- bootPromise=(async()=>{try{const data=await call('/api/ui/bootstrap');Object.assign(state,{ready:true,context:data.context,scenario:data.scenario,user:data.user,events:data.events||[],datasets:data.datasets||[],stale:data.context.status==='outdated'});if(data.execution?.result&&data.context.status!=='outdated'){state.result=data.execution.result;state.resultScenario=data.execution.scenario||data.scenario;}window.SolverWorkspaceBridge?.setSource(data.scenario);if(data.context.language!==getLanguage())setLanguage(data.context.language);render();}catch(e){state.error=e.message;state.ready=true;render();}finally{bootPromise=null;}})();return bootPromise;
+ bootPromise=(async()=>{try{const data=await call('/api/ui/bootstrap');Object.assign(state,{ready:true,context:data.context,scenario:data.scenario,user:data.user,events:data.events||[],datasets:data.datasets||[],readiness:data.readiness||null,stale:data.context.status==='outdated'});if(data.execution?.result&&data.context.status!=='outdated'){state.result=data.execution.result;state.resultScenario=data.execution.scenario||data.scenario;}window.SolverWorkspaceBridge?.setSource(data.scenario);if(data.context.language!==getLanguage())setLanguage(data.context.language);render();if(data.readiness?.active_execution_id)void monitorExecution(data.readiness.active_execution_id);}catch(e){state.error=e.message;state.ready=true;render();}finally{bootPromise=null;}})();return bootPromise;
 }
 async function event(data){try{await post('/api/ui/events',{type:data.type||'planning_saved',workspace:data.workspace||state.route,message:data.message||'',reference_id:data.reference_id||''});state.events=(await call('/api/ui/events')).events;renderHeader();}catch{/* Activity logging cannot replace planning evidence. */}}
 async function contextChange(patch){
@@ -37,14 +38,28 @@ async function contextChange(patch){
 async function loadDataset(id){
  const data=await post('/api/ui/datasets/'+encodeURIComponent(id)+'/load',{expected_version:state.context?.version});Object.assign(state,{context:data.context,scenario:data.scenario,result:null,resultScenario:null,stale:false});window.SolverWorkspaceBridge?.setSource(data.scenario);render();return data;
 }
-async function execute(){
- if(state.busy||!state.scenario)return;state.busy=true;state.error='';state.started=performance.now();state.context.status='running';render();progressTimer=setInterval(renderHeader,1000);
- try{const response=await post('/api/ui/execute',{scenario:state.scenario,policy:state.context.policy,expected_version:state.context.version});
- Object.assign(state,{context:response.context,scenario:response.context?.status==='outdated'?state.scenario:response.baseline||state.scenario,result:response.result,resultScenario:response.scenario,stale:response.context?.status==='outdated'});
- if(response.result?.status!=='optimal')state.error=response.result?.message||t('Infeasible');
- else window.SolverWorkspaceBridge?.onScenario(response.scenario,state.baseline||response.result,response.result);
- state.events=(await call('/api/ui/events')).events;
- }catch(e){state.error=e.message;state.context.status='failed';}finally{state.busy=false;clearInterval(progressTimer);render();}
+function applyExecutionResult(response){
+ Object.assign(state,{context:response.context||state.context,scenario:response.context?.status==='outdated'?state.scenario:response.baseline||state.scenario,result:response.result,resultScenario:response.scenario,stale:response.context?.status==='outdated'});
+ if(response.status!=='completed'||response.result?.status!=='optimal')state.error=response.error||response.result?.message||t(response.status==='infeasible'?'Infeasible':'Optimization failed');
+ else if(Array.isArray(response.result.flows))window.SolverWorkspaceBridge?.onScenario(response.scenario,state.baseline||response.result,response.result);
+}
+async function monitorExecution(executionId){
+ if(state.busy||monitoredExecution===executionId)return;
+ monitoredExecution=executionId;state.busy=true;state.error='';state.started=performance.now();state.context.status='running';render();progressTimer=setInterval(renderHeader,1000);
+ try{const response=await waitForExecution(call,executionId,renderHeader);applyExecutionResult(response);state.events=(await call('/api/ui/events')).events;state.readiness=await call('/api/ui/readiness');}
+ catch(e){state.error=e.message;state.context.status='failed';}
+ finally{state.busy=false;monitoredExecution='';clearInterval(progressTimer);render();}
+}
+async function execute({channel='one_click',instruction=''}={}){
+ if(state.busy||!state.scenario)return {status:state.busy?'running':'failed',error:state.busy?t('Optimization is already running.'):t('Select a planning scenario before running.')};state.busy=true;state.error='';state.started=performance.now();state.context.status='running';render();progressTimer=setInterval(renderHeader,1000);
+ try{const response=await startExecution(call,{scenario:state.scenario,policy:state.context.policy,expected_version:state.context.version,channel,instruction},execution=>{
+ if(execution.status==='queued'||execution.status==='running'){state.readiness={...state.readiness,status:'EXECUTING',can_execute:false,active_execution_id:execution.execution_id};render();}
+ else renderHeader();
+ });
+ applyExecutionResult(response);state.events=(await call('/api/ui/events')).events;state.readiness=await call('/api/ui/readiness');
+ return response;
+ }catch(e){state.error=e.message;state.context.status='failed';return {status:'failed',error:e.message};}
+ finally{state.busy=false;clearInterval(progressTimer);render();}
 }
 function acceptScenario(scenario,before,result,meta){
  state.result=result;state.resultScenario=scenario;state.baseline=before?.status==='optimal'?before:state.baseline;state.stale=false;state.context.status=result.status==='optimal'?'completed':result.status;state.context.last_execution=new Date().toISOString();
@@ -74,12 +89,12 @@ function render(){
  if(!state.ready)return;renderEpoch++;renderNav();renderHeader();const context=state.context;
  host.replaceChildren();if(state.error){const alert=document.createElement('div');alert.className='ss2-error';alert.role='alert';alert.textContent=state.error;host.append(alert);}if(!context||!state.scenario){host.insertAdjacentHTML('beforeend','<section class="panel ss2-empty"><h1>'+esc(t('No Data Available'))+'</h1><button data-ss-action="retry" class="ss2-primary">'+esc(t('Retry'))+'</button></section>');bindActions(host);return;}
  const route=state.route;
- if(['dashboard','alerts'].includes(route)){const container=document.createElement('div');container.innerHTML=renderOverview({scenario:state.resultScenario||state.scenario,result:state.result,baseline:state.baseline,context,events:state.events,stale:state.stale});host.append(container);}
+ if(['dashboard','alerts'].includes(route)){const container=document.createElement('div');container.innerHTML=renderOverview({scenario:state.resultScenario||state.scenario,result:state.result,baseline:state.baseline,context,events:state.events,stale:state.stale,readiness:state.readiness,busy:state.busy});host.append(container);}
  else if(workRoutes.includes(route)){ensureWorkbench();host.append(wbHost);wb.update({route,baseline:state.scenario,scenarioId:context.scenario_id});}
  else if(['planning','decisions','decision-lab','data-import','data-quality','sample-data','master-data','before-after','objectives','analytics','solver-steps'].includes(route)){host.append(operations());}
  else if(['scenarios','approvals','reports','administration','readiness'].includes(route)){host.append(utilityHost);if(!utility)utility=mountUtilityWorkspace({root:utilityHost,call,getState:current,onContextChange:contextChange,onSelectPlan:async plan=>{state.result=plan.result;state.resultScenario=plan.scenario;state.stale=false;state.context.status='completed';state.context.last_execution=plan.created_at;},onEvent:event,onNavigate:navigate});utility.update(route);}
  else if(route==='ai'){host.append(legacy.ai);window.SolverWorkspaceBridge?.setSource(state.scenario);}
- else if(route==='network'){host.innerHTML+='<div class="ss2-page-heading"><h1>'+esc(t('Supply Chain Network'))+'</h1></div>';host.append(legacy.network);if(state.result)window.SolverWorkspaceBridge?.onScenario(state.resultScenario||state.scenario,state.baseline||state.result,state.result);}
+ else if(route==='network'){host.innerHTML+='<div class="ss2-page-heading"><h1>'+esc(t('Supply Chain Network'))+'</h1></div>';if(Array.isArray(state.result?.flows)){host.append(legacy.network);window.SolverWorkspaceBridge?.onScenario(state.resultScenario||state.scenario,state.baseline||state.result,state.result);}else host.insertAdjacentHTML('beforeend','<section class="panel"><p>'+esc(t('Shipment flow details are not included in the saved execution record.'))+'</p></section>');}
  bindActions(host);copilot.update();if(state.contextOpen)renderContext();if(state.profile||state.notifications||state.palette)renderModal();
 }
 async function renderContext(){

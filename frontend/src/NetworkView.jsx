@@ -44,6 +44,7 @@ export default function NetworkView({scenario,baselineScenario,baseline,candidat
   return <article className="network-board network-map-board"><div className="network-heading"><strong>{title}</strong><span>{plan?'Executed solver result':'Network structure'}</span></div>
    {source?<EuropeanNetworkMap scenario={source} plan={plan} market={selectedMarket} compact={false} onMarketSelect={onMarketChange}/>:<p className="empty">Load a scenario to inspect the European network.</p>}
    {!plan&&<p className="network-note">No solver result is available for this plan. A simulation is required to display its shipment flows.</p>}
+   {plan&&!Array.isArray(plan.flows)&&<p className="network-note">Shipment flow details are not included in the saved execution record.</p>}
   </article>;
  }
  return <section id="network" className="panel"><div className="section-title"><div><h2>European Supply Network</h2><p>Inspect plant-to-DC and DC-to-market flows over the planning horizon. Choose all markets for the full network or focus on an individual market.</p></div><label>Market<select aria-label="Network market" value={selectedMarket||'All'} onChange={event=>onMarketChange?.(event.target.value)}><option value="All">All European markets</option>{markets.map(value=><option key={value} value={value}>{value}</option>)}</select></label></div>
