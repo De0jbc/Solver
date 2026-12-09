@@ -17,6 +17,7 @@ const BeforeAfter=lazy(()=>import('./BeforeAfter.jsx'));
 const AIPlanner=lazy(()=>import('./AIPlanner.jsx'));
 const AIWorkspace=lazy(()=>import('./AIWorkspace.jsx'));
 const PlanningWorkspaces=lazy(()=>import('./PlanningWorkspaces.jsx'));
+const PlanningStudio=lazy(()=>import('./PlanningStudio.jsx'));
 const ImplementationReadiness=lazy(()=>import('./ImplementationReadiness.jsx'));
 const GuidedDemo=lazy(()=>import('./GuidedDemo.jsx'));
 const WORKSPACE_ROUTES=['constraint-builder','constraint-assistant','constraints','constraint-violations','prompt-catalogue','prompt-management','prompt-playground'];
@@ -211,7 +212,7 @@ function App(){
   if(response?.scenario_id&&response.scenario_id!==contextRef.current?.context?.scenario_id){try{await applyContext({scenario_id:response.scenario_id});}catch(exc){setError(exc.message);return;}}
   const proposals=Array.isArray(response)?response:response?.proposals||[response?.proposal||response].filter(Boolean);
   if(!proposals.length)return;
-  setProposalRequest({id:crypto.randomUUID(),proposals,explanation:response?.explanation||response?.response||'',promptSource:response?.prompt_id?{prompt_id:response.prompt_id,prompt_version:response.prompt_version}:null});navigate('constraint-assistant');
+  setProposalRequest({id:crypto.randomUUID(),proposals,explanation:response?.explanation||response?.response||'',promptSource:response?.prompt_id?{prompt_id:response.prompt_id,prompt_version:response.prompt_version}:null});if(active!=='planning-studio')navigate('constraint-assistant');
  }
  async function createScenario(){setError('');try{const created=await call('/api/constraints/scenarios',{method:'POST',body:JSON.stringify({name:t('Planning scenario')+' '+new Date().toLocaleDateString(),scenario_id:uiContext?.scenario_id})});await applyContext({scenario_id:created.scenario_id||created.id});navigate('decisions');}catch(exc){setError(exc.message);}}
  async function postEvent(event){await call('/api/ui/events',{method:'POST',body:JSON.stringify(event)});await refresh();}
@@ -221,6 +222,7 @@ function App(){
   if(!original)return <EmptyPanel onNavigate={navigate}>{error||t('No dataset selected. Choose a validated dataset to begin.')}</EmptyPanel>;
   if(active==='dashboard'||active==='alerts')return <ExecutiveDashboard scenario={selectedScenario} plan={selectedResult} baselinePlan={referencePlan} baselineScenario={selected.baselineScenario||original} context={uiContext} readiness={readiness} status={busy?'running':failure?.status||uiContext?.status} stale={stale||['outdated','results_outdated'].includes(uiContext?.status)} failure={failure} events={events} alertsOnly={active==='alerts'} onNavigate={navigate} onOpenPlanner={()=>openCopilot()} onRun={runOptimization} loading={loading||busy} demoSignal={selected.demoSignal}/>;
   if(PLANNING_ROUTES.includes(active))return <PlanningWorkspaces {...commonPlanning} route={active}/>;
+  if(active==='planning-studio')return <PlanningStudio context={uiContext} scenario={working} result={selectedResult} readiness={readiness} datasets={datasets} call={call} onContextChange={applyContext} onRun={runOptimization} onScenarioReady={acceptAI} onReportGenerated={onAIReport} proposalRequest={proposalRequest} onNavigate={navigate}/>;
   if(active==='network')return selectedResult?<><PageHeading eyebrow="Control Tower" title="Supply Chain Network">{t('Explore the actual executed flows in the selected planning scenario.')}</PageHeading><NetworkView baseline={referencePlan} candidate={selectedResult} market={marketList.includes(networkMarket)?networkMarket:'All'} onMarketChange={setNetworkMarket} marketList={marketList} scenario={selectedScenario} baselineScenario={selected.baselineScenario||original}/></>:<EmptyPanel onNavigate={navigate}/>;
   if(active==='ai')return <><div className="workspace-context-bar"><span>{t('Planning reference')}: <strong>{plannerLabel}</strong></span><button className="outline" onClick={()=>{setPlannerBase(working);setPlannerLabel(t('Working draft snapshot'));}}>{t('Use working draft')}</button></div><AIPlanner base={plannerBase} call={call} onScenarioReady={acceptAI} onReportGenerated={onAIReport} promptRequest={plannerPrompt}/></>;
   if(WORKSPACE_ROUTES.includes(active))return <AIWorkspace route={active} baseline={original} call={call} context={uiContext} onContextChange={applyContext} proposalsRequest={proposalRequest} onNavigate={navigate} onScenario={(scenario,before,after,meta)=>acceptScenario('Constraint Workbench',scenario,before,after,meta,original)} onPrompt={text=>{setPlannerBase(working||original);setPlannerLabel(t('Active planning context'));setPlannerPrompt({id:crypto.randomUUID(),text});navigate('ai');}}/>;

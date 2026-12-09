@@ -770,6 +770,7 @@ def create_router(default_base, validate_scenario, solve_callback,
         _, source = current(user)
         items = []
         workspaces = [("overview", "Supply Chain Overview"), ("planning", "Guided Planning"),
+            ("planning-studio", "Planning Studio"),
             ("decision-lab", "Decision Lab"), ("scenarios", "Scenarios"), ("ai", "AI Supply Planner"),
             ("prompt-catalogue", "Prompt Catalogue"), ("constraints", "Active Constraints"),
             ("reports", "Report Center"), ("readiness", "Implementation Readiness")]

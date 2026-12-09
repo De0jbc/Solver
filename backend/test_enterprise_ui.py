@@ -212,6 +212,14 @@ def test_user_change_during_execution_makes_result_outdated_without_overwriting_
     assert enterprise_context(owner)["policy"] == "cost_first"
 
 
+def test_planning_studio_is_available_in_workspace_search(ui_clients):
+    owner, _, _, _ = ui_clients
+    response = owner.get("/api/ui/search", params={"q": "Planning Studio"})
+    assert response.status_code == 200
+    assert any(item["route"] == "planning-studio" and item["title"] == "Planning Studio"
+               for item in response.json()["items"])
+
+
 def test_planning_sessions_and_decision_sequences_use_existing_validators_and_ownership(ui_clients):
     owner, other, calls, _ = ui_clients
     session = owner.post("/api/ui/sessions", json={"name": "Resume AI planning", "step": 3, "mode": "ai",

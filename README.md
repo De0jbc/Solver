@@ -534,6 +534,28 @@ All data and model costs are synthetic. The interface shows **fill rate, not
 OTIF**. Shortage penalties are optimization weights, not cash costs. This
 application is for learning and prototype validation only.
 
+## Unified Planning Studio
+
+The React workspace and Python-served UI expose a Planning Studio with
+AI-Assisted and Manual tabs. Both operate on the active dataset/scenario and
+the existing constraint workbench; the shared **Validate & Run Solver** action
+uses the authenticated asynchronous execution pipeline. Manual controls do not
+call an LLM. Configurations can be saved as versioned planning sessions, and
+the solver capability catalogue labels partial and unsupported decisions and
+constraints rather than presenting them as executable.
+
+The deterministic validation step checks scenario structure and conflicts
+between active business constraints. Solver feasibility is decided by the
+mathematical run itself. Existing constraint records are audited by the
+workbench API; planning-session snapshots include scope, objective strategy,
+decision capability references, constraint versions, validation state and a
+bounded UI audit history.
+
+Open the [Planning Studio Help chapter](./backend/static/planning-studio-help.html)
+from either interface for workflow guidance and the current model limitations.
+The optimizer still supports only its documented weekly strategies and
+variables; it does not implement every advanced objective, fixed-decision
+mode, order-level OTIF, expiry, allergen scheduling or traceability capability.
 
 ## Intelligent Constraint Workbench and AI Prompt Workspace
 

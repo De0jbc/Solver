@@ -4,7 +4,7 @@ export function storageGet(key,fallback){try{const raw=localStorage.getItem(key)
 export function storageSet(key,value){try{localStorage.setItem(key,JSON.stringify(value));}catch{}}
 const definitions=[
  ['Control Tower','Plan & Optimize',[['dashboard','Executive Overview','dashboard'],['alerts','Planning Alerts','alert'],['network','Supply Chain Network','map']]],
- ['Planning Workspace','Plan & Optimize',[['planning','Guided Planning','compass'],['decisions','Decision Configuration','sliders']]],
+ ['Planning Workspace','Plan & Optimize',[['planning','Guided Planning','compass'],['planning-studio','Planning Studio','layers'],['decisions','Decision Configuration','sliders']]],
  ['Decision Lab','Plan & Optimize',[['decision-lab','Decision Workbench','flask']]],
  ['Scenarios','Plan & Optimize',[['scenarios','Active Scenarios','layers'],['before-after','Scenario Comparison','compare']]],
  ['AI Copilot','Plan & Optimize',[['ai','AI Supply Planner','bot'],['constraint-assistant','AI Constraint Assistant','bot'],['prompt-catalogue','Prompt Catalogue','file'],['prompt-playground','Prompt Playground','flask']]],

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planning Studio — SupplySolver Help</title>
+<style>
+:root{font:16px/1.6 system-ui,Segoe UI,sans-serif;color:#14263d;background:#f4f7fb}body{max-width:980px;margin:0 auto;padding:32px 20px}main{background:#fff;border:1px solid #dce5ef;border-radius:16px;padding:clamp(20px,5vw,48px);box-shadow:0 12px 36px #152b4510}h1,h2{line-height:1.2;color:#12345b}h1{font-size:2.2rem}h2{margin-top:2rem}a{color:#155eef}code,pre{background:#f1f5f9;border-radius:5px;padding:2px 5px}li{margin:.45rem 0}.notice{border-left:4px solid #f59e0b;background:#fffbeb;padding:12px 16px}.ok{border-left:4px solid #22a06b;background:#f0fdf4;padding:12px 16px}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px;border-bottom:1px solid #dce5ef}
+</style>
+</head>
+<body><main>
+<a href="/">SupplySolver</a>
+<h1>Planning Studio — AI-Assisted and Manual Planning</h1>
+<p>Planning Studio provides two ways to work with the active SupplySolver planning context. Both modes use the existing scenario, business-constraint workbench, deterministic validation, and mathematical solver.</p>
+<nav><strong>In this guide</strong><ul><li><a href="#start">Start a plan</a></li><li><a href="#manual">Configure manually</a></li><li><a href="#ai">Use AI assistance</a></li><li><a href="#constraints">Hard and soft constraints</a></li><li><a href="#run">Validate and run</a></li><li><a href="#results">Read results and compare scenarios</a></li><li><a href="#limits">Current mathematical limits</a></li></ul></nav>
+<h2 id="start">Start a plan</h2>
+<ol><li>Open Planning Studio from Planning Workspace.</li><li>Check the active solver-ready dataset, scenario, horizon, objective strategy, and context version.</li><li>Use the shared context controls to select an available dataset and weekly horizon. Changing dataset or horizon updates the shared planning context.</li><li>Save a named Planning Studio configuration when you need to resume its scope and audit record later.</li></ol>
+<p>Switching between AI-Assisted Planning and Manual Planning does not create another scenario. The header and active context remain the same.</p>
+<h2 id="manual">Configure manually</h2>
+<p>Manual Planning does not require an LLM. Set the planning horizon, selected plant display scope, and supported objective strategy. The plant selection is a display filter; it does not switch off plant decision variables in the solver.</p>
+<p>The supported strategies are <strong>Balanced</strong>, <strong>Service first</strong>, and <strong>Cost first</strong>. They adjust the current solver's shortage/cost weighting; they are not arbitrary multi-objective weights.</p>
+<p>Use the Manual Constraint Builder to create supported business constraints. Choose an entity, scope, planning weeks, operation, value, and hard/soft classification. The builder validates the rule against the active scenario before saving it. The model's physical invariants remain mandatory.</p>
+<h2 id="ai">Use AI assistance</h2>
+<p>AI Supply Planner generates candidate interventions from a planning question. Review and validate each recommendation; its simulation is not an approved operational plan. The AI Constraint Assistant creates structured proposals. Confirm proposals explicitly before they become active constraints.</p>
+<p>AI connectivity is needed only for provider-backed recommendations. Use the Manual Planning tab for scope, strategy, deterministic constraint validation, scenario saving, and solver execution when no AI provider is available.</p>
+<h2 id="constraints">Hard and soft constraints</h2>
+<ul><li><strong>Hard:</strong> must be respected by a feasible solution. Mandatory physical model limits are not relaxed by the UI.</li><li><strong>Soft:</strong> only available for constraint types that the solver models with a supported penalty/slack mechanism; review measured violations after execution.</li><li><strong>Unsupported or incomplete:</strong> the capability catalogue labels these limitations. Do not treat them as optimized constraints.</li></ul>
+<p>For example, production capacity, BOM material availability, existing inbound/outbound lane capacities, DC balance, supplier capacity, storage capacity, and aggregate market fill targets have documented solver support. Inventory coverage is not implemented; terminal safety stock is only partial and applies at the horizon end.</p>
+<h2 id="run">Validate and run</h2>
+<ol><li>Select <strong>Validate</strong> to check scenario structure and active constraint conflicts.</li><li>Resolve any blocking findings. Validation does not guarantee feasibility; capacity interactions can still make a model infeasible.</li><li>Select <strong>Validate &amp; Run Solver</strong>. The shared asynchronous execution pipeline persists an execution snapshot and reports progress.</li><li>Infeasible or failed results are reported as such; they are not replaced with success-shaped output.</li></ol>
+<p class="ok">The mathematical optimizer is the source of solver results. AI may explain measured output, but it does not calculate the plan.</p>
+<h2 id="results">Read results and compare scenarios</h2>
+<p>Planning Studio shows solver status, modeled fill rate, shortage, total modeled cost, production, procurement, freight, and inventory-holding cost when those values exist in the execution result. Existing Scenario Comparison and Executive Overview remain available for comparing persisted results.</p>
+<p>Preserve the baseline when creating a scenario. Do not treat a draft or simulated alternative as an approved or published operational plan.</p>
+<h2 id="limits">Current mathematical limits</h2>
+<p>The current model uses weekly aggregate flows over existing network lanes. It does not model arbitrary route creation, production scheduling/sequence, time-phased fixed decisions, inter-facility inventory transfers, dated customer OTIF, batch expiry/FEFO, food waste, allergen changeovers, organic certification, lot genealogy, or inventory coverage. These require additional data and mathematical variables before they can be used as solver constraints.</p>
+<p>Consult <a href="/implementation/readiness">Implementation Readiness</a> and the Planning Studio capability catalogue for current support evidence. Partial and unsupported features are not presented as fully implemented.</p>
+</main></body></html>

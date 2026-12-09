@@ -2,7 +2,7 @@
 const rows=[
 ['Executive Overview','Resumen ejecutivo','Resum executiu'],['Supply Chain Overview','Resumen de la cadena de suministro','Resum de la cadena de subministrament'],
 ['Control Tower','Torre de control','Torre de control'],['Planning Alerts','Alertas de planificación','Alertes de planificació'],['Supply Chain Network','Red de suministro','Xarxa de subministrament'],
-['Planning Workspace','Espacio de planificación','Espai de planificació'],['Guided Planning','Planificación guiada','Planificació guiada'],['Decision Configuration','Configuración de decisiones','Configuració de decisions'],
+['Planning Workspace','Espacio de planificación','Espai de planificació'],['Guided Planning','Planificación guiada','Planificació guiada'],['Planning Studio','Estudio de planificación','Estudi de planificació'],['Decision Configuration','Configuración de decisiones','Configuració de decisions'],
 ['Decision Lab','Laboratorio de decisiones','Laboratori de decisions'],['Decision Workbench','Banco de decisiones','Banc de decisions'],['Scenarios','Escenarios','Escenaris'],['Active Scenarios','Escenarios activos','Escenaris actius'],
 ['Scenario Comparison','Comparación de escenarios','Comparació d’escenaris'],['AI Copilot','Copiloto IA','Copilot IA'],['AI Supply Planner','Planificador de suministro IA','Planificador de subministrament IA'],
 ['AI Constraint Assistant','Asistente de restricciones IA','Assistent de restriccions IA'],['Prompt Catalogue','Catálogo de prompts','Catàleg de prompts'],['Prompt Playground','Pruebas de prompts','Proves de prompts'],
