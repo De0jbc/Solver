@@ -280,18 +280,22 @@ def stage_csv(req:CSVUploadRequest):
       'missing':sorted(set(schemas)-{f.name for f in req.files}),
       'status':'STAGED_ONLY','notice':'Header and row-shape validated; referential integrity, business rules and full-scale optimization are not performed.'}
 
+def save_plan_snapshot(source,output,policy):
+    """Persist already-calculated evidence without a second optimization."""
+    pid=str(uuid.uuid4())
+    with connect() as con:
+        con.execute('INSERT INTO plans VALUES (?,?,?,?,?,?)',(pid,'DRAFT',policy,
+          json.dumps(source),json.dumps(output),datetime.now(timezone.utc).isoformat()))
+        event(con,pid,'SOLVED')
+    return {'plan_id':pid,'plan_status':'DRAFT'}
+
 @app.post('/solve')
 def solve(req:SolveRequest):
     validate_scenario_data(req.scenario or BASE)
     try:output=optimize(req.scenario or BASE,req.policy)
     except (ValueError,KeyError,RuntimeError) as ex:raise HTTPException(422,str(ex)) from ex
     if not req.save:return output
-    pid=str(uuid.uuid4())
-    with connect() as con:
-        con.execute('INSERT INTO plans VALUES (?,?,?,?,?,?)',(pid,'DRAFT',req.policy,
-          json.dumps(req.scenario or BASE),json.dumps(output),datetime.now(timezone.utc).isoformat()))
-        event(con,pid,'SOLVED')
-    return {'plan_id':pid,'plan_status':'DRAFT',**output}
+    return {**save_plan_snapshot(req.scenario or BASE,output,req.policy),**output}
 
 @app.get('/plans')
 def plans():
@@ -364,9 +368,25 @@ app.include_router(create_router(BASE, validate_scenario_data))
 from constraint_workbench import create_router as create_constraint_router
 from prompt_workspace import create_router as create_prompt_router
 from ai_providers import create_router as create_provider_router
-app.include_router(create_constraint_router(BASE, validate_scenario_data))
+_constraint_router=create_constraint_router(BASE, validate_scenario_data)
+app.include_router(_constraint_router)
 app.include_router(create_prompt_router(BASE, validate_scenario_data))
 app.include_router(create_provider_router())
+
+# Presentation orchestration reuses the same constraint compiler and solve services.
+from enterprise_ui import create_router as create_ui_router
+_ui_constraint_run=next(route.endpoint for route in _constraint_router.routes if route.path=='/api/constraints/run')
+_ui_scenario_create=next(route.endpoint for route in _constraint_router.routes if route.path=='/api/constraints/scenarios' and 'POST' in route.methods)
+def _run_ui_constraints(body,user):
+    assessment=_ui_constraint_run(body,user)
+    if assessment.get('status')=='optimal':
+        saved=save_plan_snapshot(assessment['scenario'],assessment['result'],body.get('policy','balanced'))
+        assessment.update(saved)
+        assessment['result']={**assessment['result'],**saved}
+    return assessment
+app.include_router(create_ui_router(BASE,validate_scenario_data,
+    lambda source,policy:solve(SolveRequest(scenario=source,policy=policy)),
+    _run_ui_constraints,_ui_scenario_create))
 
 # Standalone, npm-free frontend. The React/Vite source remains in /frontend.
 app.mount('/ui',StaticFiles(directory=STATIC,html=True),name='static-ui')

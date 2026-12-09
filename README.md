@@ -364,24 +364,28 @@ VS Code: press **F5** for the Python API debugging configuration; use
 
 ## React control tower dashboard
 
-The React interface at http://localhost:5173 follows the supplied reference
-screens: a fixed dark sidebar, a sticky **Plan in view** selector, a live API
-badge, a light/dark theme switch and an adaptive navigation drawer.
+The React interface at http://localhost:5173 uses the SupplySolver enterprise
+shell: a collapsible, grouped sidebar; workspace breadcrumbs; persistent
+scenario and planning-horizon context; a light theme by default with a
+persisted dark-theme option; and a contextual AI Copilot shortcut. Existing
+route IDs and their legacy aliases remain supported.
 
-Ten views organize the executive dashboard, geographic network, before/after
-comparison, AI Supply Planner, Decision Lab, solver trace, data maintenance,
-scenario management, PowerPoint reports and implementation readiness. Planner
-selections and completed evaluations stay mounted when navigating. Context
-changes discard responses belonging to an older input snapshot.
+The Control Tower prioritizes total physical cost, customer fill rate, closing
+inventory in cases and aggregate plant labour utilization, followed by
+unserved demand, production and transportation cost. The weekly chart, cost
+split, plant labour, lowest-service markets, DC inventory and bottlenecks use
+the selected solver result and its scenario inputs; values are not mock KPIs.
+Labour is shared across SKUs. Lane alerts compare the peak **SKU-week** flow
+with its capacity bound; 99.5% is the alert threshold. Geographic outlines
+are bundled locally from Natural Earth v5.1.2 public-domain data; node
+positions are representative and curves are shipment relationships.
 
-The six KPI cards, weekly chart, cost split, plant labour, lowest-service
-markets, DC inventory and bottlenecks use the selected solver result, paired
-with its scenario inputs. Screenshot figures are illustrative; the application
-shows the actual synthetic network output. Labour is shared across SKUs.
-Lane alerts compare the peak **SKU-week** flow with its capacity bound; 99.5%
-is the alert threshold. Geographic outlines are bundled locally from Natural
-Earth v5.1.2 public-domain data; node positions are representative and curves
-are shipment relationships.
+The shell keeps ten existing business workspaces available: the Control
+Tower, network, scenario comparison and management, Decision Lab, AI planner
+and prompt tools, constraint workbench, master-data maintenance, reports,
+solver diagnostics and implementation readiness. Planner selections and
+completed evaluations stay mounted when navigating. Context changes discard
+responses belonging to an older input snapshot.
 
 **Start guided demo** opens eight steps. **Simulate +30% demand** explicitly
 evaluates Italy and France across every modeled SKU and week without changing

@@ -30,7 +30,8 @@ export {workRoutes};
 export function mountWorkspace(options){
  const {root,call}=options;
  let route=options.route||workRoutes[0],baseline=options.baseline,disposed=false,sequence=0;
- const state={loading:true,busy:false,error:'',notice:'',capabilities:null,master:null,providers:null,health:null,users:[],constraints:[],scenarios:[],prompts:[],dashboard:{},promptOptions:{},scenarioId:'',sourceScenarioId:'',scenarioName:'Constraint scenario',step:0,draft:null,preview:null,proposals:[],clarifications:[],conversation:[],question:'',provider:'auto',assistantResult:null,prompt:null,selectedPrompt:null,parameters:{},testResult:null,promptView:'all',search:'',category:'',sort:'updated',selectedPrompts:new Set(),dialog:null,importData:null,versions:[],shares:[],run:null};
+ const state={loading:true,busy:false,error:'',notice:'',capabilities:null,master:null,providers:null,health:null,users:[],constraints:[],scenarios:[],prompts:[],dashboard:{},promptOptions:{},scenarioId:options.scenarioId||options.context?.scenario_id||'',policy:options.context?.policy||'balanced',sourceScenarioId:'',scenarioName:'Constraint scenario',step:0,draft:null,preview:null,proposals:[],clarifications:[],conversation:[],question:'',provider:'auto',assistantResult:null,prompt:null,selectedPrompt:null,parameters:{},testResult:null,promptView:'all',search:'',category:'',sort:'updated',selectedPrompts:new Set(),dialog:null,importData:null,versions:[],shares:[],run:null};
+ const scenarioDrafts=new Map();
  const post=(path,body={})=>call(path,{method:'POST',body:JSON.stringify(body)});
  const put=(path,body)=>call(path,{method:'PUT',body:JSON.stringify(body)});
  const del=path=>call(path,{method:'DELETE'});
@@ -218,11 +219,11 @@ export function mountWorkspace(options){
   if(state.scenarioId)return state.scenarioId;
   if(!baseline)throw Error('Load a planning snapshot first.');
   const result=await post('/api/constraints/scenarios',{name:state.scenarioName,...(state.sourceScenarioId?{scenario_id:state.sourceScenarioId,constraint_ids:[]}:{baseline:clone(baseline)})});
-  state.scenarioId=result.scenario_id||result.id;state.scenarios.push({id:state.scenarioId,name:state.scenarioName,version:result.version||1});
+  state.scenarioId=result.scenario_id||result.id;await options.onContextChange?.({scenario_id:state.scenarioId,results_stale:true});state.scenarios.push({id:state.scenarioId,name:state.scenarioName,version:result.version||1});
   if(!state.scenarioId)throw Error('The server did not return a scenario identifier.');
   return state.scenarioId;
  }
- async function loadConstraints(){const r=await call('/api/constraints?scenario_id='+encodeURIComponent(state.scenarioId));state.constraints=(r.constraints||r).map(fromCanonical);state.run=null;state.violations=null;}
+ async function loadConstraints(){const r=await call('/api/constraints?scenario_id='+encodeURIComponent(state.scenarioId));state.constraints=(r.constraints||r).map(fromCanonical);state.run=null;state.violations=null;await options.onContextChange?.({scenario_id:state.scenarioId,results_stale:true});}
  async function loadPrompt(id){return call('/api/prompts/'+encodeURIComponent(id));}
  function promptPath(p,suffix=''){return '/api/prompts/'+encodeURIComponent(p.prompt_id)+suffix;}
  async function openPlay(p){state.selectedPrompt={...clone(p),_stored:true};state.parameters={};state.testResult=null;detectParams(state.selectedPrompt);navigate('prompt-playground');}
@@ -281,7 +282,7 @@ export function mountWorkspace(options){
   await task(async()=>{
    if(action==='preview'){await previewDraft();return;}
    if(action==='scenario-new'){state.sourceScenarioId=state.scenarioId||state.sourceScenarioId;state.scenarioId='';state.constraints=[];state.preview=null;state.run=null;await ensureScenario();await loadConstraints();return;}
-   if(action==='scenario-save'){if(!state.scenarioId)await ensureScenario();else {const saved=await post('/api/constraints/scenarios',{name:state.scenarioName,scenario_id:state.scenarioId});state.scenarioId=saved.scenario_id||saved.id;state.scenarios.push({id:state.scenarioId,name:state.scenarioName,version:saved.version||1});await loadConstraints();state.draft=newConstraint();state.step=0;state.preview=null;}state.notice='Scenario snapshot saved: '+state.scenarioId;return;}
+   if(action==='scenario-save'){if(!state.scenarioId)await ensureScenario();else {const saved=await post('/api/constraints/scenarios',{name:state.scenarioName,scenario_id:state.scenarioId});state.scenarioId=saved.scenario_id||saved.id;await options.onContextChange?.({scenario_id:state.scenarioId,results_stale:true});state.scenarios.push({id:state.scenarioId,name:state.scenarioName,version:saved.version||1});await loadConstraints();state.draft=newConstraint();state.step=0;state.preview=null;}state.notice='Scenario snapshot saved: '+state.scenarioId;return;}
    if(action==='constraint-save'){
     await previewDraft();if(!state.preview.valid)throw Error('Resolve constraint validation errors before adding it.');
     const c=toCanonical(normalizedDraft()),body={constraint:c,scenario_id:state.scenarioId};
@@ -344,7 +345,7 @@ export function mountWorkspace(options){
  function bind(){
   root.querySelectorAll('input[name],select[name],textarea[name]').forEach(el=>{el.addEventListener('input',capture);el.addEventListener('change',capture);});
   if(state.busy)root.querySelectorAll('button,input,select,textarea').forEach(el=>{el.disabled=true;});
-  root.querySelectorAll('[name="saved-scenario"]').forEach(el=>el.addEventListener('change',()=>{void task(async()=>{capture();state.sourceScenarioId=el.value?'':state.scenarioId;state.scenarioId=el.value;state.parameters={};state.preview=null;state.run=null;if(state.scenarioId){const s=await call('/api/constraints/scenarios/'+encodeURIComponent(state.scenarioId));state.scenarioName=s.name;baseline=s.baseline;state.constraints=(s.constraints||[]).map(fromCanonical);state.capabilities=await call('/api/constraints/capabilities?scenario_id='+encodeURIComponent(state.scenarioId));}else {state.constraints=[];}state.draft=newConstraint();});}));
+  root.querySelectorAll('[name="saved-scenario"]').forEach(el=>el.addEventListener('change',()=>{void task(async()=>{capture();state.sourceScenarioId=el.value?'':state.scenarioId;state.scenarioId=el.value;state.parameters={};state.preview=null;state.run=null;if(state.scenarioId){const s=await call('/api/constraints/scenarios/'+encodeURIComponent(state.scenarioId));state.scenarioName=s.name;baseline=s.baseline;state.constraints=(s.constraints||[]).map(fromCanonical);state.capabilities=await call('/api/constraints/capabilities?scenario_id='+encodeURIComponent(state.scenarioId));}else {state.constraints=[];}state.draft=newConstraint();if(state.scenarioId)await options.onContextChange?.({scenario_id:state.scenarioId,results_stale:true});});}));
   root.querySelectorAll('[name="entity_type"]').forEach(el=>el.addEventListener('change',()=>{capture();state.draft.entity_ids=[];render();}));
   root.querySelectorAll('[data-action]').forEach(el=>el.addEventListener('click',()=>{void dispatch(el.dataset.action,el).catch(e=>{state.error=errorText(e);render();});}));
   root.querySelectorAll('form').forEach(el=>el.addEventListener('submit',e=>e.preventDefault()));
@@ -364,5 +365,18 @@ export function mountWorkspace(options){
  }
  const keyboard=e=>{if(e.key==='Escape'&&state.dialog){state.dialog=null;render();}};document.addEventListener('keydown',keyboard);
  void refresh();
- return {update(next){if(disposed)return;capture();const changed=next.route&&route!==next.route;route=next.route||route;if(!state.scenarioId&&!state.sourceScenarioId&&next.baseline&&!next.baseline.workspace_constraints)baseline=clone(next.baseline);if(next.prompt){state.selectedPrompt=clone(next.prompt);detectParams(state.selectedPrompt);}if(changed)void refresh();else render();},destroy(){disposed=true;sequence++;document.removeEventListener('keydown',keyboard);root.replaceChildren();}};
+ return {update(next){
+ if(disposed)return;capture();
+ const changed=next.route&&route!==next.route,changedScenario=next.scenarioId!==undefined&&next.scenarioId!==state.scenarioId;route=next.route||route;
+ if(changedScenario){
+  scenarioDrafts.set(state.scenarioId,{draft:clone(state.draft),step:state.step,proposals:clone(state.proposals),question:state.question});
+  state.scenarioId=next.scenarioId;state.sourceScenarioId='';state.constraints=[];state.preview=null;state.run=null;state.violations=null;
+  const saved=scenarioDrafts.get(state.scenarioId);state.draft=saved?.draft||newConstraint();state.step=saved?.step||0;state.proposals=saved?.proposals||[];state.question=saved?.question||'';
+ }
+ if((changedScenario||!state.scenarioId&&!state.sourceScenarioId)&&next.baseline&&!next.baseline.workspace_constraints)baseline=clone(next.baseline);
+ if(next.context?.policy)state.policy=next.context.policy;
+ if(next.prompt){state.selectedPrompt=clone(next.prompt);detectParams(state.selectedPrompt);}
+ if(next.proposals){state.proposals=clone(next.proposals);state.assistantResult={explanation:next.explanation||''};state.clarifications=[];if(next.promptSource)state.promptSource=clone(next.promptSource);}
+ if(changed||changedScenario)void refresh();else render();
+},destroy(){disposed=true;sequence++;document.removeEventListener('keydown',keyboard);root.replaceChildren();}};
 }
