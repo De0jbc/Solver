@@ -18,7 +18,7 @@ from planning_report import create_report
 from ollama_agent import status as ollama_status
 
 ROOT=Path(__file__).resolve().parent.parent
-DB=ROOT/'data'/'plans.db'
+DB=Path(os.getenv('PLANS_DB_PATH') or ROOT/'data'/'plans.db')
 DB.parent.mkdir(exist_ok=True)
 app=FastAPI(title='European Supply Solver MVP',version='0.2')
 from auth import install_auth
@@ -341,6 +341,14 @@ def run_outage(req:PatchRequest):
 # Structured planning workbench; recommendations do not execute the solver.
 from planner_workbench import create_router
 app.include_router(create_router(BASE, validate_scenario_data))
+
+# Shared, authenticated workspace services; legacy APIs remain compatible.
+from constraint_workbench import create_router as create_constraint_router
+from prompt_workspace import create_router as create_prompt_router
+from ai_providers import create_router as create_provider_router
+app.include_router(create_constraint_router(BASE, validate_scenario_data))
+app.include_router(create_prompt_router(BASE, validate_scenario_data))
+app.include_router(create_provider_router())
 
 # Standalone, npm-free frontend. The React/Vite source remains in /frontend.
 app.mount('/ui',StaticFiles(directory=STATIC,html=True),name='static-ui')

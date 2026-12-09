@@ -5,8 +5,22 @@ The v2.2 document's lot, age, vehicle, and changeover binaries are not included.
 from __future__ import annotations
 from collections import defaultdict
 from time import perf_counter
-from scipy.optimize import linprog
+from scipy.optimize import linprog, OptimizeWarning
+from threading import RLock
+import warnings
+
+# HiGHS owns a native worker pool. Serialize entry across ASGI worker threads
+# and use one native thread for deterministic behavior on Windows and Render.
+_SOLVER_LOCK=RLock()
 from scipy.sparse import lil_matrix
+
+
+class InfeasiblePlanError(RuntimeError):
+    """The optimizer found no feasible plan; hard rows remain unchanged."""
+    def __init__(self, message, status=2, diagnostics=None):
+        super().__init__(message)
+        self.status=status
+        self.diagnostics=diagnostics or {}
 
 
 def optimize(data: dict, policy: str = 'balanced') -> dict:
@@ -83,8 +97,15 @@ def optimize(data: dict, policy: str = 'balanced') -> dict:
                 r=row();r[lookup['stock',dc,s,t]]+=1
                 if t>0:r[lookup['stock',dc,s,t-1]]-=1
                 for l in inbound:
-                    source_t=t-int(l['lead_periods'])
-                    if l['to']==dc and source_t>=0:r[lookup['in',l['from'],dc,s,source_t]]-=1
+                    if l['to']!=dc:continue
+                    departures=l.get('lead_periods_by_week')
+                    if departures is None:
+                        source_t=t-int(l['lead_periods'])
+                        if source_t>=0:r[lookup['in',l['from'],dc,s,source_t]]-=1
+                    else:
+                        for source_t in periods:
+                            if source_t+int(departures[source_t])==t:
+                                r[lookup['in',l['from'],dc,s,source_t]]-=1
                 for l in outbound:
                     if l['from']==dc:r[lookup['out',dc,l['to'],s,t]]+=1
                 eq.append(r);beq.append(float(dd['opening_inventory'].get(s,0)) if t==0 else 0)
@@ -99,6 +120,10 @@ def optimize(data: dict, policy: str = 'balanced') -> dict:
                 for l in outbound:
                     if l['to']==m:r[lookup['out',l['from'],m,s,t]]+=1
                 eq.append(r);beq.append(float(demand[m][s][t]))
+    business_diagnostics=[]
+    if data.get('workspace_constraints'):
+        from constraint_workbench import append_solver_constraints
+        business_diagnostics=append_solver_constraints(data,lookup,add,ubrows,bub)
     stage('Build business constraints',f'{len(eq):,} equality and {len(ubrows):,} inequality rows')
     n=len(variables)
     def matrix(rows):
@@ -108,9 +133,15 @@ def optimize(data: dict, policy: str = 'balanced') -> dict:
         return mat.tocsr()
     sparse_ub=matrix(ubrows);sparse_eq=matrix(eq)
     stage('Assemble sparse matrices',f'{sparse_eq.nnz+sparse_ub.nnz:,} nonzero coefficients')
-    result=linprog(costs,A_ub=sparse_ub,b_ub=bub,A_eq=sparse_eq,b_eq=beq,bounds=upper,method='highs')
+    with _SOLVER_LOCK, warnings.catch_warnings():
+        warnings.filterwarnings('ignore',message='Unrecognized options detected.*threads.*',category=OptimizeWarning)
+        result=linprog(costs,A_ub=sparse_ub,b_ub=bub,A_eq=sparse_eq,b_eq=beq,bounds=upper,method='highs',options={'threads':1})
     stage('Run HiGHS optimizer',f'Status {result.status}: {result.message}')
-    if not result.success:raise RuntimeError(result.message)
+    if not result.success:
+        if result.status==2:
+            raise InfeasiblePlanError(result.message,result.status,{'business_targets':len(business_diagnostics),
+                'equalities':len(eq),'inequalities':len(ubrows),'mandatory_constraints_retained':True})
+        raise RuntimeError(result.message)
     flows=[];by_market=defaultdict(lambda:{'demand':0,'shortage':0})
     for (kind,key),value in zip(variables,result.x):
         if value>1e-6 and kind in {'prod','in','out','short'}:
@@ -171,8 +202,14 @@ def optimize(data: dict, policy: str = 'balanced') -> dict:
                 'total_quantity':round(sum(quantity for quantity,_,_ in quantities),2),
                 'capacity':capacity,'utilization_percent':round(100*peak_quantity/capacity,2) if capacity>0 else None,
                 'capacity_basis':'per_sku_per_week','per_sku_capacity':True})
+    constraint_evaluations=[]
+    if business_diagnostics:
+        from constraint_workbench import evaluate_solver_constraints
+        constraint_evaluations=evaluate_solver_constraints(business_diagnostics,result.x)
     stage('Evaluate and publish results',f'{len(flows):,} active flow and shortage records')
-    return {'status':'optimal','policy':policy,'demand':round(total,2),'fulfilled':round(total-short,2),
+    return {'status':'optimal','policy':policy,'constraint_evaluations':constraint_evaluations,
+      'constraint_penalty_cost':round(sum(v['penalty_cost'] for v in constraint_evaluations),6),
+      'demand':round(total,2),'fulfilled':round(total-short,2),
       'shortage':round(short,2),'fill_rate':round(100*(1-short/total),2) if total else 100,
       'physical_cost_eur':round(physical,2),'freight_cost_eur':round(freight,2),
       'production_cost_eur':round(production_cost,2),'inventory_holding_cost_eur':round(holding_cost,2),

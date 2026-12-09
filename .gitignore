@@ -8,5 +8,8 @@ dist/
 .env.*
 !.env.example
 backend/staged_csv/
+data/workspace/
+.codex-edit-*
+
 data/users.csv
 data/users.csv.lock

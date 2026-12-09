@@ -8,6 +8,7 @@ import json
 import os
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+from urllib.parse import urlsplit
 
 OLLAMA_URL = 'http://127.0.0.1:11434'
 
@@ -18,7 +19,13 @@ def model_name() -> str:
 
 def _request(path: str, payload: dict | None = None, timeout: int = 60) -> dict:
     body = None if payload is None else json.dumps(payload).encode('utf-8')
-    request = Request(OLLAMA_URL + path, data=body,
+    address = os.getenv('OLLAMA_BASE_URL', OLLAMA_URL).rstrip('/')
+    parsed = urlsplit(address)
+    if parsed.scheme not in ('http', 'https') or not parsed.hostname or parsed.username or parsed.password or parsed.query or parsed.fragment:
+        raise ValueError('Invalid backend OLLAMA_BASE_URL')
+    if os.getenv('RENDER') and parsed.hostname in ('localhost', '127.0.0.1', '::1'):
+        raise ConnectionError('Render cannot reach a user local Ollama through localhost')
+    request = Request(address + path, data=body,
                       headers={'Content-Type':'application/json'},
                       method='POST' if payload is not None else 'GET')
     with urlopen(request, timeout=timeout) as response:
@@ -30,10 +37,10 @@ def status() -> dict:
         data = _request('/api/tags',timeout=2)
         installed = [m.get('name','') for m in data.get('models',[])]
         return {'available':True,'model':model_name(),'installed_models':installed,
-                'model_installed':(model_name() in installed or (':' not in model_name() and model_name()+':latest' in installed)),'host':'127.0.0.1:11434'}
+                'model_installed':(model_name() in installed or (':' not in model_name() and model_name()+':latest' in installed)),'host':urlsplit(os.getenv('OLLAMA_BASE_URL', OLLAMA_URL)).hostname}
     except (OSError,ValueError,TimeoutError):
         return {'available':False,'model':model_name(),'installed_models':[],
-                'model_installed':False,'host':'127.0.0.1:11434'}
+                'model_installed':False,'host':urlsplit(os.getenv('OLLAMA_BASE_URL', OLLAMA_URL)).hostname}
 
 
 def chat(messages: list[dict],tools: list[dict] | None = None) -> dict:

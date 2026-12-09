@@ -482,6 +482,193 @@ All data and model costs are synthetic. The interface shows **fill rate, not
 OTIF**. Shortage penalties are optimization weights, not cash costs. This
 application is for learning and prototype validation only.
 
+
+## Intelligent Constraint Workbench and AI Prompt Workspace
+
+The Constraint Workbench and AI Workspace are available in both the React
+application and the Python-served Render dashboard. They share the same
+authenticated APIs and UI module in `backend/static/workspace.js`.
+
+### Local startup
+
+Install `backend/requirements.txt`, create a user with `backend/manage_users.py`,
+then run `python backend/app.py` and open http://127.0.0.1:8000. The Python-only
+interface requires no Node installation. React can still be started with
+`cd frontend` and `npm install` / `npm run dev`.
+
+Environment variables must be set in the process environment; `.env.example`
+is a configuration reference and is not automatically loaded.
+
+```powershell
+$env:AI_PROVIDER = 'ollama'
+$env:OLLAMA_BASE_URL = 'http://localhost:11434'
+$env:OLLAMA_MODEL = 'llama3.2'
+$env:WORKSPACE_ADMIN_USERS = 'Your.Registered.Username'
+$env:WORKSPACE_DATA_DIR = 'C:\SolverData\workspace'
+python backend/app.py
+```
+
+Pull the configured model with Ollama before use. Local AI requires no OpenAI
+key. For cloud AI set `AI_PROVIDER=openai`, `OPENAI_API_KEY` and `OPENAI_MODEL`
+on the backend. `AI_TIMEOUT_SECONDS` defaults to 60. `AI_PROVIDER=offline`
+uses a limited deterministic parser and keeps all manual features available.
+Provider errors are returned explicitly, without an automatic cloud fallback.
+Only usernames configured in `WORKSPACE_ADMIN_USERS` (or the initial administrator
+when that variable is absent) may select another provider or create global constraints.
+These permissions do not use the legacy client-controlled demo role headers.
+
+### Constraints and solver behavior
+
+The six-step builder creates the same validated constraint records used by
+the AI assistant. AI generation and prompt testing create proposals only.
+Users can edit or reject proposals, then explicitly confirm them before adding
+them to a scenario. Optimization is a separate action.
+
+Supported categories are production capacity, material availability, opening
+inventory, safety stock, transportation capacity, inbound transportation lead
+time, demand, sourcing restrictions on existing lanes, minimum fill rate and
+production calendar/labor. Valid operations, units, periods and priority choices
+are supplied by `/api/constraints/capabilities`.
+
+Mandatory business rows remain hard. Flexible and Preferred targets add
+nonnegative slack variables and configurable objective penalties; Preferred
+uses one tenth of the configured penalty. Original conservation equations,
+nonnegativity, physical plant/labor/component/lane bounds and original terminal
+safety minima remain hard. Business targets can tighten those limits; an
+increase cannot manufacture physical capacity beyond the selected baseline.
+Demand, opening inventory and lead-time edits are hard scenario assumptions,
+not soft constraints. Opening stock is applicable only at week 1.
+
+Percent changes are calculated from a frozen scenario baseline, not compounded
+against previous edits. Hard conflicts are rejected. HiGHS infeasibility is
+returned as an infeasible result with its actual status and diagnostics; it is
+never converted to a successful or automatically relaxed plan. Violation
+quantities and penalties come from the solution vector.
+
+The horizon follows the loaded scenario (the default compact network has four
+weeks). Plant and lane capacities are per SKU/week; labor and material are shared.
+Selectors use active solver IDs with matching CSV reference metadata. Enterprise
+CSV entities that are not loaded into the compact model cannot be selected.
+Production lines, customer entities and product-category aggregation are unavailable.
+Warehouse capacity, production lead time, frozen horizons, budgets and sustainability
+remain disabled. Order-level OTIF is unavailable and is never substituted with fill rate.
+
+Global business constraints and overrides of mandatory global rules require
+administrator permission. Scenario overrides
+and saved scenario snapshots preserve their input baseline. Each solve audits the
+effective constraint versions, measured result, and supplied prompt/version references.
+The legacy planning APIs and existing approval/mock-publication flow remain available.
+
+### Prompt catalogue, permissions and testing
+
+The catalogue is seeded with 25 system-owned public templates and their parameter
+definitions. Public means all authenticated application users. Unsupported
+mathematical templates are labelled and blocked from constraint execution.
+Users can duplicate system/shared templates into private drafts.
+
+The editor detects `{{parameter}}` placeholders, supports typed defaults/ranges,
+and generates parameter forms. Business IDs are checked against active master
+data. Prompt versions retain editor attribution. Catalogue filters, favorites,
+ratings, sharing, draft/publication/archive/restore, CSV import/export and the
+playground use backend permission checks. Owners manage VIEW, EXECUTE and EDIT
+grants; private prompts remain owner-only. CSV imports preview before confirmation,
+create private drafts, and reject duplicate identifiers/invalid metadata.
+Spreadsheet exports neutralize formula prefixes and include only authorized prompts.
+
+Prompt tests and executions record the provider/model, duration, prompt version,
+user and status. They do not solve a plan or modify master data/constraints.
+Validated proposals can be explicitly transferred to the Constraint Workbench.
+AI narrative remains unverified until compared with actual solver evidence.
+
+### CSV persistence and Render
+
+`WORKSPACE_DATA_DIR` defaults to `data/workspace`; relative paths resolve from
+the repository root. This directory contains the requested
+constraint, audit, scenario and prompt CSV tables. Related table updates use
+UTF-8 CSV escaping, a process/thread writer lock and immutable generation
+directories. `manifest.json` points to the committed `.generations/<id>` snapshot;
+readers see one complete generation. Existing flat CSV files are used as the
+initial source when no manifest exists. Seeding never overwrites existing IDs.
+Keep historical generations together with the manifest when backing up.
+
+User-created workspace data is ignored by Git. Seed templates are committed in
+`data/workspace_seed/`. The private users CSV and API secrets are never exported.
+
+Render's default filesystem is ephemeral. For durable user data, attach a
+persistent disk on a supported paid service and set, for example:
+
+```text
+WORKSPACE_DATA_DIR=/var/data/workspace
+USERS_CSV_PATH=/var/data/users.csv
+PLANS_DB_PATH=/var/data/plans.db
+WORKSPACE_ADMIN_USERS=Your.Registered.Username
+AI_PROVIDER=openai
+OPENAI_API_KEY=<Render secret>
+OPENAI_MODEL=gpt-5-mini
+```
+
+The supplied free-service blueprint keeps its existing plan; configuring a
+persistent mount is an operator deployment step. See
+[Render persistent disks](https://render.com/docs/disks). Localhost Ollama is
+blocked on Render; use OpenAI or an explicitly configured reachable Ollama server.
+Use one application instance with this CSV repository. Replicated services need
+a shared transactional storage design. Historical CSV generations grow over time
+and should be included in operational retention planning.
+
+### Workspace API and verification
+
+New routes use `/api/constraints`, `/api/prompts`, `/api/ai/providers`,
+`/api/ai/health` and `/api/workspace/users`. Existing routes keep their original
+URLs. All business routes require the existing bearer session.
+
+Run automated checks from `backend/` with `python -m pytest -q`.
+Provider tests use mocked OpenAI/Ollama responses; a passing test does not verify
+live credentials or a cloud deployment. Live provider health is available in
+the workspace. Build React with `npm run build` in `frontend/`.
+
+### Workspace implementation files
+
+| Change | File |
+|---|---|
+| Created | `backend/ai_providers.py` |
+| Created | `backend/constraint_workbench.py` |
+| Created | `backend/prompt_workspace.py` |
+| Created | `backend/workspace_access.py` |
+| Created | `backend/workspace_store.py` |
+| Created | `backend/smoke_workspace_browser.py` |
+| Created | `backend/test_constraint_workbench.py` |
+| Created | `backend/test_prompt_workspace.py` |
+| Created | `backend/test_workspace_providers.py` |
+| Created | `backend/static/workspace.js` |
+| Created | `backend/static/workspace.css` |
+| Created | `backend/static/standalone-workspace.js` |
+| Created | `frontend/src/AIWorkspace.jsx` |
+| Created | `data/workspace_seed/ai_prompts.csv` |
+| Created | `data/workspace_seed/ai_prompt_parameters.csv` |
+| Created | `data/workspace_seed/ai_prompt_versions.csv` |
+| Modified | `backend/app.py` |
+| Modified | `backend/solver.py` |
+| Modified | `backend/ollama_agent.py` |
+| Modified | `backend/static/index.html` |
+| Modified | `frontend/src/main.jsx` |
+| Modified | `backend/.env.example` |
+| Modified | `render.yaml` |
+| Modified | `.gitignore` |
+| Modified | `README.md` |
+
+Optional browser regression requires the Playwright Python package and an
+installed Microsoft Edge. It starts isolated local servers, uses synthetic
+accounts and temporary storage, and checks both interfaces when Node is supplied:
+
+```powershell
+python -m pip install playwright
+python backend/smoke_workspace_browser.py --solve --node C:\path\to\node.exe
+```
+
+Without `--node`, the script checks the standalone interface. With different
+Python environments, `--backend-python` selects the interpreter containing the
+backend dependencies. `--output` optionally saves synthetic test screenshots.
+
 ## Project structure
 
 - `backend/solver.py`: LP model and solution KPI output.
