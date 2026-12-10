@@ -1,0 +1,30 @@
+application_route,manual_chapter,manual_section,business_topic
+dashboard,results,,Executive Overview
+alerts,results,,Planning alerts
+network,master-data,locations-and-lanes,Supply chain network
+planning,quick-start,ten-minute-workflow,Guided Planning
+planning-studio,running-solver,standard-and-ai-run,Planning Studio
+decisions,objectives-constraints,choose-a-policy,Decision Configuration
+decision-lab,scenarios,,Decision Workbench
+scenarios,scenarios,,Active Scenarios
+before-after,scenarios,,Scenario Comparison
+ai,ai-assistant,,AI Supply Planner
+constraint-assistant,ai-assistant,,AI Constraint Assistant
+prompt-catalogue,ai-assistant,,Prompt Catalogue
+prompt-playground,ai-assistant,,Prompt Playground
+constraints,objectives-constraints,supported-rule-catalogue,Active business rules
+constraint-builder,objectives-constraints,mandatory-flexible-preferred,Manual Constraint Builder
+constraint-violations,objectives-constraints,conflicts-and-governance,Constraint Violations
+objectives,objectives-constraints,choose-a-policy,Objectives and KPIs
+master-data,master-data,,Master Data
+data-import,data-validation,choose-the-integration-path,CSV Input Gateway
+data-quality,data-validation,fix-validation-errors,Data Quality
+sample-data,case-study,business-and-inputs,Sample Datasets
+analytics,results,,Operational Analytics
+solver-steps,running-solver,status-and-diagnostics,Solver Diagnostics
+reports,results,,Report Center
+approvals,planning-routines,,Plan Approvals
+administration,troubleshooting,,Workspace Settings
+prompt-management,ai-assistant,,AI Prompt Management
+readiness,troubleshooting,,Implementation Readiness
+help,quick-start,prepare-your-first-run,Help Center

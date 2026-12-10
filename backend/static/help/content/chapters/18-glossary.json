@@ -1,0 +1,883 @@
+{
+  "id": "glossary",
+  "title": "Supply Chain Glossary",
+  "summary": "An alphabetical glossary with plain definitions, application-specific relevance and practical examples. Unsupported concepts are explicitly identified.",
+  "level": "beginner",
+  "minutes": 28,
+  "sections": [
+    {
+      "id": "a-b",
+      "title": "A–B",
+      "what": "Alphabetical planning and optimization terms beginning with A–B.",
+      "why": "Use a shared vocabulary when interpreting the application's measured evidence and support limits.",
+      "when": "When a planning screen, chart, warning or conversation uses an unfamiliar term.",
+      "steps": [
+        "Find the term alphabetically.",
+        "Read its simple definition and its specific relevance to Supply Solver.",
+        "Use the example to check whether the term describes implemented behavior or a documented limitation."
+      ],
+      "example": "Examples explain the term; their numbers are illustrative and are not claimed as executed application results.",
+      "interpretation": "The relevance text separates general supply-chain language from what the current application actually models.",
+      "decision": "Use the precise term and its stated scope in planning recommendations.",
+      "mistakes": [
+        "Assuming a glossary term is proof that its full business capability is implemented."
+      ],
+      "related": [
+        {
+          "chapter": "results",
+          "section": "results-first",
+          "label": "Interpret results in context"
+        },
+        {
+          "chapter": "faq",
+          "section": "model-limits",
+          "label": "Review current model limitations"
+        }
+      ],
+      "terms": [
+        {
+          "term": "AI Copilot",
+          "definition": "A contextual assistant that answers planning questions and can draft supported changes.",
+          "relevance": "It explains supplied evidence; it does not replace the mathematical calculation or apply proposals without the required workflow.",
+          "example": "Ask it to explain the current fill rate, then verify the answer against the selected execution."
+        },
+        {
+          "term": "Allocation",
+          "definition": "The assignment of available supply to demand, products, locations or sources.",
+          "relevance": "The solver selects quantities over the modeled network, subject to eligibility and resource limits.",
+          "example": "Limited supply may be divided between markets according to constraints, costs and shortage priorities."
+        },
+        {
+          "term": "Approved plan",
+          "definition": "A plan that has passed the relevant review and authorization process.",
+          "relevance": "A successful solver run is not approval; the application's current approval/publication flow remains a prototype.",
+          "example": "A manager reviews the scenario before any operational commitment is made."
+        },
+        {
+          "term": "Availability",
+          "definition": "The amount of usable resource or supply permitted in a planning period.",
+          "relevance": "Plant labor, components, supplier sources and lanes can restrict what the model can do.",
+          "example": "A week with 100 available labor hours cannot support 120 hours of modeled use."
+        },
+        {
+          "term": "Baseline",
+          "definition": "The source assumptions or reference result used to judge an alternative.",
+          "relevance": "The workbench uses an immutable selected scenario baseline for percentage arithmetic; comparisons also require a clearly identified executed baseline.",
+          "example": "A 30% reduction of a 10,000-unit baseline is 7,000 units."
+        },
+        {
+          "term": "Batch",
+          "definition": "A quantity produced or handled together.",
+          "relevance": "Compatible line-enabled scenarios represent one aggregate batch per line/SKU/week, not a complete detailed batch schedule.",
+          "example": "An active line option may require at least 3 units and allow no more than 4 in that weekly aggregate."
+        },
+        {
+          "term": "Bill of materials (BOM)",
+          "definition": "The components and quantities required to make one unit or case of a product.",
+          "relevance": "BOM coefficients convert planned production into component consumption constraints.",
+          "example": "If one case needs two cans, producing 100 cases consumes 200 cans."
+        },
+        {
+          "term": "Binary decision",
+          "definition": "A mathematical choice restricted to off/on values.",
+          "relevance": "Optional line and supplier-source activation uses binary decisions in compatible MILP scenarios.",
+          "example": "An activated supplier source links its purchase quantity to MOQ and capacity bounds."
+        },
+        {
+          "term": "Bottleneck",
+          "definition": "A resource or restriction that limits the desired flow or service.",
+          "relevance": "Near-binding labor or lane alerts identify review candidates, not an automatically proven unique root cause.",
+          "example": "A full lane can prevent more supply reaching a market even when a plant has unused nominal capacity."
+        },
+        {
+          "term": "Bound",
+          "definition": "A minimum or maximum permitted value.",
+          "relevance": "Physical and supported configurable business bounds restrict solver variables or resource use.",
+          "example": "Production may be no greater than 700 units in a selected week."
+        },
+        {
+          "term": "Business validation",
+          "definition": "Confirmation by responsible business owners that assumptions and outcomes are appropriate for the intended use.",
+          "relevance": "It is separate from automated technical tests and mathematical feasibility; readiness does not claim it merely because code exists.",
+          "example": "A purchasing owner confirms supplier assumptions before a plan is treated as operational."
+        }
+      ]
+    },
+    {
+      "id": "c-d",
+      "title": "C–D",
+      "what": "Alphabetical planning and optimization terms beginning with C–D.",
+      "why": "Use a shared vocabulary when interpreting the application's measured evidence and support limits.",
+      "when": "When a planning screen, chart, warning or conversation uses an unfamiliar term.",
+      "steps": [
+        "Find the term alphabetically.",
+        "Read its simple definition and its specific relevance to Supply Solver.",
+        "Use the example to check whether the term describes implemented behavior or a documented limitation."
+      ],
+      "example": "Examples explain the term; their numbers are illustrative and are not claimed as executed application results.",
+      "interpretation": "The relevance text separates general supply-chain language from what the current application actually models.",
+      "decision": "Use the precise term and its stated scope in planning recommendations.",
+      "mistakes": [
+        "Assuming a glossary term is proof that its full business capability is implemented."
+      ],
+      "related": [
+        {
+          "chapter": "results",
+          "section": "results-first",
+          "label": "Interpret results in context"
+        },
+        {
+          "chapter": "faq",
+          "section": "model-limits",
+          "label": "Review current model limitations"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Capacity",
+          "definition": "The modeled amount a plant, resource, source or lane can support.",
+          "relevance": "Capacity basis matters: compact production and lane bounds are per SKU/week, while labor and components are shared.",
+          "example": "Two products can share 200 labor hours while each has its own production upper bound."
+        },
+        {
+          "term": "Case",
+          "definition": "A packaging or planning quantity unit containing a defined number of individual items.",
+          "relevance": "Many enterprise fixtures use cases; comparisons and BOM rates must use consistent units.",
+          "example": "A demand of 100 cases is not automatically 100 individual cans."
+        },
+        {
+          "term": "Catalogue",
+          "definition": "A structured list of decisions, objectives, KPIs or constraint definitions and support status.",
+          "relevance": "Catalogue presence is not proof that a configuration mode or every dataset supports that feature.",
+          "example": "A FIXED mode can be listed while its decision compiler is explicitly not implemented."
+        },
+        {
+          "term": "Closing inventory",
+          "definition": "Stock remaining at a location at the end of the planning horizon or a modeled period.",
+          "relevance": "The returned native results expose horizon-end finished-goods stock and summaries; supplier-enabled scenarios can expose closing raw stock.",
+          "example": "A DC has 400 cases left after serving the horizon's modeled demand."
+        },
+        {
+          "term": "Component",
+          "definition": "A material consumed according to the product BOM.",
+          "relevance": "Component availability or purchased raw-material balance can limit production.",
+          "example": "A packaging bag is a component even though separate packaging-line capacity is not modeled."
+        },
+        {
+          "term": "Constraint",
+          "definition": "A restriction that a feasible modeled plan must respect, or a supported flexible business target with a penalty.",
+          "relevance": "Manual and confirmed AI rules use the same validated schema and compiler.",
+          "example": "A selected lane is closed during weeks 1 and 2."
+        },
+        {
+          "term": "Constraint violation",
+          "definition": "The amount by which a supported target is missed.",
+          "relevance": "Flexible/preferred deviations are measured; a feasible plan must still retain mandatory restrictions.",
+          "example": "A 30-unit flexible inventory target with 25 actual units has a 5-unit shortfall."
+        },
+        {
+          "term": "Context version",
+          "definition": "A version identifier for the active shared planning configuration.",
+          "relevance": "It helps detect stale changes and prevents accidental cross-version execution or editing.",
+          "example": "A change made in another view can require a refresh before an older context is saved."
+        },
+        {
+          "term": "Cost first",
+          "definition": "One of the existing weighted objective strategies.",
+          "relevance": "It lowers the shortage weighting relative to Balanced; it does not guarantee a fully served plan at minimum cash cost.",
+          "example": "The planner compares its lower physical cost with any additional shortage."
+        },
+        {
+          "term": "Coverage",
+          "definition": "The period of demand that a stock quantity could cover under a stated demand rate.",
+          "relevance": "Simple coverage can be calculated for illustration, but optimized coverage targets are not implemented.",
+          "example": "20,000 cases divided by 5,000 cases per week equals four weeks of gross coverage."
+        },
+        {
+          "term": "Cumulative impact",
+          "definition": "The change from an intervention result to the original baseline.",
+          "relevance": "Decision Workbench distinguishes this from the change versus only the preceding step.",
+          "example": "Step 3's fill rate is compared with step 0's fill rate."
+        },
+        {
+          "term": "Decision",
+          "definition": "A supported planning choice or hypothetical input intervention.",
+          "relevance": "Native model decisions differ from UI catalogue descriptors and explicit Decision Workbench edits.",
+          "example": "The optimizer chooses production quantities; the planner can test a different input capacity assumption."
+        },
+        {
+          "term": "Decision Workbench",
+          "definition": "The workspace for evaluating ordered supported interventions against a retained baseline.",
+          "relevance": "It supports up to eight interventions with measured step results, save/load and secondary export actions.",
+          "example": "Compare a capacity change followed by a freight-cost increase."
+        },
+        {
+          "term": "Demand",
+          "definition": "The product quantity required by a market in a planning week.",
+          "relevance": "The core model uses market/SKU/week quantities, not a complete customer-order delivery model.",
+          "example": "A promotion changes an existing SKU's Germany demand from 1,000 to 1,200 cases."
+        },
+        {
+          "term": "Deterministic calculation",
+          "definition": "A calculation based on defined inputs and model rules rather than an AI-generated estimate.",
+          "relevance": "The mathematical solver and rule preview establish the actual plan and input arithmetic.",
+          "example": "A percentage preview always uses the same saved baseline."
+        },
+        {
+          "term": "Distribution centre (DC)",
+          "definition": "A modeled location that receives product, holds finished stock and supplies markets.",
+          "relevance": "DC inventory balance links opening stock, inbound arrivals, outbound flows and closing stock.",
+          "example": "A DC serves an existing market over its modeled outbound lane."
+        }
+      ]
+    },
+    {
+      "id": "e-h",
+      "title": "E–H",
+      "what": "Alphabetical planning and optimization terms beginning with E–H.",
+      "why": "Use a shared vocabulary when interpreting the application's measured evidence and support limits.",
+      "when": "When a planning screen, chart, warning or conversation uses an unfamiliar term.",
+      "steps": [
+        "Find the term alphabetically.",
+        "Read its simple definition and its specific relevance to Supply Solver.",
+        "Use the example to check whether the term describes implemented behavior or a documented limitation."
+      ],
+      "example": "Examples explain the term; their numbers are illustrative and are not claimed as executed application results.",
+      "interpretation": "The relevance text separates general supply-chain language from what the current application actually models.",
+      "decision": "Use the precise term and its stated scope in planning recommendations.",
+      "mistakes": [
+        "Assuming a glossary term is proof that its full business capability is implemented."
+      ],
+      "related": [
+        {
+          "chapter": "results",
+          "section": "results-first",
+          "label": "Interpret results in context"
+        },
+        {
+          "chapter": "faq",
+          "section": "model-limits",
+          "label": "Review current model limitations"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Entity identifier",
+          "definition": "The canonical ID identifying a product, plant, market, location or lane.",
+          "relevance": "It must belong to the selected solvable scenario; similar names in reference files do not establish a valid mapping.",
+          "example": "Choose the plant from the active selector rather than typing an ID from another dataset."
+        },
+        {
+          "term": "Exact target",
+          "definition": "A supported business target requiring both an upper and a lower bound at the same value.",
+          "relevance": "It can make a scenario infeasible if it contradicts original physical limits or other mandatory rules.",
+          "example": "An exact stock target below an existing hard minimum cannot satisfy both requirements."
+        },
+        {
+          "term": "Execution",
+          "definition": "A recorded submission of a specific planning configuration to the mathematical solver.",
+          "relevance": "Its status, inputs, timestamp and results are the evidence for a recommendation.",
+          "example": "A completed owned run can be restored after a page refresh when recorded evidence is available."
+        },
+        {
+          "term": "FEFO",
+          "definition": "First expired, first out: a stock-allocation policy based on expiry dates.",
+          "relevance": "The current aggregate inventory model does not implement batch-age FEFO decisions.",
+          "example": "An operational warehouse may pick the earliest-expiring lot, but that behavior is not certified by this solver."
+        },
+        {
+          "term": "Fill rate",
+          "definition": "The percentage of demand quantity fulfilled.",
+          "relevance": "It is calculated as 100 × (demand − shortage) / demand and differs from order-level OTIF.",
+          "example": "9,400 cases fulfilled out of 10,000 gives 94% quantity fill rate."
+        },
+        {
+          "term": "Fixed decision",
+          "definition": "A decision variable held at a specified value or previously agreed schedule.",
+          "relevance": "A general FIXED decision mode/frozen schedule compiler is not implemented; do not confuse it with retaining baseline inputs.",
+          "example": "A request to freeze every production order needs functionality beyond the current catalogue descriptor."
+        },
+        {
+          "term": "Flexible constraint",
+          "definition": "A supported target that may be missed using penalized slack.",
+          "relevance": "It is a business trade-off; original physical invariants do not become flexible.",
+          "example": "A stock preference can be missed if its penalty is lower than the cost of satisfying it."
+        },
+        {
+          "term": "Forecast",
+          "definition": "An assumed future demand quantity.",
+          "relevance": "Demand changes can represent a revised forecast or promotion, but the solver does not automatically validate forecast accuracy.",
+          "example": "The planner enters an agreed +20% market/SKU demand assumption."
+        },
+        {
+          "term": "Frozen horizon",
+          "definition": "A period during which selected planning decisions must remain fixed.",
+          "relevance": "The current model has no general approved time-phased schedule/frozen-decision mechanism.",
+          "example": "A 'do not change production for two weeks' request must not be presented as an implemented freeze button."
+        },
+        {
+          "term": "Global business constraint",
+          "definition": "A configurable rule applying across relevant scenarios.",
+          "relevance": "Global rules are layered with scenario rules; writing globals and overriding mandatory globals requires administrator authorization.",
+          "example": "An administrator sets a mandatory business upper bound used in multiple scenarios."
+        },
+        {
+          "term": "Hard constraint",
+          "definition": "A mandatory restriction of the model or an authorized business rule.",
+          "relevance": "A feasible solution must respect it; the application does not silently relax it to manufacture success.",
+          "example": "A closed production bound remains zero even when demand is high."
+        },
+        {
+          "term": "Holding cost",
+          "definition": "The modeled charge for carrying inventory over time.",
+          "relevance": "It is included in physical cost, but it is not inventory valuation.",
+          "example": "Finished-goods end-of-week stock carries the model's configured per-unit holding charge."
+        },
+        {
+          "term": "Horizon",
+          "definition": "The number of planning periods considered in a scenario.",
+          "relevance": "The current granularity is weekly; limits depend on the selected supported dataset.",
+          "example": "A four-week sample and an eight-week sample do not have directly comparable total costs without explicit scope treatment."
+        }
+      ]
+    },
+    {
+      "id": "i-l",
+      "title": "I–L",
+      "what": "Alphabetical planning and optimization terms beginning with I–L.",
+      "why": "Use a shared vocabulary when interpreting the application's measured evidence and support limits.",
+      "when": "When a planning screen, chart, warning or conversation uses an unfamiliar term.",
+      "steps": [
+        "Find the term alphabetically.",
+        "Read its simple definition and its specific relevance to Supply Solver.",
+        "Use the example to check whether the term describes implemented behavior or a documented limitation."
+      ],
+      "example": "Examples explain the term; their numbers are illustrative and are not claimed as executed application results.",
+      "interpretation": "The relevance text separates general supply-chain language from what the current application actually models.",
+      "decision": "Use the precise term and its stated scope in planning recommendations.",
+      "mistakes": [
+        "Assuming a glossary term is proof that its full business capability is implemented."
+      ],
+      "related": [
+        {
+          "chapter": "results",
+          "section": "results-first",
+          "label": "Interpret results in context"
+        },
+        {
+          "chapter": "faq",
+          "section": "model-limits",
+          "label": "Review current model limitations"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Inbound lane",
+          "definition": "An existing route from a plant to a distribution centre.",
+          "relevance": "Its modeled capacity is per SKU/week and its lead time determines arrival periods.",
+          "example": "A week-1 departure with two weeks of transit reaches the DC in week 3."
+        },
+        {
+          "term": "Incremental impact",
+          "definition": "The change versus the preceding evaluated result.",
+          "relevance": "Decision Workbench reports it separately from cumulative change versus the original baseline.",
+          "example": "Step 2 improves fill rate by 1 pp compared with step 1."
+        },
+        {
+          "term": "Infeasible",
+          "definition": "No plan can satisfy all mandatory modeled restrictions simultaneously.",
+          "relevance": "It is an actual solver outcome, not a successful plan with missing KPI values.",
+          "example": "A hard service target needs 49 fulfilled units, but available eligible supply can deliver only 40."
+        },
+        {
+          "term": "Integer decision",
+          "definition": "A mathematical variable constrained to whole-number values.",
+          "relevance": "Optional activation variables introduce MILP behavior and different computational demands from the compact continuous model.",
+          "example": "A line cannot be half-activated even though its production quantity may remain continuous."
+        },
+        {
+          "term": "Inventory value",
+          "definition": "The monetary valuation of inventory under an agreed costing basis.",
+          "relevance": "It is not currently calculated as a general KPI; do not rename holding cost as inventory value.",
+          "example": "Reporting 500 cases and EUR 25 carrying cost does not establish a EUR 25 stock valuation."
+        },
+        {
+          "term": "Labor utilization",
+          "definition": "The proportion of shared labor hours consumed by planned production.",
+          "relevance": "The overview aggregates actual used versus available hours across modeled products/resources.",
+          "example": "Using 80 of 100 available hours means 80% labor utilization."
+        },
+        {
+          "term": "Lead time",
+          "definition": "The time between a defined departure/order event and arrival/completion.",
+          "relevance": "Only the implemented process must be claimed: inbound plant-to-DC transit differs from unsupported supplier order/receipt timing.",
+          "example": "A two-week inbound transit value is not a two-week supplier purchasing schedule."
+        },
+        {
+          "term": "Line selection",
+          "definition": "The allocation/activation of supplied production-line options.",
+          "relevance": "Compatible datasets can use line activation and aggregate batch bounds; detailed sequencing is absent.",
+          "example": "The model can choose a supplied line option for one SKU/week."
+        },
+        {
+          "term": "Linear program (LP)",
+          "definition": "An optimization model with linear rules and continuous decision quantities.",
+          "relevance": "The compact core uses this formulation when no optional integer activation decisions are present.",
+          "example": "Production, shipments, inventory and shortage quantities are calculated together."
+        }
+      ]
+    },
+    {
+      "id": "m-o",
+      "title": "M–O",
+      "what": "Alphabetical planning and optimization terms beginning with M–O.",
+      "why": "Use a shared vocabulary when interpreting the application's measured evidence and support limits.",
+      "when": "When a planning screen, chart, warning or conversation uses an unfamiliar term.",
+      "steps": [
+        "Find the term alphabetically.",
+        "Read its simple definition and its specific relevance to Supply Solver.",
+        "Use the example to check whether the term describes implemented behavior or a documented limitation."
+      ],
+      "example": "Examples explain the term; their numbers are illustrative and are not claimed as executed application results.",
+      "interpretation": "The relevance text separates general supply-chain language from what the current application actually models.",
+      "decision": "Use the precise term and its stated scope in planning recommendations.",
+      "mistakes": [
+        "Assuming a glossary term is proof that its full business capability is implemented."
+      ],
+      "related": [
+        {
+          "chapter": "results",
+          "section": "results-first",
+          "label": "Interpret results in context"
+        },
+        {
+          "chapter": "faq",
+          "section": "model-limits",
+          "label": "Review current model limitations"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Market",
+          "definition": "An aggregate demand destination in the modeled network.",
+          "relevance": "Market service and demand are not the same as individual customer-order commitments.",
+          "example": "Germany can have SKU-level weekly demand and a market priority weight."
+        },
+        {
+          "term": "Master data",
+          "definition": "The identifiers, relationships and planning attributes describing the network and products.",
+          "relevance": "Valid products, BOMs, plants, lanes and other supported entities are needed before execution.",
+          "example": "A lane must reference a plant/DC or DC/market that actually exists."
+        },
+        {
+          "term": "Material balance",
+          "definition": "The relationship between available/purchased raw material, consumption and remaining raw stock.",
+          "relevance": "Supplier-enabled scenarios use raw-stock and purchase relationships; this is not a complete receipt-date or raw-opening-stock model.",
+          "example": "Purchased component quantity is consumed through the BOM or remains as modeled raw stock."
+        },
+        {
+          "term": "Minimum order quantity (MOQ)",
+          "definition": "The smallest permitted quantity when a supplier-source order is activated.",
+          "relevance": "Supported supplier scenarios link purchase activation to MOQ and capacity; the full order lifecycle is not modeled.",
+          "example": "If the minimum is 4 units, an activated source cannot purchase only 2."
+        },
+        {
+          "term": "Minimum service target",
+          "definition": "A lower limit on modeled quantity service.",
+          "relevance": "Native market targets and workbench market/SKU/week targets have different aggregation scopes; neither is OTIF.",
+          "example": "A 98% workbench target on demand of 1,000 permits at most 20 shortage units."
+        },
+        {
+          "term": "Mixed-integer linear program (MILP)",
+          "definition": "A linear model containing some whole-number/binary decisions.",
+          "relevance": "Line and supplier-source activation can trigger this solver path in compatible scenarios.",
+          "example": "A supplier source is either activated or not, with purchase quantity bounded accordingly."
+        },
+        {
+          "term": "Mock publication",
+          "definition": "A simulated publication state without a live operational-system handoff.",
+          "relevance": "PUBLISHED_MOCK must not be described as sending instructions to ERP, MES or WMS.",
+          "example": "A demonstration plan can reach mock publication while no external orders are created."
+        },
+        {
+          "term": "Modeled physical cost",
+          "definition": "The sum of supported production, purchasing, freight and holding cost components.",
+          "relevance": "It excludes shortage and soft-rule penalties and is not a complete corporate P&L.",
+          "example": "Compare the modeled physical cost and fill rate together when selecting a scenario."
+        },
+        {
+          "term": "Objective",
+          "definition": "The criterion and weighting used to choose among feasible modeled plans.",
+          "relevance": "The available strategies are Balanced, Service first and Cost first; arbitrary multi-objective/Pareto controls are not implemented.",
+          "example": "Service first gives shortage a stronger weight than Balanced."
+        },
+        {
+          "term": "Optimization",
+          "definition": "The calculation of the best modeled solution under the chosen objective and restrictions.",
+          "relevance": "It establishes quantitative results for its inputs, not operational approval or every real-world requirement.",
+          "example": "A supported scenario is explicitly submitted and returns an optimal or other actual status."
+        },
+        {
+          "term": "Optimization-ready",
+          "definition": "A dataset or configuration with an implemented path to the solver.",
+          "relevance": "It differs from reference-only files, structurally staged CSV and business-approved operational data.",
+          "example": "A bounded master-data sample can be executable while its larger reference dataset is not automatically loaded."
+        },
+        {
+          "term": "OTIF",
+          "definition": "On-time in-full service measured against order-level requested and actual delivery requirements.",
+          "relevance": "It is unavailable because the current model does not calculate the required dated customer-order evidence.",
+          "example": "A 97% quantity fill rate must not be labeled 97% OTIF."
+        },
+        {
+          "term": "Outbound lane",
+          "definition": "An existing route from a DC to a market.",
+          "relevance": "It links stock availability to demand fulfillment; outbound delivery calendars/lead-time scheduling are not represented by the inbound lead-time field.",
+          "example": "A serving DC ships a selected SKU to an existing market."
+        }
+      ]
+    },
+    {
+      "id": "p-r",
+      "title": "P–R",
+      "what": "Alphabetical planning and optimization terms beginning with P–R.",
+      "why": "Use a shared vocabulary when interpreting the application's measured evidence and support limits.",
+      "when": "When a planning screen, chart, warning or conversation uses an unfamiliar term.",
+      "steps": [
+        "Find the term alphabetically.",
+        "Read its simple definition and its specific relevance to Supply Solver.",
+        "Use the example to check whether the term describes implemented behavior or a documented limitation."
+      ],
+      "example": "Examples explain the term; their numbers are illustrative and are not claimed as executed application results.",
+      "interpretation": "The relevance text separates general supply-chain language from what the current application actually models.",
+      "decision": "Use the precise term and its stated scope in planning recommendations.",
+      "mistakes": [
+        "Assuming a glossary term is proof that its full business capability is implemented."
+      ],
+      "related": [
+        {
+          "chapter": "results",
+          "section": "results-first",
+          "label": "Interpret results in context"
+        },
+        {
+          "chapter": "faq",
+          "section": "model-limits",
+          "label": "Review current model limitations"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Penalty",
+          "definition": "A modeled weight assigned to shortage or a supported flexible-target deviation.",
+          "relevance": "It influences optimization trade-offs and is not automatically a cash expense.",
+          "example": "A flexible service target can charge 10 per excess shortage unit."
+        },
+        {
+          "term": "Percentage point",
+          "definition": "The arithmetic difference between two percentages.",
+          "relevance": "Service comparisons use this unit for absolute fill-rate variation.",
+          "example": "An improvement from 94% to 97% is 3 percentage points."
+        },
+        {
+          "term": "Physical bound",
+          "definition": "A mandatory original limit or invariant in the selected model snapshot.",
+          "relevance": "Configurable business targets do not remove shared resource, conservation or original capacity restrictions.",
+          "example": "A softer production preference cannot authorize production beyond the original hard bound."
+        },
+        {
+          "term": "Planning context",
+          "definition": "The shared company/dataset/scenario/horizon/strategy and display scope used by the interface.",
+          "relevance": "It persists across workspaces and identifies whether results are current or stale.",
+          "example": "Studio and Overview refer to the same active scenario rather than independent copies."
+        },
+        {
+          "term": "Planning Studio",
+          "definition": "The unified AI-Assisted and Manual planning workspace.",
+          "relevance": "It reuses the active context, constraint workbench, validation and shared asynchronous solver pipeline.",
+          "example": "A planner switches to Manual Planning when AI is unavailable without changing scenarios."
+        },
+        {
+          "term": "Preferred constraint",
+          "definition": "A supported lower-priority business target.",
+          "relevance": "Its effective penalty is one tenth of the supplied penalty; it is not a mandatory guarantee.",
+          "example": "A preferred target with entered penalty 1,000 uses an effective weight of 100."
+        },
+        {
+          "term": "Procurement cost",
+          "definition": "Purchase quantity multiplied by the applicable supplier-source unit price.",
+          "relevance": "It is meaningful when supplier purchasing is modeled; absence of purchasing variables is not free real-world supply.",
+          "example": "Five purchased units at EUR 0.25 yield EUR 1.25 modeled procurement cost."
+        },
+        {
+          "term": "Production cost",
+          "definition": "Planned production multiplied by plant unit production cost.",
+          "relevance": "It is one supported physical-cost component.",
+          "example": "One hundred units at EUR 2 each contribute EUR 200."
+        },
+        {
+          "term": "Prompt",
+          "definition": "Reusable or one-off text asking the assistant to explain evidence or propose supported changes.",
+          "relevance": "Prompt execution is not automatic application of constraints or approval of a plan.",
+          "example": "A planner asks for a reviewed production-capacity reduction proposal."
+        },
+        {
+          "term": "Prompt parameter",
+          "definition": "A typed variable in a reusable template, written with double curly brackets.",
+          "relevance": "Detected parameters can have required/default/range rules and master-data selectors.",
+          "example": "{{plant}} and {{percentage}} are resolved before the prompt is tested."
+        },
+        {
+          "term": "Prompt version",
+          "definition": "A recorded revision of a stored prompt's content/configuration.",
+          "relevance": "Version attribution helps distinguish wording used for an execution from later edits.",
+          "example": "A report discussion can refer to the actual prompt version used."
+        },
+        {
+          "term": "Raw-material inventory",
+          "definition": "Modeled component stock at a plant.",
+          "relevance": "It is available in supplier-enabled scenarios; it is not the same as finished stock at a DC or a complete dated lot ledger.",
+          "example": "Purchased material not yet consumed may remain in closing raw stock."
+        },
+        {
+          "term": "Readiness",
+          "definition": "A status describing the active context's ability to run or the broader implementation/business gate.",
+          "relevance": "Execution readiness differs from business validation and food-safety readiness.",
+          "example": "READY permits an explicit run but does not guarantee mathematical feasibility."
+        },
+        {
+          "term": "Reference dataset",
+          "definition": "A supplied dataset for inspection, examples or staging without a generic ready-to-solve integration.",
+          "relevance": "Its size or available download does not prove that the optimizer uses all its records.",
+          "example": "A 1,000-SKU reference set is not automatically an enterprise-scale validated run."
+        },
+        {
+          "term": "Replenishment",
+          "definition": "The supply needed to restore stock for demand or a policy target.",
+          "relevance": "The model calculates production/shipments/purchases where supported, but not every reorder-policy or customer-calendar feature.",
+          "example": "Additional production can replenish a DC after a promotion consumes opening inventory."
+        }
+      ]
+    },
+    {
+      "id": "s",
+      "title": "S",
+      "what": "Alphabetical planning and optimization terms beginning with S.",
+      "why": "Use a shared vocabulary when interpreting the application's measured evidence and support limits.",
+      "when": "When a planning screen, chart, warning or conversation uses an unfamiliar term.",
+      "steps": [
+        "Find the term alphabetically.",
+        "Read its simple definition and its specific relevance to Supply Solver.",
+        "Use the example to check whether the term describes implemented behavior or a documented limitation."
+      ],
+      "example": "Examples explain the term; their numbers are illustrative and are not claimed as executed application results.",
+      "interpretation": "The relevance text separates general supply-chain language from what the current application actually models.",
+      "decision": "Use the precise term and its stated scope in planning recommendations.",
+      "mistakes": [
+        "Assuming a glossary term is proof that its full business capability is implemented."
+      ],
+      "related": [
+        {
+          "chapter": "results",
+          "section": "results-first",
+          "label": "Interpret results in context"
+        },
+        {
+          "chapter": "faq",
+          "section": "model-limits",
+          "label": "Review current model limitations"
+        }
+      ],
+      "terms": [
+        {
+          "term": "S&OE",
+          "definition": "Sales and operations execution: a frequent operational exception-management cadence.",
+          "relevance": "The application can support daily review of a weekly model; it does not become an hourly scheduling system.",
+          "example": "Planners review a confirmed stock discrepancy and test a recovery assumption."
+        },
+        {
+          "term": "S&OP",
+          "definition": "Sales and operations planning: a cross-functional demand/supply/business decision process.",
+          "relevance": "Monthly discussion can use common-horizon weekly scenario evidence, with unsupported financial/operational measures disclosed.",
+          "example": "Management compares cost and quantity-service alternatives before approving a business response."
+        },
+        {
+          "term": "Safety stock",
+          "definition": "A target buffer intended to protect against supply or demand risk.",
+          "relevance": "The original scenario target is a terminal minimum; additional workbench targets can apply in selected weeks. Statistical target optimization is absent.",
+          "example": "A 20-case baseline buffer can be tested at 30 cases."
+        },
+        {
+          "term": "Scenario",
+          "definition": "A named set of hypothetical planning assumptions and supported constraints.",
+          "relevance": "It separates an alternative from the original baseline and supports reproducible comparison.",
+          "example": "'Promotion +20%, weeks 1–2' is evaluated without overwriting the original assumptions."
+        },
+        {
+          "term": "Scenario override",
+          "definition": "An explicit local rule replacing an eligible referenced global rule for its scope.",
+          "relevance": "It requires matching target coverage, and mandatory-global overrides require administrator authorization.",
+          "example": "An authorized override changes a selected global business limit without relaxing original physical invariants."
+        },
+        {
+          "term": "Service first",
+          "definition": "An existing strategy that gives shortage greater objective weight.",
+          "relevance": "It can prioritize more fulfillment, but it does not guarantee a fixed service percentage.",
+          "example": "The planner compares its cost/service trade-off with Balanced."
+        },
+        {
+          "term": "Shared labor",
+          "definition": "Labor availability consumed jointly by all modeled SKUs at a plant.",
+          "relevance": "It is an aggregate resource constraint, unlike the compact per-SKU production bound.",
+          "example": "Two products each using 60 hours together require 120 available hours."
+        },
+        {
+          "term": "Shortage",
+          "definition": "Demand quantity not fulfilled in its modeled period.",
+          "relevance": "It appears explicitly in results and receives an objective penalty; it is not automatically a backlog schedule.",
+          "example": "Demand of 100 and supply of 90 gives 10 units of shortage."
+        },
+        {
+          "term": "SKU",
+          "definition": "Stock-keeping unit: a distinct modeled product identifier.",
+          "relevance": "Production, demand, stock and many business rules use SKU-level scope.",
+          "example": "COLA_330 is an example in the compact synthetic sample."
+        },
+        {
+          "term": "Slack",
+          "definition": "A nonnegative mathematical allowance measuring a supported soft-rule deviation.",
+          "relevance": "It permits a flexible target to be missed at a penalty while mandatory rules remain intact.",
+          "example": "Excess shortage beyond a soft service allowance becomes quantity-based slack."
+        },
+        {
+          "term": "Soft constraint",
+          "definition": "Another name for a supported flexible target with penalized deviation.",
+          "relevance": "Only categories with a defined slack mechanism allow it; demand/opening-stock/lead-time assumptions are hard inputs.",
+          "example": "A flexible stock target can be below target with a measured penalty."
+        },
+        {
+          "term": "Source snapshot",
+          "definition": "A retained copy of the input assumptions used by a scenario or run.",
+          "relevance": "It prevents a percentage calculation from drifting as edited candidates are repeatedly executed.",
+          "example": "A global percentage is recalculated from each selected scenario's immutable baseline."
+        },
+        {
+          "term": "Staged CSV",
+          "definition": "A structurally checked uploaded file batch held separately from active optimizer inputs.",
+          "relevance": "STAGED_ONLY does not mean referentially validated, business approved or connected to the solver.",
+          "example": "A plants.csv upload is staged without replacing the active network."
+        },
+        {
+          "term": "Stale result",
+          "definition": "A historical result whose relevant inputs or configuration no longer match the active context.",
+          "relevance": "It should be labeled historical until the changed scenario is rerun.",
+          "example": "A demand edit makes the earlier fill-rate card outdated."
+        },
+        {
+          "term": "Strategy",
+          "definition": "One of the supported solver objective-weighting profiles.",
+          "relevance": "Balanced, Service first and Cost first use the same mathematical engine with different shortage weighting.",
+          "example": "Changing strategy makes the prior result historical until a new explicit run."
+        },
+        {
+          "term": "Supplier capacity",
+          "definition": "The modeled supply limit associated with supplier/component options.",
+          "relevance": "It can restrict purchasing across supplied sources; it is not a confirmed receipt-date schedule.",
+          "example": "A supplier's component capacity is shared across its selected plant-source purchases."
+        },
+        {
+          "term": "Supply allocation",
+          "definition": "The modeled distribution of feasible production, stock or purchases toward demand.",
+          "relevance": "It is limited to the represented network, costs, resource rules and source options.",
+          "example": "The solver serves a market from one of its existing DC routes."
+        },
+        {
+          "term": "Synthetic data",
+          "definition": "Invented but structured training/example data rather than operational records.",
+          "relevance": "Repository examples and cost rates must be labeled synthetic, even when a solver calculation succeeds.",
+          "example": "A sample factory cost is useful for learning, not an approved supplier quote."
+        }
+      ]
+    },
+    {
+      "id": "t-z",
+      "title": "T–Z",
+      "what": "Alphabetical planning and optimization terms beginning with T–Z.",
+      "why": "Use a shared vocabulary when interpreting the application's measured evidence and support limits.",
+      "when": "When a planning screen, chart, warning or conversation uses an unfamiliar term.",
+      "steps": [
+        "Find the term alphabetically.",
+        "Read its simple definition and its specific relevance to Supply Solver.",
+        "Use the example to check whether the term describes implemented behavior or a documented limitation."
+      ],
+      "example": "Examples explain the term; their numbers are illustrative and are not claimed as executed application results.",
+      "interpretation": "The relevance text separates general supply-chain language from what the current application actually models.",
+      "decision": "Use the precise term and its stated scope in planning recommendations.",
+      "mistakes": [
+        "Assuming a glossary term is proof that its full business capability is implemented."
+      ],
+      "related": [
+        {
+          "chapter": "results",
+          "section": "results-first",
+          "label": "Interpret results in context"
+        },
+        {
+          "chapter": "faq",
+          "section": "model-limits",
+          "label": "Review current model limitations"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Transportation capacity",
+          "definition": "The quantity permitted on an existing lane under its modeled bound.",
+          "relevance": "In the compact implementation the bound applies per SKU/week, not automatically to all combined products.",
+          "example": "A 350-unit lane bound must be compared with the relevant peak SKU-week flow."
+        },
+        {
+          "term": "Unit of measure",
+          "definition": "The quantity basis used for a field, such as cases, units or labor hours.",
+          "relevance": "Rates, BOM coefficients, quantities and comparisons must use a consistent declared basis.",
+          "example": "Do not compare 100 cases with 100 individual items as if they were identical."
+        },
+        {
+          "term": "Usable opening inventory",
+          "definition": "The quantity available at the start of the modeled horizon.",
+          "relevance": "The workbench input applies at week 1; aggregate stock is not a full reservation/expiry ledger.",
+          "example": "A validated stock count changes the usable opening quantity from 1,000 to 600 cases."
+        },
+        {
+          "term": "Validation",
+          "definition": "Checks that inputs and supported rules have acceptable structure and compatibility.",
+          "relevance": "It is necessary but does not guarantee feasibility, business approval or complete data quality.",
+          "example": "Direct min/max conflicts can be rejected before the full optimization run."
+        },
+        {
+          "term": "Version conflict",
+          "definition": "A refusal to save an edit based on an outdated record version.",
+          "relevance": "It protects newer changes from being overwritten silently.",
+          "example": "Reload a shared prompt, reconcile your edit and save against its current version."
+        },
+        {
+          "term": "Warehouse capacity",
+          "definition": "The modeled volume limit on DC inventory when that optional native data is supplied.",
+          "relevance": "Compatible master-data scenarios can enforce aggregate storage volume, but the generic builder category is not an implemented editing control.",
+          "example": "The sum of stock quantities times SKU storage volume must fit a supplied DC capacity."
+        },
+        {
+          "term": "Weekly granularity",
+          "definition": "A planning time structure in which each period represents a week.",
+          "relevance": "Daily and monthly business routines do not change the current solver into a daily/monthly scheduling model.",
+          "example": "Select weeks 1–4 rather than entering hour-level production times."
+        },
+        {
+          "term": "What-if analysis",
+          "definition": "Testing a clearly defined change against a preserved reference.",
+          "relevance": "Its evidence is meaningful only after an explicit mathematical run and like-for-like comparison.",
+          "example": "Compare a baseline with demand +20%, stating the actual cost and service differences."
+        }
+      ]
+    }
+  ]
+}

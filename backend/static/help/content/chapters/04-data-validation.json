@@ -1,0 +1,177 @@
+{
+  "id": "data-validation",
+  "title": "Data preparation and validation",
+  "summary": "Use the appropriate data path, fix specific errors and protect the reference scenario.",
+  "level": "Beginner",
+  "minutes": 14,
+  "sections": [
+    {
+      "id": "choose-the-integration-path",
+      "title": "Choose the right data path",
+      "what": "The application has supported solver snapshots, a bounded master-data adapter and a generic CSV staging gateway. These paths have different levels of integration.",
+      "why": "A structurally valid upload is not automatically a business-valid or optimization-ready network.",
+      "when": "Use this distinction before importing anything or selecting a dataset for a run.",
+      "steps": [
+        "Load Compact planning demo for the simplest complete solver input.",
+        "Load the bounded enterprise master-data scenario when line, supplier and warehouse inputs are needed within its selection limits.",
+        "Use CSV Input Gateway to map, preview and stage the supported reference interfaces.",
+        "Read the final integration status and keep staged batches separate from the active model."
+      ],
+      "example": "A 1,000-SKU CSV can have correct columns and a million valid row shapes while remaining reference-only for the compact application.",
+      "interpretation": "Uploaded, structurally validated, business validated, staged and optimization-ready are not interchangeable. The gateway explicitly does not perform complete referential, food-safety or operational validation.",
+      "decision": "If the required data path is not integrated, stop before optimization and agree the integration work with the implementation team.",
+      "mistakes": [
+        "Calling a successful upload a successful optimization.",
+        "Assuming a large sample is fully integrated because its download is available.",
+        "Silently using the previous dataset after staging a new one."
+      ],
+      "related": [
+        {
+          "chapter": "quick-start",
+          "section": "prepare-your-first-run",
+          "label": "Select the first supported sample"
+        },
+        {
+          "chapter": "master-data",
+          "section": "costs-quality-and-limits",
+          "label": "Review data and KPI limits"
+        }
+      ]
+    },
+    {
+      "id": "prepare-clean-inputs",
+      "title": "Prepare consistent data before loading",
+      "what": "Clean input uses unique identifiers, consistent units, complete weekly series and valid references.",
+      "why": "The optimizer cannot infer whether an unknown identifier is a spelling mistake, a new product or a missing master record.",
+      "when": "Use this checklist before saving a scenario or confirming a staged CSV batch.",
+      "steps": [
+        "Keep a controlled original copy and document the intended scope and business owner.",
+        "Check required headers against the displayed interface schema and inspect delimiter/encoding/column mapping.",
+        "Remove duplicate business keys and reconcile all SKU, plant, component, DC and market references.",
+        "Check nonnegative quantities/costs, MOQ/batch ranges and complete horizon-length arrays; review actual business plausibility separately."
+      ],
+      "example": "Incorrect: demand refers to TRAIN_SKU_1 while stock refers to TRAIN_SKU_01. Correction: use the same approved product ID in every related record, rather than creating two apparent products.",
+      "interpretation": "Passing structural checks establishes shape, not truth. A capacity of 100,000 may be a valid number but wrong for the chosen unit.",
+      "decision": "Correct issues at their source and retain a short record of the transformation and reviewer.",
+      "mistakes": [
+        "Removing a duplicate by summing it without checking whether it represents the same order or forecast.",
+        "Treating missing values as zero without approval.",
+        "Changing units without adjusting BOM and costs."
+      ],
+      "related": [
+        {
+          "chapter": "master-data",
+          "section": "products-and-bom",
+          "label": "Product relationships"
+        },
+        {
+          "chapter": "master-data",
+          "section": "calendars-and-capacity",
+          "label": "Weekly series"
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Issue",
+            "Example",
+            "Corrective action"
+          ],
+          "rows": [
+            [
+              "Unknown key",
+              "DC_01 in stock; DC_1 in lanes",
+              "Use the approved matching ID across records."
+            ],
+            [
+              "Incomplete horizon",
+              "7 demand values for 8 weeks",
+              "Supply the missing reviewed week; do not guess."
+            ],
+            [
+              "Wrong scale",
+              "Target 98 in fraction field",
+              "Use 0.98 in market_service_targets; 98 in a percent workbench rule."
+            ],
+            [
+              "Contradictory batches",
+              "Minimum 500, maximum 100",
+              "Correct the business terms before solving."
+            ],
+            [
+              "Negative quantity",
+              "Opening stock -10",
+              "Investigate the record; stock availability must be nonnegative."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fix-validation-errors",
+      "title": "Read a validation message as a specific action",
+      "what": "Validation checks whether a selected configuration has the required mathematical shape and supported identifiers.",
+      "why": "Repairing the indicated field is more reliable than repeatedly pressing Run or loosening unrelated constraints.",
+      "when": "Use this process when a validation, staging or execution request is rejected.",
+      "steps": [
+        "Record the exact message and the affected source, identifier and week.",
+        "Distinguish a missing/invalid input from a conflict between valid hard rules.",
+        "Correct the smallest justified input in a copy, then validate again.",
+        "If the input is valid but no feasible plan exists, investigate physical limits and mandatory targets rather than hiding the status."
+      ],
+      "example": "“Selected week exceeds the active planning horizon” means that a week-8 rule cannot be applied to a four-week scenario. Change the intended horizon through a supported load or correct the rule's timing.",
+      "interpretation": "A validation error does not establish an economic result. Infeasibility is a different outcome: the constraints cannot all be met together.",
+      "decision": "Escalate a genuinely inconsistent business requirement to its owner; do not turn it flexible without approval.",
+      "mistakes": [
+        "Changing a target to zero simply to make the error disappear.",
+        "Blaming AI availability for a manual data-shape error.",
+        "Ignoring the actual current scenario shown in the context header."
+      ],
+      "related": [
+        {
+          "chapter": "running-solver",
+          "section": "status-and-diagnostics",
+          "label": "Understand failed versus infeasible"
+        },
+        {
+          "chapter": "objectives-constraints",
+          "section": "conflicts-and-governance",
+          "label": "Resolve rule conflicts"
+        }
+      ]
+    },
+    {
+      "id": "protect-scenarios",
+      "title": "Protect your baseline and unsaved work",
+      "what": "A scenario is a reviewable snapshot of planning assumptions. Copies let you test alternatives without replacing the approved reference.",
+      "why": "Without a retained reference, differences in results cannot be attributed to a specific change.",
+      "when": "Use a separate scenario for every training exercise, disruption or unapproved data assumption.",
+      "steps": [
+        "Save the current planning session or scenario before changing dataset or horizon.",
+        "Name the new scenario with the business change and affected period.",
+        "Review the active context after a load or selection change.",
+        "Run again when data, policy or constraints change; treat earlier KPIs as historical/outdated until then."
+      ],
+      "example": "The Academy baseline and alternative have different names and downloadable inputs. Loading either explicitly creates a separate owned scenario instead of overwriting operational data.",
+      "interpretation": "A saved scenario is not an approved operational plan. User-owned context and rules are scoped, while legacy demonstration approvals retain their documented prototype controls.",
+      "decision": "Keep the unchanged reference and share a measured comparison with the appropriate business reviewers.",
+      "mistakes": [
+        "Overwriting source files to simulate a disruption.",
+        "Reading an older browser card as the current run.",
+        "Assuming opening a tutorial should modify or solve the active planning data."
+      ],
+      "related": [
+        {
+          "chapter": "case-study",
+          "section": "baseline-run",
+          "label": "Run the isolated training baseline"
+        },
+        {
+          "chapter": "running-solver",
+          "section": "compare-and-handover",
+          "label": "Keep a reviewable comparison"
+        }
+      ]
+    }
+  ]
+}

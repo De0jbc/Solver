@@ -1,0 +1,665 @@
+{
+  "id": "master-data",
+  "title": "Understanding planning master data",
+  "summary": "Learn the supported input entities, formats and relationships, and distinguish integrated parameters from reference-only data.",
+  "level": "Beginner",
+  "minutes": 30,
+  "sections": [
+    {
+      "id": "products-and-bom",
+      "title": "Products, components and bills of materials",
+      "what": "A SKU is the product being planned. Its BOM states how much of each component one unit consumes. Component availability and labor determine whether production is possible.",
+      "why": "A missing or inconsistent BOM can create apparent supply without the required material, or block an otherwise feasible plan.",
+      "when": "Review products and BOMs before introducing demand for a new item or changing units.",
+      "steps": [
+        "Use stable, case-sensitive SKU and component identifiers; reuse them exactly across all records.",
+        "Provide nonnegative labor and BOM quantities in consistent units.",
+        "Check that each BOM component exists in the component availability of the eligible plants.",
+        "Use names and attributes for explanation, but do not assume descriptive metadata changes the mathematics."
+      ],
+      "example": "For TRAIN_SKU_01, labor_hours=1 and bom={BASE_MIX:1,PACK:1} mean one case consumes one hour, one unit of base mix and one pack. Producing 100 cases therefore needs 100 of each.",
+      "interpretation": "The core scenario stores SKUs as identifier-keyed records. Enterprise CSV columns are mapped by the bounded adapter; renaming an identifier in only one file breaks the relationship.",
+      "decision": "Resolve unit and identifier differences before evaluating production alternatives.",
+      "mistakes": [
+        "Mixing cases, individual units and kilograms without conversion.",
+        "Using a BOM component that no selected plant can receive.",
+        "Assuming an approved alternative recipe is selected automatically."
+      ],
+      "related": [
+        {
+          "chapter": "data-validation",
+          "section": "prepare-clean-inputs",
+          "label": "Prepare consistent identifiers and units"
+        },
+        {
+          "chapter": "supply-planning",
+          "section": "purchases-and-materials",
+          "label": "Understand material consumption"
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Field or entity",
+            "Required / format",
+            "Valid example",
+            "Relationship and effect"
+          ],
+          "rows": [
+            [
+              "skus / SKU identifier",
+              "Required object keyed by unique text ID",
+              "TRAIN_SKU_01",
+              "Demand, stock and production must reference this exact ID."
+            ],
+            [
+              "labor_hours",
+              "Required nonnegative number, hours per product unit",
+              "1.0",
+              "Multiplies production in the shared labor limit."
+            ],
+            [
+              "bom",
+              "Required component-to-quantity object",
+              "BASE_MIX:1; PACK:1",
+              "Consumption is production × component quantity."
+            ],
+            [
+              "name and product attributes",
+              "Optional description / metadata",
+              "Training product 1",
+              "Labels support interpretation; shelf life and allergens are not enforced by adding a label."
+            ],
+            [
+              "components",
+              "Core quantities reside in plants[id].components",
+              "BASE_MIX:[1100,...]",
+              "There is no mandatory separate component-master object in the compact scenario."
+            ],
+            [
+              "Alternative recipe/substitution",
+              "Reference-only in this model",
+              "Approved alternate material",
+              "One fixed BOM per SKU is used; recipe choice is not optimized."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plants-lines-and-resources",
+      "title": "Plants, production lines and resources",
+      "what": "A plant contains production cost, weekly per-SKU limits, shared labor and components. Optional line records add supported line allocation and batch bounds.",
+      "why": "Plant capacity, line eligibility and shared labor are different restrictions. Confusing their units can make a dashboard percentage misleading.",
+      "when": "Review these fields when assessing a bottleneck, adding a source or loading the bounded master-data scenario.",
+      "steps": [
+        "Supply plant capacity and labor arrays with exactly one value for each week.",
+        "Use plant_sku_capacity and strict_production_capabilities when only approved plant-SKU combinations may produce.",
+        "For integrated line options, provide existing line IDs and capacity/batch fields; line production must reconcile to plant-SKU production.",
+        "Validate the total shared labor separately. Do not treat per-SKU line bounds as a detailed shared machine schedule."
+      ],
+      "example": "Plant A can allow up to 100 cases of each SKU per week while sharing 900 labor hours across all SKUs. Twenty SKUs do not each receive 900 hours.",
+      "interpretation": "The model can return production_by_line when line data exists. A line-wide sequence, changeover calendar, overtime choice or separate packaging resource is not inferred.",
+      "decision": "Use labor and actual line quantities to identify feasible redistribution; obtain operational scheduling approval separately.",
+      "mistakes": [
+        "Adding capacities with different bases.",
+        "Allowing an unapproved plant-SKU pair by omitting strict mode.",
+        "Reading an aggregate plant percentage above 100% as proof of a shared-capacity violation when its denominator is per SKU."
+      ],
+      "related": [
+        {
+          "chapter": "production-capacity",
+          "section": "capacity-bases",
+          "label": "Understand capacity bases"
+        },
+        {
+          "chapter": "production-capacity",
+          "section": "production-plan-review",
+          "label": "Review the line result"
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Field",
+            "Required / format",
+            "Example / valid values",
+            "Impact and common issue"
+          ],
+          "rows": [
+            [
+              "plants[id].capacity",
+              "Required horizon-length nonnegative array; per SKU/week",
+              "[100,100,100,100]",
+              "A ceiling for each product, not an aggregate site quantity."
+            ],
+            [
+              "plants[id].labor_hours",
+              "Required horizon-length nonnegative hours",
+              "[900,900,900,900]",
+              "Shared across SKUs through SKU labor coefficients."
+            ],
+            [
+              "plants[id].unit_cost",
+              "Required nonnegative cost per product unit",
+              "1.80",
+              "Changes production's modeled physical cost."
+            ],
+            [
+              "plants[id].components",
+              "Required component quantity arrays",
+              "BASE_MIX:[1100,...]",
+              "Limits component use, or purchase receipts when supplier sources are modeled."
+            ],
+            [
+              "plant_sku_capacity / strict_production_capabilities",
+              "Optional map / boolean",
+              "TRAIN_PLANT_A→TRAIN_SKU_01:[100,...]; true",
+              "Strict mode fixes missing plant-SKU capability to zero."
+            ],
+            [
+              "line_capabilities",
+              "Optional plant→SKU→line option list",
+              "line_id; capacity_by_week; minimum_batch_units; maximum_batch_units",
+              "Integrated line quantities and activation/batch bounds; minimum must not exceed maximum."
+            ],
+            [
+              "Shift/resource calendars",
+              "Adapter input, not a scheduling decision",
+              "Available hours by line/week",
+              "The adapter aggregates hours into capacity; there is no shift or cleaning sequence optimizer."
+            ],
+            [
+              "Packaging lines / tanks / WIP",
+              "Not separately modeled",
+              "Reference resource records",
+              "Do not present separate packaging utilization or tank allocation as available."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "suppliers-and-purchasing",
+      "title": "Suppliers, purchase quantities and minimum orders",
+      "what": "Optional supplier sources allow the existing solver to choose purchases by supplier, plant, component and week, with source MOQ and shared supplier-material limits.",
+      "why": "A cheap supplier cannot supply unlimited material or bypass the receiving plant's availability ceiling.",
+      "when": "Use this model only when the scenario actually contains supplier_sources and its matching capacity map.",
+      "steps": [
+        "Provide each source's supplier, plant and component IDs and horizon-length capacity.",
+        "Enter nonnegative unit cost and minimum order quantity; ensure MOQ does not exceed usable source capacity.",
+        "Provide supplier_material_capacity for every modeled supplier/component so allocations across plants share the same limit.",
+        "Review order lead times outside this model; purchases are available in their modeled purchase period."
+      ],
+      "example": "A source with MOQ 50 can be unused, or supply at least 50 units when activated. It cannot deliver 10 units as a partially activated order.",
+      "interpretation": "The purchasing result can include sourcing_decisions, procurement_cost_eur and closing raw-material stock. These fields are absent or empty when purchasing is not part of the input.",
+      "decision": "Confirm supplier availability and timing before turning a proposed purchase allocation into a real order.",
+      "mistakes": [
+        "Supplying purchases without supplier-material capacity.",
+        "Treating supplier lead time as enforced because it exists in a reference CSV.",
+        "Counting production cost as the complete supply cost when purchasing is enabled."
+      ],
+      "related": [
+        {
+          "chapter": "supply-planning",
+          "section": "purchases-and-materials",
+          "label": "Plan purchases"
+        },
+        {
+          "chapter": "case-study",
+          "section": "business-and-inputs",
+          "label": "Review training suppliers"
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Field",
+            "Required when purchasing is enabled",
+            "Example / rule",
+            "Interpretation"
+          ],
+          "rows": [
+            [
+              "supplier_sources[].supplier_id, plant_id, component_id",
+              "Text identifiers",
+              "TRAIN_SUPPLIER_BASE, TRAIN_PLANT_A, BASE_MIX",
+              "Plant and component must exist in the active model."
+            ],
+            [
+              "capacity_by_week",
+              "Nonnegative array, one value per week",
+              "[600,600,...]",
+              "Maximum source receipt quantity in each week."
+            ],
+            [
+              "unit_cost",
+              "Nonnegative number per component unit",
+              "0.70",
+              "Included in procurement and physical cost."
+            ],
+            [
+              "minimum_order_quantity",
+              "Nonnegative number",
+              "50",
+              "Activating a source links receipt to the minimum quantity."
+            ],
+            [
+              "supplier_material_capacity",
+              "Supplier→component→weekly array",
+              "TRAIN_SUPPLIER_BASE→BASE_MIX:[1600,...]",
+              "Shared ceiling across all selected receiving plants."
+            ],
+            [
+              "material_holding_cost",
+              "Optional nonnegative rate",
+              "0.005",
+              "Carrying raw stock has a modeled cost; opening raw-material inventory is not supplied."
+            ],
+            [
+              "Supplier order/delivery lead time",
+              "Not enforced by the current purchase model",
+              "Reference: 1 week",
+              "Convert business timing into reviewed availability assumptions; do not claim dated purchase-order scheduling."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "locations-and-lanes",
+      "title": "Distribution centers, warehouse compatibility and transport lanes",
+      "what": "DCs hold finished goods. Existing inbound lanes connect plants to DCs; outbound lanes connect DCs to markets. Integrated storage inputs can bound aggregate stock volume.",
+      "why": "A product must have an eligible route and location. A low transport price alone cannot create a missing lane.",
+      "when": "Review routes and warehouse compatibility when a market is short despite available production.",
+      "steps": [
+        "Provide opening inventory and safety stock by DC and SKU.",
+        "Ensure every lane endpoint exists and each route pair is unique.",
+        "Use nonnegative lane costs/capacities and whole-week inbound lead times.",
+        "Where integrated, check storage units and product/DC compatibility before running."
+      ],
+      "example": "An inbound lane with lead_periods=1 leaves the plant in week 2 and arrives in week 3. It cannot meet week-2 demand at that DC.",
+      "interpretation": "Lane capacity is per SKU/week. The aggregate warehouse volume ceiling, when present, is a different constraint. Existing lanes can be restricted; arbitrary new network design is not a supported business-rule operation.",
+      "decision": "Investigate timing, connectivity and compatibility before increasing nominal production.",
+      "mistakes": [
+        "Creating a lane to an unknown location.",
+        "Using fractional or negative lead weeks.",
+        "Assuming outbound order delivery dates, vehicle scheduling or inter-DC transfers are modeled."
+      ],
+      "related": [
+        {
+          "chapter": "supply-planning",
+          "section": "distribution-and-timing",
+          "label": "Follow transport timing"
+        },
+        {
+          "chapter": "inventory",
+          "section": "opening-and-projected-stock",
+          "label": "Understand stock balance"
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Field",
+            "Required / format",
+            "Example",
+            "Effect"
+          ],
+          "rows": [
+            [
+              "dcs[id].opening_inventory",
+              "Required SKU→nonnegative quantity map",
+              "TRAIN_SKU_01:20",
+              "Available at the start; omitted SKU values default to zero in the solver."
+            ],
+            [
+              "dcs[id].safety_stock",
+              "Required by the planner validator; SKU→nonnegative quantity map",
+              "TRAIN_SKU_01:5",
+              "Original physical minimum at horizon end."
+            ],
+            [
+              "inbound_lanes[]",
+              "Required list: from,to,capacity,cost,lead_periods",
+              "TRAIN_PLANT_A→TRAIN_DC_1; 180;0.20;0",
+              "Plant-to-DC flow with whole-week arrival delay."
+            ],
+            [
+              "outbound_lanes[]",
+              "Required list: from,to,capacity,cost",
+              "TRAIN_DC_1→TRAIN_MARKET_1;80;0.30",
+              "DC-to-market flow; no order-level requested-date model."
+            ],
+            [
+              "Lane IDs in business rules",
+              "Existing pair joined by ::",
+              "TRAIN_PLANT_A::TRAIN_DC_1",
+              "Must resolve to the active lane, not a reference-only lane ID."
+            ],
+            [
+              "storage_capacity / storage_volume_by_sku",
+              "Optional DC volume limit / positive SKU volume",
+              "DC:600; SKU:1",
+              "Sum(stock × volume) cannot exceed DC capacity."
+            ],
+            [
+              "dc_sku_compatible",
+              "Optional DC→SKU→boolean map",
+              "TRAIN_DC_1→TRAIN_SKU_01:true",
+              "False disables associated stock and flows; review incompatible opening stock."
+            ],
+            [
+              "Zones / transfer network",
+              "Reference or unsupported allocation",
+              "Temperature zones; inter-DC route",
+              "Aggregate compatibility is supported; detailed zone allocation and inter-location transfers are not."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "demand-customers-and-orders",
+      "title": "Demand, markets, customers and orders",
+      "what": "The current demand input is a weekly quantity for every selected market/SKU pair. A market priority weights unmet demand in the objective.",
+      "why": "A forecast, an actual sale and a customer order answer different questions; combining them without a rule can double-count demand.",
+      "when": "Use the weekly demand series as the reviewed requirement to be supplied during the modeled horizon.",
+      "steps": [
+        "Provide the same complete set of weeks for all selected market/SKU demand series.",
+        "Keep quantities nonnegative and units consistent with production and stock.",
+        "Use market priority only as a relative shortage preference, not as a guaranteed service percentage.",
+        "Keep actual demand history and customer orders outside the optimization input unless they have been explicitly transformed into the reviewed demand series."
+      ],
+      "example": "TRAIN_MARKET_1→TRAIN_SKU_01:[17,19,21,24,25,22,20,18] is eight weeks of demand. It is not eight individual orders.",
+      "interpretation": "The model reports volume fulfillment by market and horizon. It does not calculate forecast accuracy, individual customer order dates, order-level OTIF or promised delivery performance.",
+      "decision": "Approve the business demand definition and resolve overlaps between forecast and orders before loading.",
+      "mistakes": [
+        "Adding actual sales to an unchanged forecast as though both were future demand.",
+        "Using priority=98 to request 98% service.",
+        "Expecting an order-level customer selector where only markets exist."
+      ],
+      "related": [
+        {
+          "chapter": "demand-planning",
+          "section": "demand-as-an-input",
+          "label": "Define demand correctly"
+        },
+        {
+          "chapter": "demand-planning",
+          "section": "priorities-and-service",
+          "label": "Separate priority and service"
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Field or entity",
+            "Required / format",
+            "Valid example",
+            "Limit or quality issue"
+          ],
+          "rows": [
+            [
+              "markets[id].priority",
+              "Required nonnegative relative weight",
+              "1 or 2",
+              "The Decision Lab editor uses its own supported positive range; this is not a percentage."
+            ],
+            [
+              "demand[market][sku]",
+              "Required horizon-length nonnegative array",
+              "[17,19,21,24,25,22,20,18]",
+              "Missing series, wrong lengths or unknown IDs invalidate the snapshot."
+            ],
+            [
+              "weekly_demand.csv forecast_cases",
+              "Adapter field",
+              "Week 3, market ID, SKU ID, quantity",
+              "Rows are aggregated by selected market/SKU/week in the bounded adapter."
+            ],
+            [
+              "Customer master / customer orders",
+              "Not a separate active decision set",
+              "Named customer, order due date",
+              "Reference records do not create an order promise or customer-level allocation."
+            ],
+            [
+              "Actual sales / forecast accuracy",
+              "Not calculated by this planning engine",
+              "Historical actual demand",
+              "Use a separate demand-analysis process; the solver consumes the reviewed future requirement."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendars-and-capacity",
+      "title": "Planning periods and calendars",
+      "what": "The model uses whole weekly periods counted from week 1 of the selected scenario. Calendar and shift reference files may supply capacity assumptions through the bounded adapter.",
+      "why": "An array with the right values in the wrong week produces a believable but incorrect plan.",
+      "when": "Review the horizon when loading a scenario, comparing alternatives or describing an AI request.",
+      "steps": [
+        "Set periods to a supported positive integer and match all time series to that length.",
+        "Use weeks 1–N in business rules; array positions are stored internally from the first value.",
+        "Check holiday or maintenance effects in the capacity and labor values actually loaded.",
+        "Use explicit weeks rather than assuming that a wall-clock date automatically maps to the planning horizon."
+      ],
+      "example": "For an eight-week case, capacity:[100,100,0,100,100,100,100,100] makes week 3 unavailable for that per-SKU plant bound.",
+      "interpretation": "The compact default commonly has four weeks; the bounded master-data adapter accepts up to eight. Calendar/shift optimization, daily/monthly model granularity and frozen order schedules are not enabled.",
+      "decision": "Agree what week 1 represents and retain that interpretation with the scenario.",
+      "mistakes": [
+        "Passing 52 values into an eight-week scenario.",
+        "Interpreting 'current week' as an automatically synchronized calendar date.",
+        "Assuming a plant calendar file permits the solver to choose shifts or maintenance dates."
+      ],
+      "related": [
+        {
+          "chapter": "running-solver",
+          "section": "preflight",
+          "label": "Check horizon before running"
+        },
+        {
+          "chapter": "production-capacity",
+          "section": "calendars-and-alternatives",
+          "label": "Evaluate calendar assumptions"
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Parameter",
+            "Expected value",
+            "Business meaning"
+          ],
+          "rows": [
+            [
+              "periods",
+              "Integer 1–52 in the core scenario",
+              "Number of weekly model periods."
+            ],
+            [
+              "Bounded master-data sample",
+              "Horizon 1–8; selection counts 1–8",
+              "A bounded integration path, not a full enterprise import."
+            ],
+            [
+              "capacity / labor / components / demand",
+              "Exactly periods values",
+              "One reviewed assumption per week."
+            ],
+            [
+              "start_week/end_week or weeks",
+              "Whole weeks within the active horizon",
+              "Business rule timing; no implicit daily scheduling."
+            ],
+            [
+              "Inbound lead time",
+              "Integer weeks; not negative",
+              "An arrival after the horizon cannot serve earlier demand."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inventory-and-service",
+      "title": "Inventory policies and service targets",
+      "what": "Opening stock is a starting balance; safety stock is a required buffer; service targets bound acceptable unmet demand. They are separate planning controls.",
+      "why": "A high buffer or impossible service minimum can make an otherwise feasible network infeasible.",
+      "when": "Review these inputs together before interpreting a shortage or increasing inventory.",
+      "steps": [
+        "Check opening quantities and the applicable safety-stock minimum for each DC/SKU.",
+        "Review compatibility and warehouse volume where modeled.",
+        "For input market_service_targets use fractions between 0 and 1; for workbench minimum fill rate use percent between 0 and 100.",
+        "Separate an operational policy discussion from a KPI the engine actually calculates."
+      ],
+      "example": "market_service_targets={TRAIN_MARKET_1:0.90} sets a 90% aggregate horizon minimum. A workbench service_level value of 90 applies the selected rule's percentage target to its selected SKU/weeks.",
+      "interpretation": "Original safety-stock minima remain hard at horizon end. Workbench stock targets may add selected-week rules. Coverage is a useful educational calculation, not a supported coverage-optimization constraint.",
+      "decision": "Test a buffer or service change in a copy and inspect feasibility and inventory before adopting it.",
+      "mistakes": [
+        "Entering 98 where the canonical market target expects 0.98.",
+        "Assuming more opening stock is free or physically available.",
+        "Treating a flexible stock rule as permission to violate the original mandatory terminal minimum."
+      ],
+      "related": [
+        {
+          "chapter": "inventory",
+          "section": "safety-and-coverage",
+          "label": "Interpret coverage"
+        },
+        {
+          "chapter": "objectives-constraints",
+          "section": "mandatory-flexible-preferred",
+          "label": "Understand mandatory minima"
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Input",
+            "Required / valid range",
+            "Example / interpretation"
+          ],
+          "rows": [
+            [
+              "Opening finished-goods stock",
+              "Nonnegative quantity by DC/SKU",
+              "20 cases available before week 1."
+            ],
+            [
+              "Original safety_stock",
+              "Nonnegative terminal minimum",
+              "5 cases still held at the end."
+            ],
+            [
+              "market_service_targets",
+              "Optional fraction 0–1 by market",
+              "0.90 = 90% aggregate volume fill over the horizon."
+            ],
+            [
+              "Workbench service_level",
+              "Percent 0–100; supported selected scopes",
+              "90 = 90%; this is not order-level OTIF."
+            ],
+            [
+              "Inventory reservations / aging",
+              "Not dynamic model states",
+              "The adapter can subtract reserved or already expired opening stock; no future FEFO allocation is calculated."
+            ],
+            [
+              "Inventory coverage / valuation",
+              "Not native optimization targets or financial KPIs",
+              "Compute a transparent ratio separately; do not invent inventory value."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "costs-quality-and-limits",
+      "title": "Costs, quality attributes and unsupported entities",
+      "what": "Modeled costs rank feasible supply options. Quality, certification and batch reference records are important business data but are not automatically enforced by this engine.",
+      "why": "An attractive financial result can be unsafe or operationally incomplete if the business interprets reference attributes as validated constraints.",
+      "when": "Review cost units and the documented support matrix before using results beyond a synthetic planning exercise.",
+      "steps": [
+        "Use one consistent synthetic currency and a cost per modeled unit.",
+        "Review production, procurement, freight and holding components; keep shortage penalties separate from physical cost.",
+        "Identify quality, shelf-life, allergen and traceability requirements outside the modeled coverage.",
+        "Use Implementation Readiness to see technical evidence and outstanding business gates."
+      ],
+      "example": "A source unit price of 0.70 and 1,000 purchased units contribute EUR 700 of synthetic procurement cost. A shortage penalty is a planning preference, not an invoice.",
+      "interpretation": "The fixed finished-goods holding rate is 0.05 per quantity/week in the current solver. Adding a different rate to unrelated reference metadata does not change it.",
+      "decision": "Obtain finance and quality validation before describing the result as an approved cost or compliant food-safety plan.",
+      "mistakes": [
+        "Reporting objective_with_penalties as physical cash cost.",
+        "Presenting absent OTIF, margin, inventory value or waste as zero.",
+        "Claiming FEFO, allergens, organic certification or lot genealogy are enforced because sample CSVs contain them."
+      ],
+      "related": [
+        {
+          "chapter": "objectives-constraints",
+          "section": "choose-a-policy",
+          "label": "Choose the supported objective policy"
+        },
+        {
+          "chapter": "data-validation",
+          "section": "choose-the-integration-path",
+          "label": "Understand integrated versus reference data"
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Input or concept",
+            "Current treatment",
+            "Example / limit"
+          ],
+          "rows": [
+            [
+              "Production cost",
+              "plants[id].unit_cost × production",
+              "Synthetic EUR/case; nonnegative."
+            ],
+            [
+              "Procurement cost",
+              "supplier_sources[].unit_cost × purchase",
+              "Included only when supplier purchases are modeled."
+            ],
+            [
+              "Freight cost",
+              "lane.cost × flow",
+              "Inbound and outbound quantity costs; no vehicle fixed-cost routing."
+            ],
+            [
+              "Finished-goods holding",
+              "Current solver rate 0.05 per case/week",
+              "Not an editable generic cost-rate interface."
+            ],
+            [
+              "Raw-material holding",
+              "material_holding_cost × raw stock",
+              "Optional nonnegative input."
+            ],
+            [
+              "Shortage weights",
+              "shortage_penalty × market priority × policy multiplier",
+              "Objective weights, not physical expenditure."
+            ],
+            [
+              "Quality, recipes, allergens, certifications",
+              "Reference/partial data without full mathematical enforcement",
+              "No automated food-safety or certification approval."
+            ],
+            [
+              "Waste, expiry, order OTIF, margin, working capital",
+              "Unavailable as reconciled calculated KPIs",
+              "Do not substitute fill rate, closing stock or zero."
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

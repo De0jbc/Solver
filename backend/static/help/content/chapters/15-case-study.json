@@ -1,0 +1,275 @@
+{
+  "id": "case-study",
+  "title": "End-to-end consumer goods case",
+  "summary": "Reproduce an eight-week, 20-SKU planning exercise and interpret an actual measured promotion-and-labor alternative.",
+  "level": "Advanced",
+  "minutes": 25,
+  "sections": [
+    {
+      "id": "business-and-inputs",
+      "title": "Understand the isolated training network",
+      "what": "The Academy case is a synthetic consumer goods network with three manufacturing plants, five DCs/markets, twenty SKUs, six named production lines and three suppliers over eight weekly periods.",
+      "why": "The case demonstrates a real supported mathematical path, without reading or overwriting operational datasets.",
+      "when": "Use the downloadable samples for structured training; the tutorial never loads or runs them automatically.",
+      "steps": [
+        "Download training-baseline.json and training-alternative.json and read their training-only metadata.",
+        "Download training-results.json for recorded measured evidence and supplier-lead-times.csv for explicitly reference-only supplier order timing.",
+        "To practice in the app, select “Create a separate synthetic training scenario in my account.” and then Create isolated training baseline. This creates a new owned scenario only.",
+        "Open Active Scenarios to find the newly created training name/ID. Do not select or replace an operational scenario. If mandatory global rules are incompatible with TRAIN_ IDs, use an administrator-approved isolated training account/workspace rather than bypassing those rules."
+      ],
+      "example": "Each case consumes one BASE_MIX and one PACK and one labor hour. Opening stock is 20 cases per SKU/DC; terminal safety stock is 5 per SKU/DC. Plant A/B/C labor is 900/850/650 hours per week.",
+      "interpretation": "Physical plant/line bounds are per SKU/week. Shared labor and material matter; detailed shared line sequencing is not modeled. A hard 90% aggregate horizon fill target applies to each market.",
+      "decision": "Confirm the scope and limitations before practicing; use separate business review for real supplier lead times, food safety and staffing.",
+      "mistakes": [
+        "Treating supplier-lead-times.csv as an enforced order-to-receipt lag.",
+        "Importing the sample as generic staged CSV and expecting automatic model adoption.",
+        "Assuming the fictional scenario is company operational data.",
+        "Disabling mandatory global rules merely to make a training example run."
+      ],
+      "related": [
+        {
+          "chapter": "master-data",
+          "section": "plants-lines-and-resources",
+          "label": "Capacity bases"
+        },
+        {
+          "chapter": "master-data",
+          "section": "suppliers-and-purchasing",
+          "label": "Purchasing limitations"
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Case feature",
+            "Input assumption",
+            "Supported interpretation"
+          ],
+          "rows": [
+            [
+              "Network",
+              "3 plants;5 DCs;5 markets;20 SKUs;8 weeks",
+              "Complete canonical solver scenario, separate owned training SCN."
+            ],
+            [
+              "Lines",
+              "2 named lines per plant;SKU-specific options",
+              "Six named lines; no detailed line-wide shared schedule."
+            ],
+            [
+              "Demand",
+              "Weekly factors 0.85,0.95,1.05,1.20,1.25,1.10,1.00,0.90",
+              "Reviewed variable future demand, not a forecasting algorithm."
+            ],
+            [
+              "Supplier purchases",
+              "3 suppliers;2 components;MOQ 50",
+              "Receipt and source limits plus raw-material balance are modeled."
+            ],
+            [
+              "Transport",
+              "All plants to 5 DCs;South inbound lead 1 week",
+              "Inbound transport arrival lags are enforced."
+            ],
+            [
+              "Stock",
+              "2,000 opening cases total;500 terminal minimum;DCvolume 600",
+              "Quantity and aggregate warehouse-volume constraints."
+            ],
+            [
+              "Supplier order lead times",
+              "Primary 1 week;Flex 2 weeks;Pack 0 weeks",
+              "Reference-only; purchase-to-receipt timing is not enforced."
+            ],
+            [
+              "Service",
+              "Each market minimum 0.90 of horizon demand",
+              "Aggregate volume target, not order-level OTIF."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "baseline-run",
+      "title": "Create and execute the baseline",
+      "what": "The baseline evaluates the unmodified training network under balanced policy.",
+      "why": "It provides the reference needed to judge whether a later change actually improves service and at what modeled cost.",
+      "when": "Run the baseline before creating or selecting the alternative.",
+      "steps": [
+        "After creating the baseline training SCN, open Active Scenarios and select that saved scenario using Select. Confirm 8 weeks and the TRAIN_ identifiers; choose the scenario's own plants rather than retaining old dataset IDs. React users may also select the saved scenario in Planning Context.",
+        "Open Planning Studio, choose Manual, review balanced policy and validate the active configuration.",
+        "Select Validate & Run Solver and wait for completion. This is an explicit run; Help never starts it on open.",
+        "Review demand, fulfillment, shortage, physical cost, labor, purchases and closing stock. Keep the saved executed plan as the comparison reference."
+      ],
+      "example": "The recorded baseline run supplied 20,050 of 21,580 cases, leaving 1,530 unfulfilled; fill rate 92.91% and modeled physical cost EUR 72,493.14.",
+      "interpretation": "The result terminates as optimal under the existing MILP settings. The model contained 6,432 variables, including 552 integer variables, with 2,128 equalities and 1,825 inequalities. Runtime depends on hardware/version and is not a service-level promise.",
+      "decision": "Identify the labor/timing shortage before proposing higher service commitments. Do not describe the remaining 7.09% as late orders; OTIF is unavailable.",
+      "mistakes": [
+        "Using the compact four-week baseline instead of the selected training SCN.",
+        "Assuming all supplier order lead times were applied.",
+        "Calling the recorded reference metrics the result of your own run without executing it."
+      ],
+      "related": [
+        {
+          "chapter": "running-solver",
+          "section": "preflight",
+          "label": "Preflight the selected scenario"
+        },
+        {
+          "chapter": "production-capacity",
+          "section": "identify-bottlenecks",
+          "label": "Investigate labor and timing"
+        }
+      ]
+    },
+    {
+      "id": "alternative-run",
+      "title": "Test the promotion and additional-labor hypothesis",
+      "what": "The alternative raises TRAIN_SKU_01 demand by 30% in all five markets during weeks 3–6 and adds 200 available labor hours/week at TRAIN_PLANT_C for those weeks.",
+      "why": "This tests a combined commercial change and a separately justified supply response; it does not pretend that demand can be met by changing a preference alone.",
+      "when": "Use the separate alternative file/button so the original baseline remains available.",
+      "steps": [
+        "Select the training-isolation checkbox and Create isolated training alternative; record the new owned SCN.",
+        "Open Active Scenarios and Select the training alternative. Confirm the same 8 weeks, 20 SKUs, 5 markets and balanced policy, then review the two listed input changes.",
+        "Run through Planning Studio Manual with Validate & Run Solver and wait for the real result.",
+        "In Scenario Comparison select the actual baseline and alternative executed plans and compare their matching scope. Explain that demand and labor differ."
+      ],
+      "example": "The recorded alternative supplied 20,850 of 21,731.8 cases: fill 95.94%, shortage 881.8 and physical cost EUR 76,076.14. It supplied 800 more cases while demand rose 151.8.",
+      "interpretation": "The reduction in shortage is 648.2 cases and service gain 3.03 percentage points. Additional labor is an input assumption; its overtime premium is not separately priced. Both scenarios retain 500 terminal cases.",
+      "decision": "Ask operations and purchasing to validate added availability and finance to review the full business cost before adopting the hypothesis.",
+      "mistakes": [
+        "Claiming the extra 200 hours were automatically approved or created by a soft rule.",
+        "Ignoring the changed demand denominator.",
+        "Calling higher modeled cost an economic failure without reviewing additional fulfillment."
+      ],
+      "related": [
+        {
+          "chapter": "demand-planning",
+          "section": "promotion-change",
+          "label": "Promotion workflow"
+        },
+        {
+          "chapter": "production-capacity",
+          "section": "calendars-and-alternatives",
+          "label": "Additional availability versus a soft target"
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Measured metric",
+            "Baseline",
+            "Alternative",
+            "Absolute change"
+          ],
+          "rows": [
+            [
+              "Demand (cases)",
+              "21,580.0",
+              "21,731.8",
+              "+151.8"
+            ],
+            [
+              "Fulfilled (cases)",
+              "20,050.0",
+              "20,850.0",
+              "+800.0"
+            ],
+            [
+              "Shortage (cases)",
+              "1,530.0",
+              "881.8",
+              "−648.2"
+            ],
+            [
+              "Fill rate",
+              "92.91%",
+              "95.94%",
+              "+3.03 percentage points"
+            ],
+            [
+              "Modeled physical cost",
+              "EUR 72,493.14",
+              "EUR 76,076.14",
+              "+EUR 3,583.00"
+            ],
+            [
+              "Production (cases)",
+              "18,550.0",
+              "19,350.0",
+              "+800.0"
+            ],
+            [
+              "Closing finished goods (cases)",
+              "500.0",
+              "500.0",
+              "0.0"
+            ],
+            [
+              "Production cost",
+              "EUR 39,182.50",
+              "EUR 41,222.50",
+              "+EUR 2,040.00"
+            ],
+            [
+              "Procurement cost",
+              "EUR 16,761.00",
+              "EUR 17,617.00",
+              "+EUR 856.00"
+            ],
+            [
+              "Freight cost",
+              "EUR 16,296.14",
+              "EUR 16,978.58",
+              "+EUR 682.44"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision-brief",
+      "title": "Prepare the executive recommendation and reproduce the evidence",
+      "what": "The case ends with a reviewable business recommendation, not automatic publication.",
+      "why": "The selected alternative still has shortages and relies on assumptions outside the model's operational coverage.",
+      "when": "Use the result tables and downloadable measured evidence to prepare a short planning brief.",
+      "steps": [
+        "State the recommendation: evaluate the promotion with the additional South labor assumption because measured fulfillment improves.",
+        "Include the 800 extra supplied cases,648.2 fewer shortages,+3.03ppfill rate andEUR3,583 modeled cost increase; acknowledge 881.8 cases remain unfulfilled.",
+        "Assign owners to labor approval, supplier order/receipt timing, commercial shortfall decisions, full cost and quality checks.",
+        "For independent reproduction, a technical reviewer may run the supplied training_case.py with existing backend dependencies. It regenerates only the Help sample files and uses the existing optimize function."
+      ],
+      "example": "A suitable brief is: “Prefer further validation of the alternative for service protection. Additional modeled physical cost is aboutEUR4.48 per extra case supplied; this is a diagnostic ratio, not a profit calculation. Confirm staffing, supplier timing and any premium costs before release.”",
+      "interpretation": "The measured files are actual solver outputs recorded with case version, timestamp and assumptions. Different solver versions can alter ties or runtime; regenerate evidence when inputs/model change. No AI or live cloud execution was needed.",
+      "decision": "Accept, revise or reject the scenario through the business process; retain the baseline and unresolved requirements.",
+      "mistakes": [
+        "Calling additional service a guaranteed revenue or margin gain.",
+        "Claiming zero expiry or food-safety risk.",
+        "Overwriting the operational baseline with training assumptions."
+      ],
+      "related": [
+        {
+          "chapter": "running-solver",
+          "section": "compare-and-handover",
+          "label": "Handover process"
+        },
+        {
+          "chapter": "master-data",
+          "section": "costs-quality-and-limits",
+          "label": "Unsupported financial and quality claims"
+        }
+      ],
+      "quiz": {
+        "question": "What does the alternative prove?",
+        "options": [
+          "The business has approved extra labor and suppliers",
+          "The stated synthetic inputs produce a measured service/cost trade-off in the existing model",
+          "Every customer order is on time"
+        ],
+        "answer": 1,
+        "explanation": "The solver establishes a result under explicit assumptions. Operational commitments, detailed timing, food safety and order OTIF still need separate evidence."
+      }
+    }
+  ]
+}

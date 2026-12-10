@@ -1,0 +1,126 @@
+{
+  "id": "quick-start",
+  "title": "Your first 10 minutes",
+  "summary": "Follow a safe first run, from a synthetic sample to a short planning decision.",
+  "level": "Beginner",
+  "minutes": 10,
+  "sections": [
+    {
+      "id": "prepare-your-first-run",
+      "title": "Start with an isolated, supported sample",
+      "what": "A first run should use a clearly identified synthetic dataset, with a known horizon and unchanged reference scenario.",
+      "why": "Learning in a separate scenario protects existing work and makes the result easier to reproduce.",
+      "when": "Use this approach on first access, after a major application change or when training a new planner.",
+      "steps": [
+        "Sign in using an account supplied by your administrator; Help contains no credentials.",
+        "Open Planning Context and note company, dataset, scenario, horizon and policy.",
+        "Choose Sample Datasets and load Compact planning demo, or explicitly create the Academy training scenario from Chapter 15.",
+        "Keep the default weekly granularity and use balanced policy for the first run."
+      ],
+      "example": "The compact example normally starts with four weeks. The bounded master-data sample supports up to eight weeks. The 1,000-SKU reference dataset is available for inspection but cannot be loaded as a complete optimization model.",
+      "interpretation": "Optimization-ready describes a supported input path. It does not mean every business assumption or food-safety requirement has been approved.",
+      "decision": "If you see reference-only or staged status, select a supported solver sample before continuing.",
+      "mistakes": [
+        "Uploading CSVs and assuming they replaced the active scenario.",
+        "Changing the planning horizon without reviewing the new scope.",
+        "Using a colleague's scenario name as proof of ownership or authorization."
+      ],
+      "related": [
+        {
+          "chapter": "data-validation",
+          "section": "choose-the-integration-path",
+          "label": "Choose a valid data path"
+        },
+        {
+          "chapter": "case-study",
+          "section": "business-and-inputs",
+          "label": "Use the Academy case"
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/quick-start.png",
+          "alt": "SupplySolver Planning Studio with AI-assisted and manual tabs, active dataset, weekly horizon and Validate & Run Solver control",
+          "caption": "Actual application screenshot using an isolated synthetic test account. Screen labels may differ between the Python and React interfaces."
+        }
+      ]
+    },
+    {
+      "id": "ten-minute-workflow",
+      "title": "The ten actions for a first planning decision",
+      "what": "Guided Planning provides a common journey for Standard and AI-assisted work: validate data, define scope, review decisions and constraints, select policy, run and analyze.",
+      "why": "Following one sequence reduces accidental changes and avoids interpreting a result from an earlier scenario.",
+      "when": "Use this checklist for the first run; subsequent runs can focus on the steps affected by a change.",
+      "steps": [
+        "1. Open Help and identify the major planning, data, rules, analytics and approval workspaces. 2. Open Start Planning.",
+        "3. Select a supported synthetic sample. 4. Validate its solver snapshot and inspect demand, opening stock and capacity.",
+        "5. Select balanced, service_first or cost_first policy. 6. Review existing constraints; do not add a rule merely to complete the tutorial.",
+        "7. Select Run Optimization and wait for an actual terminal status. 8. Review fill rate, shortage, modeled physical cost and the current scenario label.",
+        "9. Open the related exception or resource view. 10. Record the planning action, owner and assumptions that require confirmation."
+      ],
+      "example": "For a first disruption test, save a copy and reduce one plant's capacity by 20% for weeks 1 and 2 using a supported control. Compare it with the unchanged reference.",
+      "interpretation": "A lower physical cost with lower fulfillment can simply mean less product was supplied. Review service and shortage together before calling it a saving.",
+      "decision": "Retain the original result, identify the main constraint and choose one focused next experiment.",
+      "mistakes": [
+        "Running repeatedly before reviewing an error.",
+        "Interpreting dashes as zero performance.",
+        "Changing demand and capacity together without documenting both."
+      ],
+      "related": [
+        {
+          "chapter": "running-solver",
+          "section": "preflight",
+          "label": "Perform the preflight review"
+        },
+        {
+          "chapter": "demand-planning",
+          "section": "compare-demand-scenarios",
+          "label": "Compare changed demand"
+        }
+      ]
+    },
+    {
+      "id": "review-and-decide",
+      "title": "Make the result reviewable",
+      "what": "A useful result combines measured KPIs, the assumptions that produced them and a clear recommendation.",
+      "why": "A planning recommendation must be explainable to operations, commercial teams and finance, not only to the person who ran it.",
+      "when": "Use this review immediately after every completed or infeasible execution.",
+      "steps": [
+        "Check status first: completed, infeasible and failed have different meanings.",
+        "Compare quantities and service before comparing cost. Check whether results are outdated.",
+        "Inspect constrained plants, labor, materials, lanes and inventory where evidence exists.",
+        "Save the scenario or planning session, and use the supported Report Center or browser print workflow to communicate the evidence."
+      ],
+      "example": "A short decision note can say: “Scenario B supplies more demand at additional modeled cost. It assumes approved extra labor in weeks 3–6. Operations must validate the labor and supplier availability before release.”",
+      "interpretation": "A draft plan is a recommendation. The existing approval and mock-publication controls do not transmit instructions to a production ERP.",
+      "decision": "Choose the next business review or corrective action; do not equate clicking Run with operational release.",
+      "mistakes": [
+        "Reporting modeled fill rate as OTIF.",
+        "Using outdated results after changing a rule.",
+        "Calling a mock publication a real dispatch or purchase order."
+      ],
+      "related": [
+        {
+          "chapter": "running-solver",
+          "section": "compare-and-handover",
+          "label": "Handover checklist"
+        },
+        {
+          "chapter": "inventory",
+          "section": "inventory-cost-and-limits",
+          "label": "Inventory valuation limits"
+        }
+      ],
+      "quiz": {
+        "question": "What should you do when a result becomes outdated after a rule change?",
+        "options": [
+          "Keep the old KPIs as current",
+          "Run the changed configuration and review the new status",
+          "Hide the warning"
+        ],
+        "answer": 1,
+        "explanation": "The previous result remains historical evidence, but it does not establish performance of the changed configuration."
+      }
+    }
+  ]
+}

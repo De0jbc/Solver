@@ -12,7 +12,8 @@ const definitions=[
  ['Data Management','Manage & Monitor',[['master-data','Master Data','database'],['data-import','CSV Input Gateway','upload'],['data-quality','Data Quality','activity'],['sample-data','Sample Datasets','layers']]],
  ['Analytics','Manage & Monitor',[['analytics','Operational Analytics','chart'],['solver-steps','Solver Diagnostics','cpu'],['reports','Report Center','file']]],
  ['Approvals','Manage & Monitor',[['approvals','Plan Approvals','check']]],
- ['Administration','Manage & Monitor',[['administration','Workspace Settings','settings'],['prompt-management','AI Prompt Management','file'],['readiness','Implementation Readiness','activity']]]
+ ['Administration','Manage & Monitor',[['administration','Workspace Settings','settings'],['prompt-management','AI Prompt Management','file'],['readiness','Implementation Readiness','activity']]],
+ ['Help','Manage & Monitor',[['help','Help','help']]]
 ];
 export const ROUTES=definitions.flatMap(([group,section,rows])=>rows.map(([id,label,icon])=>({id,label,labelKey:label,group,section,icon})));
 export const NAV_GROUPS=definitions.map(([group])=>[group,ROUTES.filter(route=>route.group===group)]);
@@ -29,10 +30,18 @@ export function getRoute(value=globalThis.location?.hash||'dashboard'){
  const raw=String(value||'').replace(/^#/,'').replace(/^\/+/,'').split('?')[0];
  return ROUTES.some(r=>r.id===raw)?raw:ALIASES[raw]||'dashboard';
 }
+// Preserve stable documentation deep links while other routes stay canonical.
+export function navigationTarget(value=globalThis.location?.hash||'dashboard'){
+ const raw=String(value||'').replace(/^#/,'').replace(/^\/+/,''),route=getRoute(raw);
+ if(route!=='help')return route;
+ const search=raw.includes('?')?raw.slice(raw.indexOf('?')+1):'',params=new URLSearchParams(search),clean=new URLSearchParams();
+ for(const key of ['chapter','section']){const part=params.get(key);if(part&&/^[a-z0-9][a-z0-9_-]{0,119}$/i.test(part))clean.set(key,part);}
+ return clean.size?'help?'+clean.toString():'help';
+}
 export const routeInfo=id=>ROUTES.find(r=>r.id===getRoute(id))||ROUTES[0];
 export const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function icon(name,size=19){
- const paths={dashboard:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+ const paths={help:'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18 M9.5 9a2.5 2.5 0 0 1 5 .5c0 1.5-2.5 1.8-2.5 3.5 M12 16.5h.01',dashboard:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
  map:'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z M9 3v16 M15 5v16',
  layers:'M12 3L2 8l10 5 10-5z M2 12l10 5 10-5 M2 16l10 5 10-5',
  bot:'M7 6h10a3 3 0 013 3v8H4V9a3 3 0 013-3z M12 2v4 M8 11h.01 M16 11h.01 M8 15h8',

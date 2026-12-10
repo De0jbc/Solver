@@ -1,0 +1,815 @@
+{
+  "version": "1.0",
+  "applicationVersion": "0.2 / Planning Studio",
+  "updated": "2026-12-10",
+  "language": "en",
+  "chapters": [
+    {
+      "id": "introduction",
+      "title": "Introduction to Supply Solver",
+      "summary": "Understand the planning questions, supported decisions and human controls before working with data.",
+      "level": "Beginner",
+      "minutes": 8,
+      "number": 1,
+      "file": "content/chapters/01-introduction.json",
+      "sections": [
+        {
+          "id": "planning-loop",
+          "title": "From a business question to a defensible decision"
+        },
+        {
+          "id": "people-and-decisions",
+          "title": "Who uses the workspaces"
+        },
+        {
+          "id": "optimization-and-ai",
+          "title": "What optimization and AI each contribute"
+        }
+      ],
+      "modules": []
+    },
+    {
+      "id": "quick-start",
+      "title": "Your first 10 minutes",
+      "summary": "Follow a safe first run, from a synthetic sample to a short planning decision.",
+      "level": "Beginner",
+      "minutes": 10,
+      "number": 2,
+      "file": "content/chapters/02-quick-start.json",
+      "sections": [
+        {
+          "id": "prepare-your-first-run",
+          "title": "Start with an isolated, supported sample"
+        },
+        {
+          "id": "ten-minute-workflow",
+          "title": "The ten actions for a first planning decision"
+        },
+        {
+          "id": "review-and-decide",
+          "title": "Make the result reviewable"
+        }
+      ],
+      "modules": [
+        {
+          "route": "planning",
+          "label": "Guided Planning"
+        }
+      ]
+    },
+    {
+      "id": "master-data",
+      "title": "Understanding planning master data",
+      "summary": "Learn the supported input entities, formats and relationships, and distinguish integrated parameters from reference-only data.",
+      "level": "Beginner",
+      "minutes": 30,
+      "number": 3,
+      "file": "content/chapters/03-master-data.json",
+      "sections": [
+        {
+          "id": "products-and-bom",
+          "title": "Products, components and bills of materials"
+        },
+        {
+          "id": "plants-lines-and-resources",
+          "title": "Plants, production lines and resources"
+        },
+        {
+          "id": "suppliers-and-purchasing",
+          "title": "Suppliers, purchase quantities and minimum orders"
+        },
+        {
+          "id": "locations-and-lanes",
+          "title": "Distribution centers, warehouse compatibility and transport lanes"
+        },
+        {
+          "id": "demand-customers-and-orders",
+          "title": "Demand, markets, customers and orders"
+        },
+        {
+          "id": "calendars-and-capacity",
+          "title": "Planning periods and calendars"
+        },
+        {
+          "id": "inventory-and-service",
+          "title": "Inventory policies and service targets"
+        },
+        {
+          "id": "costs-quality-and-limits",
+          "title": "Costs, quality attributes and unsupported entities"
+        }
+      ],
+      "modules": [
+        {
+          "route": "network",
+          "label": "Supply chain network"
+        },
+        {
+          "route": "master-data",
+          "label": "Master Data"
+        }
+      ]
+    },
+    {
+      "id": "data-validation",
+      "title": "Data preparation and validation",
+      "summary": "Use the appropriate data path, fix specific errors and protect the reference scenario.",
+      "level": "Beginner",
+      "minutes": 14,
+      "number": 4,
+      "file": "content/chapters/04-data-validation.json",
+      "sections": [
+        {
+          "id": "choose-the-integration-path",
+          "title": "Choose the right data path"
+        },
+        {
+          "id": "prepare-clean-inputs",
+          "title": "Prepare consistent data before loading"
+        },
+        {
+          "id": "fix-validation-errors",
+          "title": "Read a validation message as a specific action"
+        },
+        {
+          "id": "protect-scenarios",
+          "title": "Protect your baseline and unsaved work"
+        }
+      ],
+      "modules": [
+        {
+          "route": "data-import",
+          "label": "CSV Input Gateway"
+        },
+        {
+          "route": "data-quality",
+          "label": "Data Quality"
+        }
+      ]
+    },
+    {
+      "id": "demand-planning",
+      "title": "Demand planning",
+      "summary": "Translate a reviewed demand assumption into a measured supply assessment without confusing forecasts, orders and service.",
+      "level": "Intermediate",
+      "minutes": 12,
+      "number": 5,
+      "file": "content/chapters/05-demand-planning.json",
+      "sections": [
+        {
+          "id": "demand-as-an-input",
+          "title": "Define the demand requirement"
+        },
+        {
+          "id": "promotion-change",
+          "title": "Test a 30% promotion for four weeks"
+        },
+        {
+          "id": "priorities-and-service",
+          "title": "Separate priority from a service commitment"
+        },
+        {
+          "id": "compare-demand-scenarios",
+          "title": "Interpret variability and scenario comparisons"
+        }
+      ],
+      "modules": []
+    },
+    {
+      "id": "supply-planning",
+      "title": "Supply planning",
+      "summary": "Follow materials, manufacturing, distribution and inventory through the supported weekly network.",
+      "level": "Intermediate",
+      "minutes": 15,
+      "number": 6,
+      "file": "content/chapters/06-supply-planning.json",
+      "sections": [
+        {
+          "id": "follow-the-supply-flow",
+          "title": "Follow the complete supply flow"
+        },
+        {
+          "id": "purchases-and-materials",
+          "title": "Plan materials and purchasing where integrated"
+        },
+        {
+          "id": "distribution-and-timing",
+          "title": "Review distribution and replenishment timing"
+        },
+        {
+          "id": "trade-offs-and-exceptions",
+          "title": "Balance service, cost and feasibility"
+        }
+      ],
+      "modules": []
+    },
+    {
+      "id": "production-capacity",
+      "title": "Production planning and capacity",
+      "summary": "Distinguish product ceilings, shared labor and line outputs before changing a production assumption.",
+      "level": "Intermediate",
+      "minutes": 15,
+      "number": 7,
+      "file": "content/chapters/07-production-capacity.json",
+      "sections": [
+        {
+          "id": "capacity-bases",
+          "title": "Understand the basis of every capacity"
+        },
+        {
+          "id": "identify-bottlenecks",
+          "title": "Identify the limiting production resource"
+        },
+        {
+          "id": "calendars-and-alternatives",
+          "title": "Test a closure, calendar change or alternative location"
+        },
+        {
+          "id": "production-plan-review",
+          "title": "Review the recommended production quantities"
+        }
+      ],
+      "modules": []
+    },
+    {
+      "id": "inventory",
+      "title": "Inventory optimization",
+      "summary": "Interpret opening balances, safety stock, replenishment and holding cost without inventing valuation or expiry metrics.",
+      "level": "Intermediate",
+      "minutes": 14,
+      "number": 8,
+      "file": "content/chapters/08-inventory.json",
+      "sections": [
+        {
+          "id": "opening-and-projected-stock",
+          "title": "Read the stock balance"
+        },
+        {
+          "id": "safety-and-coverage",
+          "title": "Calculate coverage without overstating model support"
+        },
+        {
+          "id": "replenishment-and-excess",
+          "title": "Evaluate replenishment, excess and balancing"
+        },
+        {
+          "id": "inventory-cost-and-limits",
+          "title": "Separate inventory cost, quantity and risk"
+        }
+      ],
+      "modules": []
+    },
+    {
+      "id": "objectives-constraints",
+      "title": "Optimization objectives and constraints",
+      "summary": "Configure supported cost/service preferences and business rules while preserving mandatory physical limits.",
+      "level": "Intermediate",
+      "minutes": 18,
+      "number": 9,
+      "file": "content/chapters/09-objectives-constraints.json",
+      "sections": [
+        {
+          "id": "choose-a-policy",
+          "title": "Choose the supported optimization policy"
+        },
+        {
+          "id": "mandatory-flexible-preferred",
+          "title": "Understand Mandatory, Flexible and Preferred"
+        },
+        {
+          "id": "supported-rule-catalogue",
+          "title": "Configure the supported rule categories"
+        },
+        {
+          "id": "conflicts-and-governance",
+          "title": "Resolve conflicts and preserve rule ownership"
+        }
+      ],
+      "modules": [
+        {
+          "route": "decisions",
+          "label": "Decision Configuration"
+        },
+        {
+          "route": "constraints",
+          "label": "Active business rules"
+        },
+        {
+          "route": "constraint-builder",
+          "label": "Manual Constraint Builder"
+        },
+        {
+          "route": "constraint-violations",
+          "label": "Constraint Violations"
+        },
+        {
+          "route": "objectives",
+          "label": "Objectives and KPIs"
+        }
+      ]
+    },
+    {
+      "id": "running-solver",
+      "title": "Running the solver",
+      "summary": "Validate the effective configuration, execute deliberately and interpret completion, failure and infeasibility correctly.",
+      "level": "Beginner",
+      "minutes": 14,
+      "number": 10,
+      "file": "content/chapters/10-running-solver.json",
+      "sections": [
+        {
+          "id": "preflight",
+          "title": "Perform the preflight review"
+        },
+        {
+          "id": "standard-and-ai-run",
+          "title": "Use Manual or AI-assisted planning with one solver"
+        },
+        {
+          "id": "status-and-diagnostics",
+          "title": "Understand status, warnings and errors"
+        },
+        {
+          "id": "compare-and-handover",
+          "title": "Compare executions and prepare the next decision"
+        }
+      ],
+      "modules": [
+        {
+          "route": "planning-studio",
+          "label": "Planning Studio"
+        },
+        {
+          "route": "solver-steps",
+          "label": "Solver Diagnostics"
+        }
+      ]
+    },
+    {
+      "id": "results",
+      "title": "Understanding Optimization Results",
+      "summary": "Read measured results, distinguish business costs from penalties, diagnose constrained service and separate recommendations from approved plans.",
+      "level": "beginner",
+      "minutes": 24,
+      "number": 11,
+      "file": "content/chapters/11-results.json",
+      "sections": [
+        {
+          "id": "results-first",
+          "title": "Start with status and the correct planning context"
+        },
+        {
+          "id": "service-and-shortage",
+          "title": "Demand, fulfillment, fill rate and shortage"
+        },
+        {
+          "id": "costs",
+          "title": "Modeled costs and optimization penalties"
+        },
+        {
+          "id": "capacity",
+          "title": "Labor, production and transportation utilization"
+        },
+        {
+          "id": "inventory-results",
+          "title": "Closing inventory, buffers and coverage"
+        },
+        {
+          "id": "minimum-service",
+          "title": "Hard targets, flexible violations and service slack"
+        },
+        {
+          "id": "screens-and-charts",
+          "title": "Where to find the measured evidence"
+        },
+        {
+          "id": "unavailable-kpis",
+          "title": "Unavailable and partially modeled KPIs"
+        },
+        {
+          "id": "approval-boundary",
+          "title": "A recommended plan is not an approved operational decision"
+        }
+      ],
+      "modules": [
+        {
+          "route": "dashboard",
+          "label": "Executive Overview"
+        },
+        {
+          "route": "alerts",
+          "label": "Planning alerts"
+        },
+        {
+          "route": "analytics",
+          "label": "Operational Analytics"
+        },
+        {
+          "route": "reports",
+          "label": "Report Center"
+        }
+      ]
+    },
+    {
+      "id": "scenarios",
+      "title": "Scenario Planning and What-If Analysis",
+      "summary": "Create isolated alternatives, use the appropriate existing workflow and work through ten business disruptions with explicit support limits.",
+      "level": "intermediate",
+      "minutes": 35,
+      "number": 12,
+      "file": "content/chapters/12-scenarios.json",
+      "sections": [
+        {
+          "id": "scenario-baseline",
+          "title": "Preserve a baseline before changing assumptions"
+        },
+        {
+          "id": "studio-and-guided",
+          "title": "Planning Studio, Guided Planning and Decision Workbench"
+        },
+        {
+          "id": "demand-increase",
+          "title": "What if demand increases by 20%?"
+        },
+        {
+          "id": "plant-outage",
+          "title": "What if a production plant becomes unavailable?"
+        },
+        {
+          "id": "supplier-lead-time",
+          "title": "What if supplier lead time increases?"
+        },
+        {
+          "id": "transport-cost",
+          "title": "What if transportation costs increase?"
+        },
+        {
+          "id": "capacity-reduction",
+          "title": "What if production capacity decreases?"
+        },
+        {
+          "id": "safety-stock-change",
+          "title": "What if safety-stock targets increase?"
+        },
+        {
+          "id": "new-customer",
+          "title": "What if a new customer is introduced?"
+        },
+        {
+          "id": "stock-shortage",
+          "title": "What if opening inventory is lower than expected?"
+        },
+        {
+          "id": "dc-outage",
+          "title": "What if a distribution centre becomes unavailable?"
+        },
+        {
+          "id": "service-change",
+          "title": "What if customer service targets change?"
+        },
+        {
+          "id": "inbound-lead-time",
+          "title": "A supported lead-time example: plant to DC"
+        },
+        {
+          "id": "decision-workbench",
+          "title": "Interpret incremental and cumulative interventions"
+        },
+        {
+          "id": "compare-scenarios",
+          "title": "Compare and select an alternative"
+        }
+      ],
+      "modules": [
+        {
+          "route": "decision-lab",
+          "label": "Decision Workbench"
+        },
+        {
+          "route": "scenarios",
+          "label": "Active Scenarios"
+        },
+        {
+          "route": "before-after",
+          "label": "Scenario Comparison"
+        }
+      ]
+    },
+    {
+      "id": "ai-assistant",
+      "title": "AI Planning Assistant",
+      "summary": "Use contextual explanations, reviewed proposals, prompt templates and supported voice commands without confusing AI suggestions with solver calculations.",
+      "level": "beginner",
+      "minutes": 23,
+      "number": 13,
+      "file": "content/chapters/13-ai-assistant.json",
+      "sections": [
+        {
+          "id": "studio-tools",
+          "title": "Choose the right AI tool"
+        },
+        {
+          "id": "context-and-evidence",
+          "title": "Ask questions with explicit scope and actual evidence"
+        },
+        {
+          "id": "proposal-confirmation",
+          "title": "Review, edit and confirm a proposal"
+        },
+        {
+          "id": "providers",
+          "title": "Providers, availability and sensitive information"
+        },
+        {
+          "id": "voice",
+          "title": "Voice input and exact optimization commands"
+        },
+        {
+          "id": "prompts",
+          "title": "Prompt catalogue, templates and playground"
+        },
+        {
+          "id": "history",
+          "title": "Conversation continuity, saved configurations and audit"
+        }
+      ],
+      "modules": [
+        {
+          "route": "ai",
+          "label": "AI Supply Planner"
+        },
+        {
+          "route": "constraint-assistant",
+          "label": "AI Constraint Assistant"
+        },
+        {
+          "route": "prompt-catalogue",
+          "label": "Prompt Catalogue"
+        },
+        {
+          "route": "prompt-playground",
+          "label": "Prompt Playground"
+        },
+        {
+          "route": "prompt-management",
+          "label": "AI Prompt Management"
+        }
+      ]
+    },
+    {
+      "id": "planning-routines",
+      "title": "Daily, Weekly and Monthly Planning Routines",
+      "summary": "Apply the weekly model in daily S&OE, weekly supply planning and monthly S&OP without inventing daily scheduling or automated operational execution.",
+      "level": "intermediate",
+      "minutes": 15,
+      "number": 14,
+      "file": "content/chapters/14-planning-routines.json",
+      "sections": [
+        {
+          "id": "daily",
+          "title": "Daily S&OE: manage exceptions and justified reruns"
+        },
+        {
+          "id": "weekly",
+          "title": "Weekly supply planning: balance demand, resources and inventory"
+        },
+        {
+          "id": "monthly",
+          "title": "Monthly S&OP: compare business choices with transparent scope"
+        },
+        {
+          "id": "handover",
+          "title": "Save, hand over and resume a planning decision"
+        }
+      ],
+      "modules": [
+        {
+          "route": "approvals",
+          "label": "Plan Approvals"
+        }
+      ]
+    },
+    {
+      "id": "case-study",
+      "title": "End-to-end consumer goods case",
+      "summary": "Reproduce an eight-week, 20-SKU planning exercise and interpret an actual measured promotion-and-labor alternative.",
+      "level": "Advanced",
+      "minutes": 25,
+      "number": 15,
+      "file": "content/chapters/15-case-study.json",
+      "sections": [
+        {
+          "id": "business-and-inputs",
+          "title": "Understand the isolated training network"
+        },
+        {
+          "id": "baseline-run",
+          "title": "Create and execute the baseline"
+        },
+        {
+          "id": "alternative-run",
+          "title": "Test the promotion and additional-labor hypothesis"
+        },
+        {
+          "id": "decision-brief",
+          "title": "Prepare the executive recommendation and reproduce the evidence"
+        }
+      ],
+      "modules": [
+        {
+          "route": "sample-data",
+          "label": "Sample Datasets"
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting",
+      "summary": "Investigate errors systematically, preserve actual solver status and resolve problems without inventing results or weakening mandatory controls.",
+      "level": "intermediate",
+      "minutes": 28,
+      "number": 16,
+      "file": "content/chapters/16-troubleshooting.json",
+      "sections": [
+        {
+          "id": "execution-states",
+          "title": "Understand readiness and execution states"
+        },
+        {
+          "id": "missing-data",
+          "title": "Missing entities, invalid IDs or incomplete data"
+        },
+        {
+          "id": "invalid-parameters",
+          "title": "Invalid values, units or planning periods"
+        },
+        {
+          "id": "csv-staging",
+          "title": "CSV upload, mapping and staging warnings"
+        },
+        {
+          "id": "conflicting-rules",
+          "title": "Conflicting mandatory rules and global permissions"
+        },
+        {
+          "id": "infeasible",
+          "title": "No feasible solution"
+        },
+        {
+          "id": "unexpected-allocation",
+          "title": "Unexpected, low or zero production"
+        },
+        {
+          "id": "timing-and-lead-time",
+          "title": "Enough supply, but still a shortage"
+        },
+        {
+          "id": "stale-results",
+          "title": "Results became outdated after an edit"
+        },
+        {
+          "id": "ai-connectivity",
+          "title": "AI provider unavailable or model missing"
+        },
+        {
+          "id": "ai-evidence",
+          "title": "An AI answer is unexpected or overconfident"
+        },
+        {
+          "id": "voice-problems",
+          "title": "Voice recognition unavailable or transcript incorrect"
+        },
+        {
+          "id": "permissions-and-concurrency",
+          "title": "Access denied, session expired or edit conflict"
+        },
+        {
+          "id": "slow-run",
+          "title": "Slow, queued, failed or interrupted optimization"
+        },
+        {
+          "id": "missing-history",
+          "title": "Missing report, conversation or expired simulation evidence"
+        }
+      ],
+      "modules": [
+        {
+          "route": "administration",
+          "label": "Workspace Settings"
+        },
+        {
+          "route": "readiness",
+          "label": "Implementation Readiness"
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Frequently Asked Questions",
+      "summary": "Sixty-five practical questions organized by planning topic and beginner, intermediate or advanced experience level.",
+      "level": "beginner",
+      "minutes": 25,
+      "number": 17,
+      "file": "content/chapters/17-faq.json",
+      "sections": [
+        {
+          "id": "starting-questions",
+          "title": "Getting started and Planning Studio"
+        },
+        {
+          "id": "data-questions",
+          "title": "Data, imports and supported samples"
+        },
+        {
+          "id": "demand-questions",
+          "title": "Demand and customer service"
+        },
+        {
+          "id": "production-questions",
+          "title": "Production, lines and capacity"
+        },
+        {
+          "id": "purchasing-questions",
+          "title": "Purchasing and supplier timing"
+        },
+        {
+          "id": "inventory-questions",
+          "title": "Inventory, buffers and valuation"
+        },
+        {
+          "id": "constraints-questions",
+          "title": "Constraint classes, baseline arithmetic and governance"
+        },
+        {
+          "id": "scenario-questions",
+          "title": "Scenarios and sequence evaluation"
+        },
+        {
+          "id": "execution-questions",
+          "title": "Execution states and financial interpretation"
+        },
+        {
+          "id": "ai-questions",
+          "title": "AI, voice and provider behavior"
+        },
+        {
+          "id": "prompt-questions",
+          "title": "Prompt templates, playground and imports"
+        },
+        {
+          "id": "sharing-questions",
+          "title": "Access, versions and approval"
+        },
+        {
+          "id": "model-limits",
+          "title": "Model scope and unsupported business requirements"
+        }
+      ],
+      "modules": []
+    },
+    {
+      "id": "glossary",
+      "title": "Supply Chain Glossary",
+      "summary": "An alphabetical glossary with plain definitions, application-specific relevance and practical examples. Unsupported concepts are explicitly identified.",
+      "level": "beginner",
+      "minutes": 28,
+      "number": 18,
+      "file": "content/chapters/18-glossary.json",
+      "sections": [
+        {
+          "id": "a-b",
+          "title": "A–B"
+        },
+        {
+          "id": "c-d",
+          "title": "C–D"
+        },
+        {
+          "id": "e-h",
+          "title": "E–H"
+        },
+        {
+          "id": "i-l",
+          "title": "I–L"
+        },
+        {
+          "id": "m-o",
+          "title": "M–O"
+        },
+        {
+          "id": "p-r",
+          "title": "P–R"
+        },
+        {
+          "id": "s",
+          "title": "S"
+        },
+        {
+          "id": "t-z",
+          "title": "T–Z"
+        }
+      ],
+      "modules": []
+    }
+  ]
+}

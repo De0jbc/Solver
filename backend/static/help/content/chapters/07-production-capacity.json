@@ -1,0 +1,166 @@
+{
+  "id": "production-capacity",
+  "title": "Production planning and capacity",
+  "summary": "Distinguish product ceilings, shared labor and line outputs before changing a production assumption.",
+  "level": "Intermediate",
+  "minutes": 15,
+  "sections": [
+    {
+      "id": "capacity-bases",
+      "title": "Understand the basis of every capacity",
+      "what": "A capacity value is meaningful only with its resource, product scope, period and unit. In this application plant and lane bounds are per SKU/week; labor is shared.",
+      "why": "Adding unlike capacities can overstate available supply and produce misleading utilization interpretations.",
+      "when": "Use this check before comparing demand with capacity or interpreting a bottleneck chart.",
+      "steps": [
+        "Read the capacity's unit and scope.",
+        "Compare SKU-specific demand with eligible plant/line bounds.",
+        "Convert production to required labor using each SKU's labor coefficient.",
+        "Review shared materials and transport before calling unused SKU capacity transferable."
+      ],
+      "example": "SKU A demand 12,000 and its applicable capacity 10,000 imply a 2,000-unit gap. SKU B demand 8,000 and capacity 10,000 do not automatically provide 2,000 extra units of SKU A capacity.",
+      "interpretation": "The example is an arithmetic learning aid, not a run of the active network. Product compatibility and shared resources determine whether a real reallocation is possible.",
+      "decision": "Investigate eligible alternative capacity or adjust the demand promise; do not assume the numeric surplus is fungible.",
+      "mistakes": [
+        "Comparing weekly demand with an annual or per-shift capacity.",
+        "Using one SKU's spare limit as another SKU's entitlement.",
+        "Calling per-SKU nominal plant capacity a shared total plant limit."
+      ],
+      "related": [
+        {
+          "chapter": "master-data",
+          "section": "plants-lines-and-resources",
+          "label": "Production input definitions"
+        },
+        {
+          "chapter": "supply-planning",
+          "section": "trade-offs-and-exceptions",
+          "label": "Review trade-offs"
+        }
+      ],
+      "calculator": "capacity",
+      "tables": [
+        {
+          "headers": [
+            "Product",
+            "Illustrative weekly demand",
+            "Illustrative applicable capacity",
+            "Arithmetic difference"
+          ],
+          "rows": [
+            [
+              "SKU A",
+              "12,000 units",
+              "10,000 units",
+              "2,000-unit gap"
+            ],
+            [
+              "SKU B",
+              "8,000 units",
+              "10,000 units",
+              "2,000 units below its own limit"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identify-bottlenecks",
+      "title": "Identify the limiting production resource",
+      "what": "A bottleneck is the resource preventing useful additional output for the requirement under review.",
+      "why": "A site can appear to have unused product capacity while its shared labor or a BOM component is fully consumed.",
+      "when": "Use actual execution evidence before requesting extra capacity.",
+      "steps": [
+        "Inspect shortage by market/SKU and weekly production.",
+        "Review labor used versus available, applicable product/line limits and material availability.",
+        "Check whether the output can travel through existing lanes in time.",
+        "Create a copy with one supported, justified change; evaluate the measured service response."
+      ],
+      "example": "If production needs one hour per case and the plant has 900 hours, all SKUs share those hours. Raising an unrelated per-SKU ceiling from 100 to 120 may have no effect when labor remains binding.",
+      "interpretation": "A no-change result can be informative: it shows that the tested limit was not the sole bottleneck. It does not prove that the solver ignored the input.",
+      "decision": "Direct operational effort to the resource that changes the outcome when legitimately improved.",
+      "mistakes": [
+        "Increasing every parameter at once.",
+        "Interpreting a high utilization percentage without its denominator.",
+        "Concluding that unused output is feasible without material and routing checks."
+      ],
+      "related": [
+        {
+          "chapter": "master-data",
+          "section": "plants-lines-and-resources",
+          "label": "Shared resources"
+        },
+        {
+          "chapter": "running-solver",
+          "section": "compare-and-handover",
+          "label": "Measure a focused change"
+        }
+      ]
+    },
+    {
+      "id": "calendars-and-alternatives",
+      "title": "Test a closure, calendar change or alternative location",
+      "what": "Supported production/calendar changes are weekly capacity or available-labor assumptions, not detailed production scheduling.",
+      "why": "A plant closure may be covered by stock or other eligible plants, but the result depends on timing and network limits.",
+      "when": "Use an isolated scenario for maintenance, disruption or a reviewed additional-labor hypothesis.",
+      "steps": [
+        "Choose the affected plant and exact weeks.",
+        "Use a close/reduce rule for a supported business restriction, or a supported Decision Lab input intervention for an explicit new physical availability assumption.",
+        "Review baseline/proposed values and whether labor/materials/eligibility also constrain the option.",
+        "Run and compare production location, service, physical cost and remaining bottlenecks."
+      ],
+      "example": "A closure of Plant A during weeks 3–4 can be modeled with a zero production-capacity restriction for those weeks. The Academy alternative instead changes South plant labor in a separate input scenario.",
+      "interpretation": "A workbench increase cannot exceed the original mandatory physical baseline. It is not a mechanism to approve new equipment, shifts or overtime automatically.",
+      "decision": "Confirm operational availability before accepting a new supply-input scenario; retain the unchanged baseline.",
+      "mistakes": [
+        "Confusing a higher soft target with new physical capacity.",
+        "Requesting exact production start/completion dates from a weekly aggregate model.",
+        "Assuming the model schedules shifts, maintenance or changeovers."
+      ],
+      "related": [
+        {
+          "chapter": "objectives-constraints",
+          "section": "mandatory-flexible-preferred",
+          "label": "Physical limits remain mandatory"
+        },
+        {
+          "chapter": "case-study",
+          "section": "alternative-run",
+          "label": "Additional labor as a separate assumption"
+        }
+      ]
+    },
+    {
+      "id": "production-plan-review",
+      "title": "Review the recommended production quantities",
+      "what": "Production outputs describe quantities by plant/SKU/week, with production_by_line when integrated line records exist.",
+      "why": "Operational release requires more detail than an aggregate weekly quantity and may be subject to additional quality/scheduling constraints.",
+      "when": "Use this review before discussing the plan with manufacturing.",
+      "steps": [
+        "Check production quantities, eligible plant/SKU pairs and the line records where present.",
+        "Compare labor and material use with the available values.",
+        "Review the product mix and the locations whose demand remains unmet.",
+        "Record missing operational checks: detailed line-wide schedule, cleaning, packaging, expiry and order dates."
+      ],
+      "example": "A line result of 80 cases in week 3 establishes the modeled allocation. It does not say which hour, shift or sequence produces those cases.",
+      "interpretation": "The current line options are per plant/SKU/week and do not reconcile a separate line-wide shared capacity across all SKUs. A dedicated reconciled line-utilization KPI is unavailable.",
+      "decision": "Use the recommendation as a weekly planning proposal, then validate the executable factory schedule.",
+      "mistakes": [
+        "Treating a line allocation as an executable detailed schedule.",
+        "Inventing a packaging utilization KPI from production volume.",
+        "Approving a food-safety plan based only on feasible quantities."
+      ],
+      "related": [
+        {
+          "chapter": "master-data",
+          "section": "costs-quality-and-limits",
+          "label": "Quality and capability limits"
+        },
+        {
+          "chapter": "running-solver",
+          "section": "compare-and-handover",
+          "label": "Business handover"
+        }
+      ]
+    }
+  ]
+}

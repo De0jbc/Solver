@@ -7,7 +7,7 @@ import {downloadPowerPoint} from './reportDownload.js';
 import {startExecution,waitForExecution} from '../../backend/static/execution-client.js';
 import {Icon} from './icons.jsx';
 import EnterpriseShell from './EnterpriseShell.jsx';
-import {getRoute,routeInfo,t,getLanguage,subscribeLanguage,translateDOM} from '../../backend/static/enterprise-core.js';
+import {getRoute,navigationTarget,routeInfo,t,getLanguage,subscribeLanguage,translateDOM} from '../../backend/static/enterprise-core.js';
 import './style.css';
 import './workspace.css';
 import '../../backend/static/enterprise-design.css';
@@ -20,6 +20,7 @@ const PlanningWorkspaces=lazy(()=>import('./PlanningWorkspaces.jsx'));
 const PlanningStudio=lazy(()=>import('./PlanningStudio.jsx'));
 const ImplementationReadiness=lazy(()=>import('./ImplementationReadiness.jsx'));
 const GuidedDemo=lazy(()=>import('./GuidedDemo.jsx'));
+const HelpCenter=lazy(()=>import('./HelpCenter.jsx'));
 const WORKSPACE_ROUTES=['constraint-builder','constraint-assistant','constraints','constraint-violations','prompt-catalogue','prompt-management','prompt-playground'];
 const PLANNING_ROUTES=['planning','decisions','decision-lab','objectives','master-data','data-import','data-quality','sample-data','analytics','solver-steps','before-after'];
 const TOUR_ROUTES=['dashboard','scenarios','network','before-after','ai','decision-lab','solver-steps','reports'];
@@ -60,9 +61,10 @@ function App(){
  const stale=!!selectedResult&&!!working&&JSON.stringify(working)!==JSON.stringify(selectedScenario)&&!selectedScenario?.workspace_constraints;
  contextRef.current={context:uiContext,scenario:working,result:selectedResult,selected,active};
  useEffect(()=>subscribeLanguage(()=>setLanguage(getLanguage())),[]);
+ useEffect(()=>{const created=()=>{call('/api/constraints/scenarios').then(data=>{if(mounted.current)setScenarioOptions(data.scenarios||[]);}).catch(()=>{});};window.addEventListener('supplysolver-training-created',created);return()=>window.removeEventListener('supplysolver-training-created',created);},[]);
  useEffect(()=>{const changed=()=>setActive(getRoute());window.addEventListener('hashchange',changed);return()=>window.removeEventListener('hashchange',changed);},[]);
  useEffect(()=>{document.body.classList.add('workspace-mounted');document.documentElement.style.colorScheme=theme;try{localStorage.setItem('supply-control-theme',theme);}catch{}return()=>{document.body.classList.remove('workspace-mounted');document.documentElement.style.colorScheme='';};},[theme]);
- const navigate=useCallback(value=>{const id=getRoute(value);setActive(id);if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);window.scrollTo({top:0,left:0,behavior:'instant'});},[]);
+ const navigate=useCallback(value=>{const id=getRoute(value),target=navigationTarget(value);setActive(id);if(location.hash!=='#'+target){if(id==='help'||getRoute()==='help')location.hash=target;else history.replaceState(null,'','#'+target);}window.scrollTo({top:0,left:0,behavior:'instant'});},[]);
  const refresh=useCallback(async()=>{const values=await Promise.allSettled([call('/api/ui/events'),call('/api/constraints/scenarios'),call('/api/ui/readiness')]);if(!mounted.current)return;if(values[0].status==='fulfilled')setEvents(values[0].value.events||[]);if(values[1].status==='fulfilled')setScenarioOptions(values[1].value.scenarios||[]);if(values[2].status==='fulfilled')setReadiness(values[2].value);},[]);
  useEffect(()=>{let alive=true;mounted.current=true;(async()=>{try{const boot=await call('/api/ui/bootstrap');if(!alive)return;setUiContext(boot.context);setDatasets(boot.datasets||[]);setUiUser(boot.user);setEvents(boot.events||[]);setReadiness(boot.readiness||null);setOriginal(boot.scenario);setWorking(copy(boot.scenario));setPolicy(boot.context?.policy||'balanced');setPlannerBase(boot.scenario);setLabBase(boot.scenario);setApiOnline(true);if(boot.execution?.result){const e=boot.execution;recordSnapshot({id:e.execution_id||e.id,title:t('Restored execution'),source:'Saved execution',scenario:e.scenario||boot.scenario,result:e.result,before:null,baselineScenario:boot.scenario,planId:e.plan_id,createdAt:e.executed_at||e.created_at});}await refresh();if(alive&&boot.readiness?.active_execution_id)void resumeOptimization(boot.readiness.active_execution_id,boot.scenario);}catch(exc){if(alive){setError(exc.message);setApiOnline(false);}}finally{if(alive)setLoading(false);}})();return()=>{alive=false;mounted.current=false;};},[]);
  useEffect(()=>{if(!['scenarios','approvals','reports'].includes(active))return;let alive=true;call('/plans').then(rows=>{if(alive)setPlans(rows);}).catch(exc=>{if(alive)setError(exc.message);});return()=>{alive=false;};},[active]);
@@ -218,6 +220,7 @@ function App(){
  async function postEvent(event){await call('/api/ui/events',{method:'POST',body:JSON.stringify(event)});await refresh();}
  const commonPlanning={call,userId:uiUser?.username||uiUser?.user_id,context:{...uiContext,active_workspace:active,results_stale:stale},scenario:working,result:selectedResult,baseline:referencePlan,plans:[...snapshots,...plans],onContextChange:applyContext,onScenario:(scenario,before,after,meta)=>acceptScenario('Planning workspace',scenario,before,after,meta,original),onNavigate:navigate,onOpenAI:openCopilot,onEvent:postEvent};
  function renderWorkspace(){
+  if(active==='help')return <HelpCenter call={call} onNavigate={navigate}/>;
   if(loading)return <section className="panel ss-empty" role="status"><span className="ss-loading-dot"/><h2>{t('Loading planning context…')}</h2><p>{t('No optimization is started automatically.')}</p></section>;
   if(!original)return <EmptyPanel onNavigate={navigate}>{error||t('No dataset selected. Choose a validated dataset to begin.')}</EmptyPanel>;
   if(active==='dashboard'||active==='alerts')return <ExecutiveDashboard scenario={selectedScenario} plan={selectedResult} baselinePlan={referencePlan} baselineScenario={selected.baselineScenario||original} context={uiContext} readiness={readiness} status={busy?'running':failure?.status||uiContext?.status} stale={stale||['outdated','results_outdated'].includes(uiContext?.status)} failure={failure} events={events} alertsOnly={active==='alerts'} onNavigate={navigate} onOpenPlanner={()=>openCopilot()} onRun={runOptimization} loading={loading||busy} demoSignal={selected.demoSignal}/>;

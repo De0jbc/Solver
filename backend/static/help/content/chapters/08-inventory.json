@@ -1,0 +1,152 @@
+{
+  "id": "inventory",
+  "title": "Inventory optimization",
+  "summary": "Interpret opening balances, safety stock, replenishment and holding cost without inventing valuation or expiry metrics.",
+  "level": "Intermediate",
+  "minutes": 14,
+  "sections": [
+    {
+      "id": "opening-and-projected-stock",
+      "title": "Read the stock balance",
+      "what": "Opening finished-goods inventory is available at the start. Stock then changes through arrivals, shipments and closing balances at each DC/SKU/week.",
+      "why": "Inventory can cover early demand or transport lead time, but the same starting stock cannot be counted twice.",
+      "when": "Review stock when demand is met without new production, or when supply arrives later than demand.",
+      "steps": [
+        "Verify opening quantities, reservations and usable stock assumptions.",
+        "Review inbound arrival timing and outbound market routes.",
+        "Inspect closing_inventory and inventory_by_dc after a completed run.",
+        "Reconcile the change with arrivals and shipments; identify location-specific shortages."
+      ],
+      "example": "A DC with 20,000 units and no arrivals can initially supply more than current production. That does not make the opening stock free to acquire or transferable to every market.",
+      "interpretation": "The model tracks quantity, not a validated financial inventory value. The bounded adapter can exclude reserved or already expired opening units, but does not model future batch aging.",
+      "decision": "Correct the available opening balance before changing production or service targets.",
+      "mistakes": [
+        "Counting reserved stock as freely available.",
+        "Assuming every DC can supply every market.",
+        "Reporting closing quantity as inventory value."
+      ],
+      "related": [
+        {
+          "chapter": "master-data",
+          "section": "locations-and-lanes",
+          "label": "DC balances"
+        },
+        {
+          "chapter": "master-data",
+          "section": "inventory-and-service",
+          "label": "Inventory policy fields"
+        }
+      ]
+    },
+    {
+      "id": "safety-and-coverage",
+      "title": "Calculate coverage without overstating model support",
+      "what": "Gross coverage is stock divided by a stated demand rate. Usable coverage before a safety buffer is reached is (stock − safety stock) divided by that rate.",
+      "why": "These simple ratios help explain a buffer, but ignore receipts, varying demand, routing and service priorities.",
+      "when": "Use the calculator as an educational screen, then use an actual solver scenario for a network decision.",
+      "steps": [
+        "State the stock, average demand rate and safety target.",
+        "Calculate gross coverage and coverage above the target separately.",
+        "Review the no-receipt assumption and the time unit.",
+        "Test the actual weekly demand and replenishment plan before deciding a stock policy."
+      ],
+      "example": "20,000 units ÷ 5,000 units/week = 4 weeks gross coverage. (20,000 − 7,500) ÷ 5,000 = 2.5 weeks before reaching the target, assuming constant demand and no receipts.",
+      "interpretation": "The buffer would be crossed during the third week under those assumptions. Coverage is not a native optimized KPI or coverage-target constraint in the current engine.",
+      "decision": "Review replenishment arriving before the target is breached, rather than treating four weeks as unrestricted supply.",
+      "mistakes": [
+        "Using gross coverage as coverage above safety stock.",
+        "Ignoring variable weekly demand.",
+        "Assuming this calculation proves the actual network has no stockout risk."
+      ],
+      "related": [
+        {
+          "chapter": "inventory",
+          "section": "replenishment-and-excess",
+          "label": "Timing replenishment"
+        },
+        {
+          "chapter": "objectives-constraints",
+          "section": "supported-rule-catalogue",
+          "label": "Safety-stock rules"
+        }
+      ],
+      "calculator": "inventory",
+      "quiz": {
+        "question": "What is coverage above a 7,500-unit buffer with stock 20,000 and demand 5,000/week?",
+        "options": [
+          "4 weeks",
+          "2.5 weeks",
+          "7.5 weeks"
+        ],
+        "answer": 1,
+        "explanation": "Subtract the buffer before dividing by the weekly demand rate. This remains an illustrative no-receipt calculation."
+      }
+    },
+    {
+      "id": "replenishment-and-excess",
+      "title": "Evaluate replenishment, excess and balancing",
+      "what": "Useful stock is stock that can serve the required product, market and time. A large balance elsewhere may not solve the shortage.",
+      "why": "Raising buffers everywhere can increase cost or reduce available service without addressing the real bottleneck.",
+      "when": "Use a saved copy to test a specific buffer or replenishment assumption.",
+      "steps": [
+        "Find the DC/SKU with the requirement or potential surplus.",
+        "Review the connected demand and inbound lead time.",
+        "Test a supported stock-target or opening-stock assumption, documenting whether it is an actual balance or a hypothetical input.",
+        "Rerun and compare service, terminal stock, shipments and modeled holding cost."
+      ],
+      "example": "For a one-week inbound lane, replenishment needed in week 3 must depart in week 2. A DC with spare stock cannot transfer it to another DC unless such a decision is modeled—which it currently is not.",
+      "interpretation": "Original terminal safety stock remains mandatory. Workbench selected-week targets are additional business restrictions, not a replacement for the stock balance.",
+      "decision": "Choose a buffer supported by the actual service requirement and feasible replenishment; investigate why apparent excess cannot serve demand.",
+      "mistakes": [
+        "Creating fictitious opening stock to hide a shortage.",
+        "Removing the terminal minimum through a soft rule.",
+        "Assuming automated inter-DC rebalancing, FEFO or coverage optimization exists."
+      ],
+      "related": [
+        {
+          "chapter": "supply-planning",
+          "section": "distribution-and-timing",
+          "label": "Distribution timing"
+        },
+        {
+          "chapter": "objectives-constraints",
+          "section": "mandatory-flexible-preferred",
+          "label": "Mandatory stock minima"
+        }
+      ]
+    },
+    {
+      "id": "inventory-cost-and-limits",
+      "title": "Separate inventory cost, quantity and risk",
+      "what": "The solver can calculate modeled holding cost and closing quantity. It does not calculate validated stock valuation, working capital, batch expiry or waste exposure.",
+      "why": "These measures have different units and data requirements; using one as a substitute can mislead a business review.",
+      "when": "Use explicit unavailable labels when the data/model does not support a requested KPI.",
+      "steps": [
+        "Read holding cost with its rate, period and product unit.",
+        "Inspect finished-goods and raw-material quantities separately when purchasing is integrated.",
+        "Use a consistent scenario scope for comparisons.",
+        "List missing valuation, batch-age or quality information in the decision brief."
+      ],
+      "example": "Holding 1,000 cases for one modeled week at a rate of 0.05 contributes EUR 50 of synthetic finished-goods holding cost. It is not the purchase value of those cases.",
+      "interpretation": "Lower stock is not automatically better if service, mandatory safety or timing deteriorates. Waste and expiry must not be reported as zero when unmodeled.",
+      "decision": "Balance stock, service and cost, and request the additional information needed for a financial or food-safety assessment.",
+      "mistakes": [
+        "Equating carrying cost with inventory value.",
+        "Summing all weekly stock balances and calling it closing inventory.",
+        "Reporting no expiry risk from a model without batch aging."
+      ],
+      "related": [
+        {
+          "chapter": "master-data",
+          "section": "costs-quality-and-limits",
+          "label": "Cost and food-safety limits"
+        },
+        {
+          "chapter": "case-study",
+          "section": "decision-brief",
+          "label": "Use an evidence-based recommendation"
+        }
+      ]
+    }
+  ]
+}

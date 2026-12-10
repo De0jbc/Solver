@@ -1,0 +1,307 @@
+{
+  "id": "ai-assistant",
+  "title": "AI Planning Assistant",
+  "summary": "Use contextual explanations, reviewed proposals, prompt templates and supported voice commands without confusing AI suggestions with solver calculations.",
+  "level": "beginner",
+  "minutes": 23,
+  "sections": [
+    {
+      "id": "studio-tools",
+      "title": "Choose the right AI tool",
+      "what": "The contextual AI Copilot, AI Supply Planner and AI Constraint Assistant have different roles. Planning Studio places AI-Assisted and Manual Planning tabs around the same active context and existing solver.",
+      "why": "Using the correct tool makes the review boundary clear and avoids expecting a conversational answer to change the plan.",
+      "when": "When seeking an explanation, exploring possible interventions or creating a supported rule from business language.",
+      "steps": [
+        "Use the AI Copilot drawer for contextual questions and explanations while navigating. It can expand to full screen.",
+        "Use AI Supply Planner for structured candidate interventions that must be selected, validated and explicitly simulated.",
+        "Use AI Constraint Assistant for canonical rule proposals that are reviewed, edited, rejected or explicitly confirmed.",
+        "In Planning Studio, select AI-Assisted Planning and choose AI Supply Planner or AI Constraint Assistant. Switch to Manual Planning when you prefer deterministic controls or no model is available.",
+        "Keep the active dataset, scenario, horizon and strategy visible; switching AI/Manual Studio tabs does not create another scenario."
+      ],
+      "example": "Example: 'Why is fill rate lower?' is an explanation request. 'Reduce production capacity at PLANT_ES by 30% in weeks 1–2' is a proposed rule. Neither message alone is proof that a new feasible plan has been calculated.",
+      "interpretation": "The mathematical optimizer calculates results. AI can suggest input changes and explain supplied measured evidence. A recommendation has no measured impact until the associated scenario has actually been run.",
+      "decision": "Use AI to accelerate interpretation and drafting, and use the explicit validation/simulation controls to establish evidence.",
+      "mistakes": [
+        "Treating Copilot, Supply Planner and Constraint Assistant as interchangeable buttons.",
+        "Assuming a generated narrative executed the solver.",
+        "Expecting Manual Planning to require an AI key.",
+        "Switching scenario context without checking the conversation's assumptions."
+      ],
+      "related": [
+        {
+          "chapter": "ai-assistant",
+          "section": "proposal-confirmation",
+          "label": "Review proposed changes"
+        },
+        {
+          "chapter": "scenarios",
+          "section": "studio-and-guided",
+          "label": "Planning workspace choices"
+        }
+      ]
+    },
+    {
+      "id": "context-and-evidence",
+      "title": "Ask questions with explicit scope and actual evidence",
+      "what": "A useful planning question identifies the business objective, affected entities, quantity or rate, unit and planning weeks.",
+      "why": "Ambiguous requests invite clarification; unsupported or unavailable evidence must not be filled with invented numbers.",
+      "when": "Before asking the assistant to explain performance or draft a change.",
+      "steps": [
+        "Run the relevant scenario first when you need an explanation of calculated results.",
+        "Identify the market, plant, DC, SKU or actual lane using its selected master-data identifier or an unambiguous business name.",
+        "State explicit weeks within the loaded horizon and distinguish percentage changes, exact quantities and service percentages.",
+        "For explanations, ask the assistant to use only the selected execution and to label unavailable or stale evidence.",
+        "For multi-part requests, review every returned entity and operation individually. If clarification is requested, supply the missing detail and generate again."
+      ],
+      "example": "Copyable drafting pattern: 'For the active scenario, propose a mandatory 20% demand increase for Germany and COLA_330 during weeks 1 to 2. Show the resolved entities and quantities; do not apply the proposal automatically.'",
+      "interpretation": "The contextual service can supply owner-visible aggregate results and scenario comparison evidence. It does not always transmit every SKU flow or full master-data file. A detailed question may require additional evidence or may exceed the current model.",
+      "decision": "Accept an explanation only when it matches the visible execution, timestamp, units and supported capabilities.",
+      "mistakes": [
+        "Using 'next period' without checking that the model is weekly.",
+        "Asking for an exhaustive SKU list when only aggregate evidence is supplied.",
+        "Assuming the model knows confidential business facts not in the active context.",
+        "Treating hypotheses as confirmed root causes."
+      ],
+      "related": [
+        {
+          "chapter": "results",
+          "section": "screens-and-charts",
+          "label": "Locate detailed evidence"
+        },
+        {
+          "chapter": "troubleshooting",
+          "section": "ai-evidence",
+          "label": "Check an AI answer"
+        }
+      ],
+      "prompts": [
+        "Identify all SKUs with projected stockouts during the next four weeks.",
+        "Explain why the solver recommends increasing production at Plant A.",
+        "What happens if demand increases by 20%?",
+        "Identify the main production bottlenecks.",
+        "Recommend actions to improve customer service without increasing inventory.",
+        "Compare the baseline scenario with the latest optimization scenario.",
+        "Explain the main drivers of total supply chain cost.",
+        "Summarize the planning exceptions that require immediate attention.",
+        "Identify opportunities to reduce inventory while maintaining service levels.",
+        "Generate an executive summary for the next S&OP meeting."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Example request",
+            "How to use it responsibly"
+          ],
+          "rows": [
+            [
+              "Projected stockouts",
+              "Replace the period/entity names with the active scope. The native output has weekly shortage and closing stock, not an exact dated weekly inventory projection. Do not expect an exhaustive SKU stockout list from aggregate Copilot context."
+            ],
+            [
+              "Production at Plant A",
+              "Replace Plant A with an actual selected plant. Verify the production and resource evidence; the explanation is not proof of a unique causal bottleneck."
+            ],
+            [
+              "Demand +20%",
+              "Specify markets, SKUs and weeks, review the proposal, then explicitly simulate/run to obtain actual impact."
+            ],
+            [
+              "Service without more inventory",
+              "A useful business objective for investigation, not a guaranteed built-in 'no extra inventory' optimization mode."
+            ],
+            [
+              "Executive summary",
+              "Use a completed, current execution and disclose unavailable OTIF, inventory valuation, expiry and operational approval."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "proposal-confirmation",
+      "title": "Review, edit and confirm a proposal",
+      "what": "AI-generated constraints use the same validated schema and deterministic compiler as manually created rules.",
+      "why": "The shared schema prevents AI text from becoming arbitrary code or silently bypassing master data and mandatory restrictions.",
+      "when": "Whenever the assistant proposes a planning modification.",
+      "steps": [
+        "Read the proposed category, actual entity IDs, SKU/component scope, operation, value, unit, selected weeks and mandatory/flexible/preferred class.",
+        "Check the baseline and proposed values. Percent adjustments are calculated against the selected immutable scenario baseline.",
+        "Edit an individual proposal in the builder if its scope or value is incorrect; reject proposals you do not want.",
+        "Confirm only the reviewed proposals. Confirmation adds supported business rules; it is not operational approval.",
+        "Choose Validate and the explicit Run/Validate & Run Solver action to calculate the combined plan, then review actual violations and service/cost outcomes."
+      ],
+      "example": "Illustrative request: 'Close Spain's plant for two weeks and increase Germany demand by 20%.' The assistant should resolve two separate proposals with actual IDs and explicit weeks, or ask for missing details. Confirming only the closure must not apply the rejected demand proposal.",
+      "interpretation": "Provider success, schema validity, mathematical compatibility and optimization feasibility are separate checks. Validated rules can still interact to produce infeasibility.",
+      "decision": "Keep only the justified assumptions and verify their combined result before recommending any operational action.",
+      "mistakes": [
+        "Confirming every proposal because its prose sounds plausible.",
+        "Skipping unit and week checks.",
+        "Assuming a valid proposal is already feasible.",
+        "Asking the model to disable mandatory physical restrictions or approve a production plan."
+      ],
+      "related": [
+        {
+          "chapter": "results",
+          "section": "minimum-service",
+          "label": "Read actual soft violations"
+        },
+        {
+          "chapter": "troubleshooting",
+          "section": "conflicting-rules",
+          "label": "Resolve conflicts"
+        }
+      ],
+      "quiz": {
+        "question": "An AI proposal looks reasonable and passed schema validation. What establishes its actual service and cost impact?",
+        "options": [
+          "The assistant's confidence",
+          "Explicitly running or simulating the validated scenario with the existing solver",
+          "Publishing the prompt"
+        ],
+        "answer": 1,
+        "explanation": "Schema validation checks the proposal's structure and supported inputs. The mathematical execution is required for measured results and feasibility."
+      }
+    },
+    {
+      "id": "providers",
+      "title": "Providers, availability and sensitive information",
+      "what": "The application supports configured OpenAI cloud and Ollama local providers, plus explicitly labeled deterministic offline assistance where available.",
+      "why": "The actual provider and mode determine whether the reply came from a live model, a deterministic template or an unavailable service.",
+      "when": "When selecting a provider, diagnosing connection problems or deciding what information to include in a prompt.",
+      "steps": [
+        "Read active provider, model, connection status, response duration and any reported error.",
+        "Use Check connection where available. Ask an authorized administrator to select another configured provider if needed.",
+        "Use Manual Planning, the constraint builder and the solver when AI is unavailable; local mathematical optimization does not need an OpenAI key.",
+        "Keep credentials in backend configuration. Never paste passwords, API keys, private user registries or unnecessary confidential data into prompts.",
+        "If the backend runs on Render, a localhost Ollama address refers to the hosted server, not your personal computer. A reachable, appropriately configured service is required."
+      ],
+      "example": "Example: an Ollama connection failure should be handled as an unavailable service. A clearly labeled offline template is not evidence that the configured Llama model responded successfully.",
+      "interpretation": "The new shared provider abstraction does not silently switch to OpenAI. Some legacy Supply Planner paths can return a visibly labeled deterministic offline fallback after provider failure; always read the displayed mode. A health check does not validate the business quality of a model's answer.",
+      "decision": "Continue manually when the provider is unavailable, or ask the administrator to resolve the actual connection/model configuration without weakening planning controls.",
+      "mistakes": [
+        "Assuming Render can reach your laptop through localhost.",
+        "Pasting an API key into a conversation.",
+        "Reporting an offline fallback as a successful live-model run.",
+        "Assuming every authenticated user can change the active provider."
+      ],
+      "related": [
+        {
+          "chapter": "troubleshooting",
+          "section": "ai-connectivity",
+          "label": "Provider troubleshooting"
+        },
+        {
+          "chapter": "faq",
+          "section": "ai-questions",
+          "label": "AI questions"
+        }
+      ]
+    },
+    {
+      "id": "voice",
+      "title": "Voice input and exact optimization commands",
+      "what": "Voice input uses the browser's SpeechRecognition support when available. It is an optional browser capability, not a guaranteed offline speech engine.",
+      "why": "A spoken planning modification must not become an unreviewed configuration change.",
+      "when": "When using the Copilot microphone in a supported browser and environment.",
+      "steps": [
+        "Open Copilot and allow microphone access only if you intend to use speech recognition.",
+        "Speak clearly in the selected interface language. The implementation uses English, Spanish or Catalan recognition settings.",
+        "Review the resulting transcript. Non-run instructions remain text for review and sending; they do not automatically change inputs.",
+        "An exact recognized optimization command—such as 'run optimization', 'ejecutar optimización' or 'executa optimització'—is treated as an explicit run request through the shared readiness/validation pipeline.",
+        "If recognition is unavailable, denied, incorrect or fails, type the request instead. The run command uses the active planning configuration, not parameters inferred from speech."
+      ],
+      "example": "Example: 'run optimization' can start the active validated configuration. 'Increase Spain capacity by 30%' should be reviewed as a planning request; the microphone does not automatically implement that change.",
+      "interpretation": "Recognition accuracy and service availability depend on the browser and its speech service. The UI does not promise that spoken audio stays entirely on the local device or that arbitrary spoken commands execute.",
+      "decision": "Use typed input whenever the transcript is uncertain, and verify the active scenario before issuing an exact run command.",
+      "mistakes": [
+        "Assuming all browsers support voice.",
+        "Treating a denied microphone as a solver failure.",
+        "Allowing an incorrect transcript to define a planning change.",
+        "Thinking a spoken run command approves or publishes a plan."
+      ],
+      "related": [
+        {
+          "chapter": "troubleshooting",
+          "section": "voice-problems",
+          "label": "Voice troubleshooting"
+        },
+        {
+          "chapter": "ai-assistant",
+          "section": "context-and-evidence",
+          "label": "Structure a clear request"
+        }
+      ]
+    },
+    {
+      "id": "prompts",
+      "title": "Prompt catalogue, templates and playground",
+      "what": "The catalogue stores reusable prompt templates, while Prompt Management handles their content, parameters, versions, sharing and lifecycle. Playground tests a prompt without automatically applying changes.",
+      "why": "A template can standardize planning questions while retaining ownership, permissions and a reproducible parameter set.",
+      "when": "For frequently repeated disruption analyses, executive summaries or shared planning exercises.",
+      "steps": [
+        "Search Prompt Catalogue and review title, category, owner, visibility, support status, usage and rating.",
+        "Choose a prompt and fill its detected double-curly-bracket parameters, such as {{plant}}, {{percentage}}, {{start_week}} and {{end_week}}.",
+        "Use actual entity selectors and the current scenario's allowed weeks. Customer parameters cannot invent a customer model that is absent from the source.",
+        "Preview the resolved prompt and test it in Playground. Review provider/model, response, structured proposals, validation, duration and errors.",
+        "Explicitly transfer validated constraint proposals to the workbench, then review and confirm them individually.",
+        "When authoring, save a draft, test it, publish when ready, and grant selected registered users VIEW, EXECUTE or EDIT permissions only as appropriate."
+      ],
+      "example": "Template example: 'Reduce production capacity at {{plant}} by {{percentage}}% from week {{start_week}} to week {{end_week}}.' Values 30, week 1 and week 2 must still be checked against the selected baseline and horizon.",
+      "interpretation": "Public means visible to authenticated application users, not openly published on the Internet. Owner/admin lifecycle control differs from shared editing. A prompt execution can be successful without generating a supported constraint, and testing does not publish an operational plan.",
+      "decision": "Reuse a proven prompt version with explicit parameters rather than copying ambiguous prose; document unsupported capabilities before sharing.",
+      "mistakes": [
+        "Leaving a parameter unresolved.",
+        "Sharing a private prompt with the wrong registered user.",
+        "Assuming VIEW permission allows execution or editing.",
+        "Executing a seed prompt whose category is explicitly unsupported."
+      ],
+      "related": [
+        {
+          "chapter": "ai-assistant",
+          "section": "history",
+          "label": "History and version evidence"
+        },
+        {
+          "chapter": "faq",
+          "section": "prompt-questions",
+          "label": "Prompt collaboration questions"
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "title": "Conversation continuity, saved configurations and audit",
+      "what": "Several kinds of history exist and serve different purposes; there is no general promise of a durable searchable archive of every AI conversation.",
+      "why": "A planner needs to know which evidence survives navigation, refresh, sign-out or application restart.",
+      "when": "When resuming work, documenting a recommendation or reviewing who changed a planning assumption.",
+      "steps": [
+        "Use the Copilot drawer for in-session conversation continuity while navigating. Up to the latest 12 text messages are supplied as request history.",
+        "Do not rely on that in-memory conversation as the permanent decision record; a refresh, session lifecycle or application restart can affect it.",
+        "Save useful text as a prompt through the available explicit action, preserving prompt content/version and ownership.",
+        "Save Planning Studio configuration to retain its scenario, scope, strategy, capability references, constraint versions, validation state and bounded UI audit history.",
+        "Use backend constraint audit and stored execution evidence for planning-rule changes and measured runs. Studio's visible change list is bounded to the latest 100 UI entries and is separate from backend constraint auditing."
+      ],
+      "example": "Example: a saved Studio configuration can record the selected strategy and referenced constraint versions, while a prompt version records the wording used for an explanation. Neither is the same as a complete audio recording or chat transcript archive.",
+      "interpretation": "Prompt versions, prompt usage records, saved sessions, constraint audit and execution evidence have different retention and visibility. Some legacy AI simulation evidence is process-memory limited and expires; generate or save required reports while that evidence is available.",
+      "decision": "Keep a concise durable decision note with the execution/scenario identifier and the chosen assumptions; do not use an ephemeral conversation as the sole audit trail.",
+      "mistakes": [
+        "Assuming voice input is durably recorded.",
+        "Assuming all chat messages are stored as prompt versions.",
+        "Confusing UI audit history with complete backend event history.",
+        "Expecting an expired legacy simulation report endpoint to reconstruct its old run automatically."
+      ],
+      "related": [
+        {
+          "chapter": "planning-routines",
+          "section": "handover",
+          "label": "Create a durable decision handover"
+        },
+        {
+          "chapter": "troubleshooting",
+          "section": "missing-history",
+          "label": "Missing or expired evidence"
+        }
+      ]
+    }
+  ]
+}

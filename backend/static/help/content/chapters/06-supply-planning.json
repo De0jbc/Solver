@@ -1,0 +1,151 @@
+{
+  "id": "supply-planning",
+  "title": "Supply planning",
+  "summary": "Follow materials, manufacturing, distribution and inventory through the supported weekly network.",
+  "level": "Intermediate",
+  "minutes": 15,
+  "sections": [
+    {
+      "id": "follow-the-supply-flow",
+      "title": "Follow the complete supply flow",
+      "what": "The supported plan links material availability or purchases to production, plant-to-DC shipments, DC inventory and market supply.",
+      "why": "A decision at one step can move the bottleneck to another location or week.",
+      "when": "Use the flow review when a service shortfall cannot be explained by one capacity number.",
+      "steps": [
+        "Confirm the demand and starting stock.",
+        "Check eligible production locations, shared labor and materials.",
+        "Review existing inbound/outbound routes, arrival timing and warehouse restrictions.",
+        "Run, then reconcile demand = fulfilled quantity + shortage and inspect the resulting supply/stock quantities."
+      ],
+      "example": "An available plant cannot serve a market without a usable plant-to-DC route and a DC-to-market route. Stock arriving after the required week does not solve an earlier shortage.",
+      "interpretation": "Production is an optimized quantity, not proof of an issued manufacturing order. Network flows are modeled quantities, not scheduled vehicles.",
+      "decision": "Focus the next experiment on the actual limiting link rather than raising every capacity.",
+      "mistakes": [
+        "Looking at total network capacity while ignoring routing.",
+        "Assuming all produced quantities are delivered in the same week.",
+        "Treating a diagram curve as a real road route."
+      ],
+      "related": [
+        {
+          "chapter": "master-data",
+          "section": "locations-and-lanes",
+          "label": "Locations and routes"
+        },
+        {
+          "chapter": "running-solver",
+          "section": "preflight",
+          "label": "Validate the complete scope"
+        }
+      ]
+    },
+    {
+      "id": "purchases-and-materials",
+      "title": "Plan materials and purchasing where integrated",
+      "what": "The basic model limits production by plant component availability. Integrated supplier data adds purchase quantity, MOQ and raw-material stock balance.",
+      "why": "Finished-goods availability depends on both manufacturing resources and the components needed by the BOM.",
+      "when": "Use the bounded master-data sample or Academy case when exploring supplier allocation.",
+      "steps": [
+        "Review which BOM components and supplier sources are actually loaded.",
+        "Inspect source, plant-receipt and shared supplier-material limits.",
+        "Run and review sourcing_decisions and procurement cost where available.",
+        "Confirm real supplier delivery dates externally; the purchase model does not offset receipts using order lead time."
+      ],
+      "example": "A flexible supplier can supplement the primary source at higher unit cost. It still cannot bypass shared supplier limits, plant receipts or labor.",
+      "interpretation": "A purchase recommendation may include material held for a later modeled week because MOQ applies. This is not a dated purchase order.",
+      "decision": "Approve the assumed availability and purchasing terms, and investigate any raw-stock build-up.",
+      "mistakes": [
+        "Calling a material availability change an approved supplier commitment.",
+        "Forgetting MOQ or raw-material inventory.",
+        "Assuming supplier lead times are handled like inbound transport lead periods."
+      ],
+      "related": [
+        {
+          "chapter": "master-data",
+          "section": "suppliers-and-purchasing",
+          "label": "Purchasing fields"
+        },
+        {
+          "chapter": "case-study",
+          "section": "business-and-inputs",
+          "label": "Training supplier assumptions"
+        }
+      ]
+    },
+    {
+      "id": "distribution-and-timing",
+      "title": "Review distribution and replenishment timing",
+      "what": "The model replenishes DCs over existing inbound routes and supplies markets through existing outbound routes.",
+      "why": "Timing and location matter: spare stock in the wrong DC may not be usable for the short market.",
+      "when": "Use this view when investigating a stockout, a transport disruption or a buffer requirement.",
+      "steps": [
+        "Review DC opening inventory and route connectivity.",
+        "Check inbound lead periods and the selected weeks; review potential arrivals beyond the horizon.",
+        "Compare lane utilization and DC stock quantities after solving.",
+        "Test a supported lane restriction or capacity change in a copy and rerun."
+      ],
+      "example": "A one-week inbound lead means a week-4 departure becomes week-5 stock. A week-8 departure on that route cannot satisfy an eight-week horizon's earlier demand.",
+      "interpretation": "Lane utilization uses the solver's per-SKU/week capacity basis, often a peak quantity. It is not truck utilization or aggregate transport workload.",
+      "decision": "Consider a reviewed earlier departure, buffer or existing alternative lane; do not assume an unmodeled inter-DC transfer is available.",
+      "mistakes": [
+        "Inventing a new lane in a business-rule selector.",
+        "Ignoring the horizon boundary.",
+        "Counting all inventory as freely transferable between DCs."
+      ],
+      "related": [
+        {
+          "chapter": "master-data",
+          "section": "locations-and-lanes",
+          "label": "Route field definitions"
+        },
+        {
+          "chapter": "inventory",
+          "section": "replenishment-and-excess",
+          "label": "Plan replenishment"
+        }
+      ]
+    },
+    {
+      "id": "trade-offs-and-exceptions",
+      "title": "Balance service, cost and feasibility",
+      "what": "A useful supply review checks the physical feasibility, service outcome and modeled expenditure together.",
+      "why": "Lower inventory, lower cost and higher service can conflict when the same resources are constrained.",
+      "when": "Use the exception list and linked workspaces to turn a result into a manageable action plan.",
+      "steps": [
+        "Start with infeasibility or mandatory-rule problems before optimizing preferences.",
+        "Review unfulfilled demand and constrained labor/materials/lanes.",
+        "Check where inventory is concentrated and whether it is useful for the affected demand.",
+        "Assign each action an owner, supporting evidence and next review date; test one focused alternative."
+      ],
+      "example": "If higher demand cannot be supplied by current labor, increasing the service penalty alone cannot create labor hours. A separately justified capacity or demand assumption must be evaluated.",
+      "interpretation": "Exceptions are derived from available modeled evidence. Supplier delays, expiry exposure or packaging bottlenecks must remain unavailable when the model has no corresponding state.",
+      "decision": "Select the scenario that meets the agreed business requirement, with clear validation of any new supply assumption.",
+      "mistakes": [
+        "Solving a shortage by simply relabeling it as a soft physical limit.",
+        "Ignoring a higher-cost alternative that materially improves service.",
+        "Presenting unavailable risk categories as zero risk."
+      ],
+      "related": [
+        {
+          "chapter": "objectives-constraints",
+          "section": "choose-a-policy",
+          "label": "Understand cost/service policies"
+        },
+        {
+          "chapter": "running-solver",
+          "section": "status-and-diagnostics",
+          "label": "Understand infeasible results"
+        }
+      ],
+      "quiz": {
+        "question": "What can a higher service penalty do?",
+        "options": [
+          "Create extra material",
+          "Change preferences among feasible supply choices",
+          "Guarantee every order is on time"
+        ],
+        "answer": 1,
+        "explanation": "Penalties affect the objective. Physical availability and timing still constrain what can be supplied."
+      }
+    }
+  ]
+}

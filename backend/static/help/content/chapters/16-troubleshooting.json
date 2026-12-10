@@ -1,0 +1,597 @@
+{
+  "id": "troubleshooting",
+  "title": "Troubleshooting",
+  "summary": "Investigate errors systematically, preserve actual solver status and resolve problems without inventing results or weakening mandatory controls.",
+  "level": "intermediate",
+  "minutes": 28,
+  "sections": [
+    {
+      "id": "execution-states",
+      "title": "Understand readiness and execution states",
+      "what": "Readiness explains whether the selected context can be submitted. Execution state describes what happened to a particular submitted run.",
+      "why": "A blocked configuration, a running job and an infeasible model require different corrective actions.",
+      "when": "When Run is disabled, an empty-state card appears or the execution status changes.",
+      "steps": [
+        "Read the readiness status and blocker rather than repeatedly clicking Run.",
+        "For MISSING_DATA, select an optimization-ready dataset and valid scenario. For INVALID_CONFIGURATION, correct the displayed parameter or context issue.",
+        "For MISSING_PERMISSIONS, use an authorized action or ask the administrator; do not try to bypass the restriction.",
+        "For EXECUTING or a queued/running execution, continue monitoring the actual owned run. The interface supports restoring that evidence after refresh.",
+        "For COMPLETED, review the result. For STALE_CONFIGURATION, rerun changed assumptions. For INFEASIBLE or FAILED, use the specific investigation below."
+      ],
+      "example": "Example: a completed historical execution can coexist with STALE_CONFIGURATION after demand changes. The historical metrics have not been recalculated for the new inputs.",
+      "interpretation": "READY means the current configuration passed the readiness resolution, not that a solution is guaranteed. Only a mathematical run establishes feasibility. The application does not fabricate a progress percentage or promise a supported cancellation action.",
+      "decision": "Resolve the specific state before treating any visible metric as current decision evidence.",
+      "mistakes": [
+        "Treating every disabled button as an AI connectivity problem.",
+        "Starting duplicate runs to obtain a faster response.",
+        "Refreshing and assuming the previous run was canceled.",
+        "Calling queued/running output a final plan."
+      ],
+      "related": [
+        {
+          "chapter": "troubleshooting",
+          "section": "infeasible",
+          "label": "Infeasible model"
+        },
+        {
+          "chapter": "troubleshooting",
+          "section": "slow-run",
+          "label": "Slow or interrupted execution"
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "State",
+            "What it means",
+            "Recommended action"
+          ],
+          "rows": [
+            [
+              "READY",
+              "A resolvable active context is available",
+              "Review it, then explicitly run"
+            ],
+            [
+              "MISSING_DATA / INVALID_CONFIGURATION",
+              "The active inputs cannot currently be used",
+              "Correct dataset, entities, weeks, parameters or context"
+            ],
+            [
+              "MISSING_PERMISSIONS",
+              "An action is not authorized",
+              "Use your permitted action or contact an administrator"
+            ],
+            [
+              "EXECUTING / queued / running",
+              "A recorded calculation has not finished",
+              "Monitor the actual execution; avoid duplicate submission"
+            ],
+            [
+              "COMPLETED",
+              "The execution returned a successful result",
+              "Review status, context and metrics"
+            ],
+            [
+              "STALE_CONFIGURATION / Results Outdated",
+              "Inputs or applicable configuration changed",
+              "Retain historical evidence but rerun for current values"
+            ],
+            [
+              "INFEASIBLE",
+              "No solution meets the mandatory modeled restrictions",
+              "Investigate incompatible assumptions"
+            ],
+            [
+              "FAILED",
+              "The service/solver did not produce a valid successful result",
+              "Read the error, correct the issue or seek support"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "missing-data",
+      "title": "Missing entities, invalid IDs or incomplete data",
+      "what": "The selected scenario or proposal references missing, inconsistent or unsupported master data.",
+      "why": "A business name from a reference CSV is not automatically a valid identifier in the active solvable network.",
+      "when": "When a selector is empty, validation rejects an ID or a proposed change cannot be attached to a scenario.",
+      "steps": [
+        "Confirm the active dataset and scenario; inspect the actual selector values.",
+        "Select the entity from current master data rather than typing a remembered identifier from another dataset.",
+        "Check that demand references existing markets/SKUs, lanes reference existing endpoints and required time series match the horizon.",
+        "Use the supported master-data sample when line or supplier capabilities are needed; the compact sample does not contain every enterprise entity.",
+        "If the required data exists only in staged/reference CSVs, record the missing integration instead of treating it as loaded."
+      ],
+      "example": "Example: PLANT_ES and PLT001 can belong to different supplied datasets. An AI proposal must use the active scenario's actual identifier; a similarly located reference plant is not a validated automatic mapping.",
+      "interpretation": "A missing entity error is a data/context problem. Creating a visually plausible label does not add a valid network node, lane or mathematical capability.",
+      "decision": "Correct the source relationship or load a supported compatible scenario. Ask for integration work if the business entity is outside the current model.",
+      "mistakes": [
+        "Copying IDs between datasets.",
+        "Guessing missing BOM, cost or lane values.",
+        "Assuming a successful CSV upload loaded the optimizer.",
+        "Inventing new customer or supplier entities in a prompt."
+      ],
+      "related": [
+        {
+          "chapter": "scenarios",
+          "section": "scenario-baseline",
+          "label": "Check the selected scenario"
+        },
+        {
+          "chapter": "faq",
+          "section": "data-questions",
+          "label": "Data and integration questions"
+        }
+      ]
+    },
+    {
+      "id": "invalid-parameters",
+      "title": "Invalid values, units or planning periods",
+      "what": "A numeric value, operation, unit or week selection is outside the category's supported rules.",
+      "why": "A correct-looking business request can still change the wrong amount when the field expects a factor instead of a percentage.",
+      "when": "When validation rejects a rule or the preview differs from your intended change.",
+      "steps": [
+        "Read the selected category and operation. Only supported combinations are available.",
+        "Use whole planning weeks inside the loaded horizon. Opening-inventory workbench changes apply at week 1; inbound lead time uses a whole number of weeks.",
+        "Check whether the input expects percent, quantity, hours or weeks. Service targets use 0–100 percent, not 0–1 fractions.",
+        "For Decision Workbench multipliers use 1.20 for +20% and 0.70 for −30%; for builder percentage adjustments enter 20 or 30.",
+        "Reject negative/nonfinite quantities and unsupported reductions above 100%. Correct the actual value rather than changing its display label."
+      ],
+      "example": "Example: entering 20 into a lane-cost factor requests twenty times the cost, whereas a +20% assumption needs 1.20. A demand wizard percentage uses 20.",
+      "interpretation": "The preview is the best early check of baseline, proposed values and scope. Validation enforces category compatibility; it cannot judge whether a commercially allowed value is wise.",
+      "decision": "Confirm the proposed absolute quantity with the relevant planner before adding the rule or evaluating the sequence.",
+      "mistakes": [
+        "Mixing factor and percentage conventions.",
+        "Using 0.98 for a 98% workbench service target.",
+        "Entering daily dates into weekly period fields.",
+        "Trying to soften demand or opening-stock input assumptions."
+      ],
+      "related": [
+        {
+          "chapter": "scenarios",
+          "section": "capacity-reduction",
+          "label": "Review percentage arithmetic"
+        },
+        {
+          "chapter": "results",
+          "section": "minimum-service",
+          "label": "Check service units"
+        }
+      ]
+    },
+    {
+      "id": "csv-staging",
+      "title": "CSV upload, mapping and staging warnings",
+      "what": "The CSV wizard checks file/interface shape and stages a batch. It does not certify full referential integrity, food safety or generic optimizer integration.",
+      "why": "A structurally valid file may still contain invalid business relationships or values.",
+      "when": "When import is rejected or when a staged batch seems absent from solver results.",
+      "steps": [
+        "Use a supported CSV interface filename and review its expected schema.",
+        "Map each expected header to a real source column. The client can reorder columns without inventing business values.",
+        "Correct duplicate filenames, missing/duplicate headers, malformed quoting, unequal row widths or empty files.",
+        "Run structural validation, review sample records and explicitly confirm staging.",
+        "Read the returned STAGED_ONLY status, missing interfaces and integration notice. Select an actual supported solver dataset separately when you need optimization."
+      ],
+      "example": "Example: a plants.csv file with correct headers can pass structural checks even if its plant IDs do not match the current compact network. Staging that file does not replace PLANT_ES or another active plant.",
+      "interpretation": "Uploaded, structurally validated, staged and optimization-ready are different states. The server supports at most 16 files per batch, up to 200 MB total and 180 MB per file; the interface can also report its own supported-size constraints.",
+      "decision": "Correct source data and complete the required integration before relying on its business content in an optimizer run.",
+      "mistakes": [
+        "Treating STAGED_ONLY as approved production input.",
+        "Changing headers without reviewing units and meaning.",
+        "Assuming an empty string is a valid business quantity because row shape passed.",
+        "Uploading the same interface twice."
+      ],
+      "related": [
+        {
+          "chapter": "faq",
+          "section": "data-questions",
+          "label": "Import and readiness FAQs"
+        },
+        {
+          "chapter": "planning-routines",
+          "section": "weekly",
+          "label": "Validate weekly inputs"
+        }
+      ]
+    },
+    {
+      "id": "conflicting-rules",
+      "title": "Conflicting mandatory rules and global permissions",
+      "what": "Two or more active rules can impose incompatible mandatory values on the same target, or an attempted global change may be unauthorized.",
+      "why": "The correct remedy is to resolve the business requirement, not to bypass validation or hide a mandatory rule.",
+      "when": "When validation reports a conflict or an override is refused.",
+      "steps": [
+        "Identify each affected category, entity, SKU/component and week in the conflict message.",
+        "Compare minimum, maximum and exact targets. A minimum above a maximum or different mandatory input values needs a business decision.",
+        "Check global versus scenario scope and whether an explicit override exists.",
+        "Ordinary users may add tighter local restrictions but cannot override mandatory global rules; an administrator must authorize such overrides.",
+        "Edit, deactivate or remove only configurable rules you are authorized to manage. Revalidate and rerun after the approved correction."
+      ],
+      "example": "Example: a plant closure requires production no greater than zero, while a mandatory minimum requires 100 units in the same week. Both cannot be satisfied.",
+      "interpretation": "Direct same-target conflicts can be found before optimization. Other cross-resource interactions may remain valid structurally and still make the full model infeasible. Original physical invariants remain protected.",
+      "decision": "Ask the owning business roles to settle the incompatible requirement and retain an auditable reason for any authorized change.",
+      "mistakes": [
+        "Using a soft rule to silently replace an unauthorized hard global policy.",
+        "Assuming Restore baseline removes every other rule.",
+        "Changing a display scope checkbox instead of the real restriction.",
+        "Assuming no reported direct conflict guarantees feasibility."
+      ],
+      "related": [
+        {
+          "chapter": "troubleshooting",
+          "section": "infeasible",
+          "label": "Cross-resource infeasibility"
+        },
+        {
+          "chapter": "results",
+          "section": "minimum-service",
+          "label": "Constraint classes"
+        }
+      ]
+    },
+    {
+      "id": "infeasible",
+      "title": "No feasible solution",
+      "what": "The solver cannot find a plan satisfying all mandatory modeled bounds and equations. The actual solver status is retained rather than replaced with a successful-looking output.",
+      "why": "An infeasible plan cannot support a service or cost commitment, even if a narrative or partial expectation sounds attractive.",
+      "when": "When the result/readiness shows INFEASIBLE or the run reports actual HiGHS status 2.",
+      "steps": [
+        "Read the actual error, current scenario, selected horizon and diagnostic counts.",
+        "Review recent changes and direct conflicts first: closures with minimum production, exact targets above physical bounds or competing stock targets.",
+        "Inspect supply/demand feasibility: hard service targets, transport timing, plant/SKU eligibility, shared labor/components and any native storage or supplier constraints.",
+        "Compare with the last feasible baseline or evaluate one justified intervention at a time.",
+        "Correct the assumption through an authorized action, or explicitly choose a supported flexible business target only when the business permits a violation.",
+        "Run again and retain the prior infeasible execution as part of the decision history."
+      ],
+      "example": "Illustrative example: a market needs 50 units and has a hard 98% service target, but eligible production is limited to 40 units with no other stock. The target requires at least 49 fulfilled units, so the configuration is infeasible.",
+      "interpretation": "Diagnostics provide status, message and available model information. They do not automatically identify a unique root cause or deliver a full irreducible infeasible subsystem diagnosis. A failure status must not be presented as a zero-cost feasible plan.",
+      "decision": "Escalate the unmet mandatory requirement and quantify a recovery scenario only after its assumptions are justified.",
+      "mistakes": [
+        "Automatically relaxing mandatory physical or food-safety restrictions.",
+        "Filling missing KPIs with zeros.",
+        "Selecting an infeasible scenario because an estimated cost looked low.",
+        "Blaming a particular resource without supporting evidence."
+      ],
+      "related": [
+        {
+          "chapter": "scenarios",
+          "section": "service-change",
+          "label": "Investigate service targets"
+        },
+        {
+          "chapter": "results",
+          "section": "approval-boundary",
+          "label": "Keep the approval boundary"
+        }
+      ],
+      "quiz": {
+        "question": "What is a valid response to an infeasible mandatory service target?",
+        "options": [
+          "Report zero shortage because no plan was returned",
+          "Investigate the incompatible assumptions and rerun an authorized correction",
+          "Silently remove all hard restrictions"
+        ],
+        "answer": 1,
+        "explanation": "The recorded infeasible status must remain visible. Corrections require a justified business assumption; mandatory invariants are not automatically relaxed."
+      }
+    },
+    {
+      "id": "unexpected-allocation",
+      "title": "Unexpected, low or zero production",
+      "what": "A mathematically optimal allocation may differ from a simple 'fill every plant' expectation because multiple resource and cost conditions interact.",
+      "why": "Unused nominal capacity does not automatically mean that the optimizer ignored available supply.",
+      "when": "When production, sourcing or lane choices seem counterintuitive.",
+      "steps": [
+        "Check actual demand, opening stock and whether the result is current.",
+        "Review shared labor and BOM/component availability, not only the per-SKU production bound.",
+        "For master-data scenarios, inspect strict plant/SKU eligibility, line options and batch bounds, supplier capacity/MOQ and product/DC compatibility.",
+        "Check existing lane access, inbound lead time, native storage limits and hard service/stock targets.",
+        "Review strategy and costs. Using existing stock or accepting modeled shortage can be cheaper under the selected weights.",
+        "If you test another assumption, isolate it in a scenario and compare measured results rather than assuming a unique causal explanation."
+      ],
+      "example": "Example: nominal production capacity remains unused because its only usable inbound lane arrives too late for the affected demand. Adding nominal capacity alone may change nothing.",
+      "interpretation": "A zero procurement-cost output can also mean the selected scenario has no purchasing variables, rather than a real supply chain with free material. A line quantity table is not a detailed sequence.",
+      "decision": "Investigate the binding business mechanism and test a targeted change, retaining the native results and support limits.",
+      "mistakes": [
+        "Treating every low-utilization plant as available recovery capacity.",
+        "Assuming the solver creates new routes or plant capabilities.",
+        "Ignoring opening inventory consumption.",
+        "Calling a model limitation a confirmed operational recommendation."
+      ],
+      "related": [
+        {
+          "chapter": "results",
+          "section": "capacity",
+          "label": "Utilization caveats"
+        },
+        {
+          "chapter": "scenarios",
+          "section": "decision-workbench",
+          "label": "Test a targeted intervention"
+        }
+      ]
+    },
+    {
+      "id": "timing-and-lead-time",
+      "title": "Enough supply, but still a shortage",
+      "what": "Supply volume and supply timing are different. Inbound shipments arrive after their modeled plant-to-DC lead time.",
+      "why": "A horizon can have enough total production while an early week has no usable stock or arriving supply.",
+      "when": "When demand is unserved despite apparently sufficient aggregate production or stock.",
+      "steps": [
+        "Inspect the shortage week rather than only the horizon total.",
+        "Check opening stock at the correct DC/SKU and whether its serving outbound lanes exist and are usable.",
+        "Review inbound departure weeks and whole-week lead times. A shipment arriving after the demand week cannot serve that earlier period.",
+        "Check whether the required arrival lies beyond the current planning horizon.",
+        "Do not confuse supplier lead time or outbound delivery calendars with this implemented inbound transport-time field."
+      ],
+      "example": "Illustrative timing: week-1 production shipped on a lane with a two-week lead time arrives in week 3. It cannot cover week-1 market demand unless another modeled stock/supply path exists.",
+      "interpretation": "The model records unmet demand in the affected period; it does not automatically carry all shortages into a backlog plan or invent an expedited shipment.",
+      "decision": "Investigate a justified stock, timing or existing-route response, and confirm any real expedition separately.",
+      "mistakes": [
+        "Comparing only total-horizon supply and demand.",
+        "Using inbound transport time as supplier order timing.",
+        "Assuming unmodeled opening pipeline receipts.",
+        "Expecting fractional-week delivery scheduling."
+      ],
+      "related": [
+        {
+          "chapter": "scenarios",
+          "section": "inbound-lead-time",
+          "label": "Supported inbound timing"
+        },
+        {
+          "chapter": "scenarios",
+          "section": "supplier-lead-time",
+          "label": "Unsupported supplier timing"
+        }
+      ]
+    },
+    {
+      "id": "stale-results",
+      "title": "Results became outdated after an edit",
+      "what": "The current input/configuration differs from the snapshot that produced the displayed historical result.",
+      "why": "A stale result should not be used to claim that newly edited demand or constraints have already been satisfied.",
+      "when": "After changing dataset, scenario, horizon, strategy, working inputs or active business rules.",
+      "steps": [
+        "Read the Results Outdated or STALE_CONFIGURATION warning.",
+        "Identify which assumptions changed and whether those changes were intentional.",
+        "Preserve any useful prior execution or report as historical evidence.",
+        "Validate the active configuration and explicitly run it again.",
+        "If you intended to review the old plan instead, select the matching stored scenario/execution and verify its context."
+      ],
+      "example": "Example: you switch from Balanced to Service first. The earlier Balanced result is not recalculated merely because the dropdown changed.",
+      "interpretation": "The stale label is a data-lineage warning, not proof that the old calculation was invalid. AI evidence can also be marked stale when its execution does not match the current configuration.",
+      "decision": "Present either the clearly labeled historical result or the new completed result, never a mixture of the two.",
+      "mistakes": [
+        "Removing the warning without rerunning.",
+        "Using a previously generated report after changing its inputs.",
+        "Assuming selecting an already-run scenario always loads the correct latest execution automatically.",
+        "Calling stale evidence current in an AI prompt."
+      ],
+      "related": [
+        {
+          "chapter": "results",
+          "section": "results-first",
+          "label": "Check context first"
+        },
+        {
+          "chapter": "ai-assistant",
+          "section": "context-and-evidence",
+          "label": "Ask with current evidence"
+        }
+      ]
+    },
+    {
+      "id": "ai-connectivity",
+      "title": "AI provider unavailable or model missing",
+      "what": "The configured OpenAI or Ollama service cannot be used, a required model is unavailable, or the request did not return valid structured output.",
+      "why": "AI unavailability is separate from the deterministic manual planning and mathematical solver functions.",
+      "when": "When Check connection reports an error, a generation request fails or the displayed mode is an offline fallback.",
+      "steps": [
+        "Read the provider, configured model, error and response duration.",
+        "Use the available connection/model check. Ask an authorized administrator to review backend configuration and model availability.",
+        "For Ollama, confirm the service is running and the configured model is installed at the backend-reachable URL.",
+        "For a hosted Render backend, do not expect localhost to reach your laptop. Use an appropriately reachable service or another explicitly configured provider.",
+        "Continue with Manual Planning, the builder or deterministic supported assistance. Read any visibly labeled offline fallback as a fallback, not a live-model response."
+      ],
+      "example": "Example: a missing local model is a provider-availability issue. It does not mean that a saved mandatory capacity constraint should be removed or that the optimizer cannot run.",
+      "interpretation": "The shared provider abstraction reports failures and does not silently authorize cloud fallback. Successful connectivity alone does not establish correct business reasoning.",
+      "decision": "Resolve the actual service issue or proceed manually without altering validated business assumptions.",
+      "mistakes": [
+        "Pasting keys into prompts.",
+        "Switching providers without required authorization.",
+        "Interpreting fallback templates as live AI output.",
+        "Blaming optimization infeasibility on a model connection error."
+      ],
+      "related": [
+        {
+          "chapter": "ai-assistant",
+          "section": "providers",
+          "label": "Provider guidance"
+        },
+        {
+          "chapter": "faq",
+          "section": "ai-questions",
+          "label": "AI FAQs"
+        }
+      ]
+    },
+    {
+      "id": "ai-evidence",
+      "title": "An AI answer is unexpected or overconfident",
+      "what": "The assistant's prose may contain unsupported assumptions, stale evidence or a hypothesis that has not been tested.",
+      "why": "Only the mathematical run establishes actual calculated quantities and feasibility.",
+      "when": "When an explanation disagrees with visible metrics or claims a capability the support catalogue marks unavailable.",
+      "steps": [
+        "Compare the answer with the active execution ID, timestamp, status and visible metric units.",
+        "Check whether the response had actual owner-visible execution evidence or only an unexecuted question.",
+        "Ask the assistant to separate measured facts, assumptions, unsupported KPIs and proposed tests.",
+        "Reject or edit incorrect proposals; do not confirm them solely because the prose is convincing.",
+        "Run a supported scenario to test the hypothesis and use the measured result for the final recommendation."
+      ],
+      "example": "Example: a model says OTIF improved after a demand change. The application has quantity fill rate but no dated order-level OTIF calculation; correct the claim rather than publishing it.",
+      "interpretation": "An explanation is assistance, not proof of a unique bottleneck or an approved action. Supplied aggregate evidence may not support an exhaustive SKU/customer-level conclusion.",
+      "decision": "Keep only claims supported by the actual source result and make uncertainty explicit.",
+      "mistakes": [
+        "Using confidence language as validation.",
+        "Accepting fabricated KPI values.",
+        "Assuming a root-cause explanation is mathematically unique.",
+        "Applying every suggested change automatically."
+      ],
+      "related": [
+        {
+          "chapter": "ai-assistant",
+          "section": "proposal-confirmation",
+          "label": "Proposal review"
+        },
+        {
+          "chapter": "results",
+          "section": "unavailable-kpis",
+          "label": "Unsupported measures"
+        }
+      ]
+    },
+    {
+      "id": "voice-problems",
+      "title": "Voice recognition unavailable or transcript incorrect",
+      "what": "The browser cannot provide SpeechRecognition, microphone permission is denied, the recognition service fails or the spoken words were transcribed incorrectly.",
+      "why": "This optional input method must not redefine a planning action without the planner understanding the transcript.",
+      "when": "When the microphone control is disabled, recognition errors appear or an instruction is not recognized.",
+      "steps": [
+        "Check browser support and microphone permission; device or browser speech services may have their own availability requirements.",
+        "Use the selected language and speak clearly.",
+        "Review and correct the transcript before sending a planning request.",
+        "Use an exact supported optimization command only when you intend to run the active configuration.",
+        "If voice remains unavailable, use typed input. Do not treat recognition failure as evidence of a solver or data problem."
+      ],
+      "example": "Example: 'Increase demand by twenty percent' is a request to review, not a voice command that directly changes demand. Only the exact recognized run-command path starts the shared execution flow.",
+      "interpretation": "The application does not promise universal voice support, local-only audio processing or a durable audio archive.",
+      "decision": "Choose the reliable input method and verify the active scenario before execution.",
+      "mistakes": [
+        "Assuming all spoken sentences execute.",
+        "Ignoring a wrong plant or number in the transcript.",
+        "Believing microphone access is needed for manual planning.",
+        "Expecting audio recordings in the saved prompt history."
+      ],
+      "related": [
+        {
+          "chapter": "ai-assistant",
+          "section": "voice",
+          "label": "Voice behavior"
+        },
+        {
+          "chapter": "ai-assistant",
+          "section": "history",
+          "label": "History limits"
+        }
+      ]
+    },
+    {
+      "id": "permissions-and-concurrency",
+      "title": "Access denied, session expired or edit conflict",
+      "what": "The application may reject an unauthenticated/expired session, an unauthorized prompt/scenario action or an outdated edit version.",
+      "why": "These checks protect user ownership and prevent one editor from silently overwriting another version.",
+      "when": "When access is refused, a previously visible item becomes unavailable or saving asks you to reload.",
+      "steps": [
+        "Sign in again if the session expired; do not share access tokens or account passwords.",
+        "Confirm that the scenario belongs to your workspace and that a prompt's visibility/share permission allows the attempted action.",
+        "Ask an owner/admin for the correct VIEW, EXECUTE or EDIT permission rather than duplicating an unauthorized operation.",
+        "For a version conflict, reload the current record, compare your intended changes and deliberately save an updated version.",
+        "Use administrator-controlled actions for global constraints, provider selection and other administration tasks."
+      ],
+      "example": "Example: VIEW permission permits reading a shared prompt, but does not grant execution or editing. A private scenario owned by another user is not made accessible by guessing its ID.",
+      "interpretation": "An unavailable-item response can intentionally avoid exposing private details. A concurrency conflict means the server protected a newer version; it is not permission to overwrite it blindly.",
+      "decision": "Resolve ownership, permission or versioning through the intended workflow and keep private planning content confidential.",
+      "mistakes": [
+        "Sharing session tokens.",
+        "Treating a 404 for a private item as proof it never existed.",
+        "Reusing an old expected version without comparing changes.",
+        "Trying to bypass mandatory-global override permissions with a normal edit."
+      ],
+      "related": [
+        {
+          "chapter": "faq",
+          "section": "sharing-questions",
+          "label": "Sharing permissions"
+        },
+        {
+          "chapter": "ai-assistant",
+          "section": "history",
+          "label": "Versioned evidence"
+        }
+      ]
+    },
+    {
+      "id": "slow-run",
+      "title": "Slow, queued, failed or interrupted optimization",
+      "what": "Execution time depends on scenario size, optional integer decisions and service interactions. The asynchronous UI records and polls actual execution state.",
+      "why": "Waiting for a real state is safer than submitting repeated jobs or inventing a completion percentage.",
+      "when": "When an execution takes longer than expected, the page was refreshed or an earlier run appears interrupted.",
+      "steps": [
+        "Check the owned execution record and readiness state before submitting another run.",
+        "Allow a queued/running job to finish while navigating; refresh can restore the recorded result when available.",
+        "Open Solver Diagnostics after completion/failure for the actual status, trace and model size.",
+        "Remember that line and supplier activation can use MILP and have different execution characteristics from the compact LP. The implementation has bounded solver settings and may report a failed/non-success status when a run cannot complete successfully.",
+        "If the previous process was interrupted and readiness identifies it as failed/retriable, correct the situation and explicitly retry. Preserve the earlier evidence for support."
+      ],
+      "example": "Example: adding supplier MOQ and line-batch decisions can introduce integer variables. A historical compact-LP timing is not a performance promise for that scenario.",
+      "interpretation": "There is no supported general cancellation guarantee or live percentage-progress estimate. A service/timeout/non-success error is not automatically an infeasible mathematical model.",
+      "decision": "Use a bounded representative scenario, retain the execution ID/error and seek support when the failure repeats.",
+      "mistakes": [
+        "Clicking Run repeatedly.",
+        "Claiming enterprise-scale performance from one compact benchmark.",
+        "Treating every timeout as proof of infeasibility.",
+        "Assuming refreshing canceled a server-side run."
+      ],
+      "related": [
+        {
+          "chapter": "troubleshooting",
+          "section": "execution-states",
+          "label": "State meanings"
+        },
+        {
+          "chapter": "results",
+          "section": "screens-and-charts",
+          "label": "Diagnostics evidence"
+        }
+      ]
+    },
+    {
+      "id": "missing-history",
+      "title": "Missing report, conversation or expired simulation evidence",
+      "what": "Different artifacts have different retention: saved CSV-backed configurations/usage, in-memory conversations, legacy process-memory simulation runs and downloaded files are not the same archive.",
+      "why": "A missing narrative does not necessarily mean a stored mathematical execution was deleted.",
+      "when": "When returning after a refresh/restart, reopening a legacy run report or looking for an old conversation.",
+      "steps": [
+        "Identify what you saved: prompt version, Studio configuration, sequence, execution record or exported report.",
+        "Use the appropriate saved-session/sequence/prompt version interface rather than expecting the Copilot drawer to be a durable archive.",
+        "For legacy AI simulation reports, note that process-memory evidence can expire after about one hour or be lost on restart; rerun the intended supported scenario if needed.",
+        "Check downloaded artifacts locally and confirm their source inputs before reusing them.",
+        "If persistent application data disappeared after hosting restart, ask the administrator to check configured persistent storage; do not overwrite new user data while recovering it."
+      ],
+      "example": "Example: a saved prompt template can still exist after the Copilot conversation was lost. It records reusable wording, not the complete prior conversation or a newly calculated plan.",
+      "interpretation": "Studio's bounded UI audit is saved within its configuration snapshot; backend constraint auditing is separate. A report that no longer has matching current inputs should be regenerated explicitly.",
+      "decision": "Retain the essential scenario/execution identifiers and export required evidence at handover time.",
+      "mistakes": [
+        "Assuming a prompt save preserved every result.",
+        "Expecting all process memory to survive deployment restart.",
+        "Treating an old downloaded report as current after input changes.",
+        "Attempting to recover by reseeding over existing user-created content."
+      ],
+      "related": [
+        {
+          "chapter": "planning-routines",
+          "section": "handover",
+          "label": "Durable handover"
+        },
+        {
+          "chapter": "ai-assistant",
+          "section": "history",
+          "label": "History and audit scope"
+        }
+      ]
+    }
+  ]
+}

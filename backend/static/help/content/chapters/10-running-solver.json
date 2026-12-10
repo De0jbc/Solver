@@ -1,0 +1,191 @@
+{
+  "id": "running-solver",
+  "title": "Running the solver",
+  "summary": "Validate the effective configuration, execute deliberately and interpret completion, failure and infeasibility correctly.",
+  "level": "Beginner",
+  "minutes": 14,
+  "sections": [
+    {
+      "id": "preflight",
+      "title": "Perform the preflight review",
+      "what": "A run uses a resolved dataset, scenario snapshot, weekly horizon, policy and effective business restrictions.",
+      "why": "A correct result for the wrong scope is not a useful planning decision.",
+      "when": "Use this short review immediately before each optimization.",
+      "steps": [
+        "Check company/workspace, dataset and active scenario in Planning Context.",
+        "Verify the weekly horizon, actual product/market set and selected policy; selected-plant filters do not by themselves disable production at other modeled plants.",
+        "Validate the active input snapshot and review active Mandatory/Flexible/Preferred rules.",
+        "Save unsaved work before switching scope, and check readiness or displayed blockers before running."
+      ],
+      "example": "An eight-week rule cannot be executed against a four-week snapshot. A staged reference dataset is not a valid replacement for a supported canonical solver input.",
+      "interpretation": "Readiness to execute is a configuration check, not business approval or a promise of feasibility. Technical and food-safety readiness remain separate reviews.",
+      "decision": "Correct a blocker before starting and document any deliberate new assumption.",
+      "mistakes": [
+        "Running the earlier scenario shown in a browser card.",
+        "Assuming daily/monthly labels change the weekly engine.",
+        "Mistaking a display filter for a mathematical scope restriction."
+      ],
+      "related": [
+        {
+          "chapter": "master-data",
+          "section": "calendars-and-capacity",
+          "label": "Horizon and calendars"
+        },
+        {
+          "chapter": "data-validation",
+          "section": "choose-the-integration-path",
+          "label": "Dataset readiness"
+        }
+      ]
+    },
+    {
+      "id": "standard-and-ai-run",
+      "title": "Use Manual or AI-assisted planning with one solver",
+      "what": "Planning Studio exposes Manual and AI-assisted views; Guided Planning also leads through the supported configuration steps. Both ultimately use the existing mathematical engine.",
+      "why": "AI text, voice or templates are input channels and assistance—not a separate mathematical source of truth.",
+      "when": "Use Manual when the desired input is known, and AI assistance when interpretation or explanation is useful.",
+      "steps": [
+        "Open Planning Studio and review the active context. Choose Manual to review scope, policy and supported rule configuration.",
+        "For AI proposals, provide exact entities/quantities/weeks, inspect the structured changes and explicitly confirm only accepted proposals.",
+        "Select the displayed Validate & Run Solver / Run Optimization control for the reviewed configuration; other workspaces may use an equivalent Run or Evaluate control.",
+        "Wait for the recorded execution to finish. Avoid submitting another run while one is queued or running."
+      ],
+      "example": "“Run the active scenario” can execute an already configured model. A request to close a plant requires a reviewed supported change first; merely recording an instruction does not apply arbitrary business edits.",
+      "interpretation": "The backend records the effective configuration and execution channel. Voice requires browser support and permission; manual operation and Help do not depend on voice or a live AI provider.",
+      "decision": "Accept only confirmed supported modifications and assess actual mathematical output before proceeding.",
+      "mistakes": [
+        "Assuming dictated or typed text bypasses review.",
+        "Treating a copied prompt as an executed change.",
+        "Running a second job because no fabricated progress percentage is shown."
+      ],
+      "related": [
+        {
+          "chapter": "introduction",
+          "section": "optimization-and-ai",
+          "label": "AI versus calculation"
+        },
+        {
+          "chapter": "objectives-constraints",
+          "section": "supported-rule-catalogue",
+          "label": "Supported business changes"
+        }
+      ],
+      "prompts": [
+        "Run the currently selected validated scenario using balanced policy. Do not change quantities or constraints.",
+        "Explain the latest measured result. If no execution exists, ask me to run the selected scenario."
+      ]
+    },
+    {
+      "id": "status-and-diagnostics",
+      "title": "Understand status, warnings and errors",
+      "what": "A run can be queued, running, completed, failed or infeasible. A prior completed result can also be outdated after configuration changes.",
+      "why": "These statuses determine whether the displayed KPIs establish anything about the current scenario.",
+      "when": "Check status before reading an apparent improvement or downloading a recommendation.",
+      "steps": [
+        "For queued/running, wait and inspect actual elapsed/status information. Continue navigation where supported; no artificial completion percentage is provided.",
+        "For completed, check the actual solver status and measured evidence.",
+        "For failed, read the input/service error and correct the indicated issue.",
+        "For infeasible, inspect mandatory rules and resource/timing limits; no successful plan exists. For outdated, rerun the changed configuration."
+      ],
+      "example": "A hard 98% target with insufficient material may be infeasible. A missing SKU or wrong series length is an input problem instead. An unavailable AI provider does not prevent a valid manual run.",
+      "interpretation": "The solver exposes LP/MILP engine and model/runtime diagnostics after execution. They do not establish operational certification, and the interface does not provide solver cancellation or a detailed live progress percentage.",
+      "decision": "Choose the appropriate investigation—data correction, business-target review or service support—without relaxing mandatory limits automatically.",
+      "mistakes": [
+        "Reporting an infeasible result as successful.",
+        "Calling an old result current after changing a constraint.",
+        "Assuming browser navigation cancels a server job."
+      ],
+      "related": [
+        {
+          "chapter": "data-validation",
+          "section": "fix-validation-errors",
+          "label": "Interpret validation failures"
+        },
+        {
+          "chapter": "objectives-constraints",
+          "section": "conflicts-and-governance",
+          "label": "Resolve hard conflicts"
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "State",
+            "Meaning",
+            "Planner action"
+          ],
+          "rows": [
+            [
+              "No execution",
+              "No calculated result for the active configuration",
+              "Select supported data, validate and deliberately run."
+            ],
+            [
+              "Queued / running",
+              "A recorded request is waiting or calculating",
+              "Wait; do not create duplicate jobs."
+            ],
+            [
+              "Completed",
+              "A recognized solver result was returned",
+              "Review quantities, service, cost and exceptions."
+            ],
+            [
+              "Failed",
+              "Input or service failure prevented a valid result",
+              "Read and resolve the stated error."
+            ],
+            [
+              "Infeasible",
+              "Mandatory restrictions cannot all be met",
+              "Investigate requirements; do not invent KPIs."
+            ],
+            [
+              "Outdated / stale",
+              "Inputs, policy or rule versions changed",
+              "Keep old evidence as history and rerun current assumptions."
+            ],
+            [
+              "KPI unavailable",
+              "The model does not calculate the measure",
+              "Show unavailable, not zero or a substitute KPI."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare-and-handover",
+      "title": "Compare executions and prepare the next decision",
+      "what": "A defensible comparison keeps the scope consistent and explains all changed assumptions.",
+      "why": "Different demand volumes or timing can make a simple cost difference misleading.",
+      "when": "Use this checklist before sharing a report or requesting approval.",
+      "steps": [
+        "Select the actual baseline and alternative executions in Scenario Comparison.",
+        "Confirm matching horizon, SKU and market sets and review policy and assumptions.",
+        "Read fill-rate differences as percentage points; review absolute fulfilled/shortage quantities and physical-cost components.",
+        "Save the scenario or session and prepare a brief with recommendation, assumptions, remaining exceptions and business owner."
+      ],
+      "example": "The Academy alternative adds demand and labor. Its higher cost is accompanied by more supplied units; it is not a like-for-like savings experiment.",
+      "interpretation": "Generated reports summarize supplied execution evidence. Existing approval controls represent a draft/approval/mock-publication workflow, not an actual ERP release.",
+      "decision": "Request operational, commercial, finance and quality validation appropriate to the proposal before implementation.",
+      "mistakes": [
+        "Using an AI estimate instead of an executed comparison.",
+        "Comparing different entity sets as if they were identical.",
+        "Treating report generation or mock publication as operational execution."
+      ],
+      "related": [
+        {
+          "chapter": "case-study",
+          "section": "decision-brief",
+          "label": "Measured case recommendation"
+        },
+        {
+          "chapter": "demand-planning",
+          "section": "compare-demand-scenarios",
+          "label": "Interpret demand changes"
+        }
+      ]
+    }
+  ]
+}

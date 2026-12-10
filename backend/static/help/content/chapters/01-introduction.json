@@ -1,0 +1,122 @@
+{
+  "id": "introduction",
+  "title": "Introduction to Supply Solver",
+  "summary": "Understand the planning questions, supported decisions and human controls before working with data.",
+  "level": "Beginner",
+  "minutes": 8,
+  "sections": [
+    {
+      "id": "planning-loop",
+      "title": "From a business question to a defensible decision",
+      "what": "Supply Solver compares ways to make, purchase, move and hold products across a weekly network. It uses the selected scenario's demand, costs, physical limits and business rules.",
+      "why": "A plan that looks attractive in a spreadsheet can depend on material, labor or transport capacity that is unavailable. Evaluating the network together makes those trade-offs visible.",
+      "when": "Use it when several supply options compete for the same resources or when a change needs a measured before-and-after assessment.",
+      "steps": [
+        "State the question, affected products, locations and weeks.",
+        "Select a supported dataset and review its planning context.",
+        "Review the objective policy and mandatory constraints.",
+        "Run optimization, examine measured service and cost, then decide what needs business approval."
+      ],
+      "example": "A promotion may require more production at a higher-cost plant. The useful question is how much additional service is obtained, which constraints bind and whether the business can deliver the assumed inputs.",
+      "interpretation": "A feasible recommendation respects the modeled rules. It does not prove that unmodeled delivery dates, certifications, cleaning or shelf-life requirements have been met.",
+      "decision": "Choose a scenario only after reviewing its assumptions, outstanding exceptions and business validation needs.",
+      "mistakes": [
+        "Treating a solver result as an instruction already sent to an ERP.",
+        "Calling a synthetic demonstration an operationally approved plan.",
+        "Comparing different scopes without explaining the differences."
+      ],
+      "related": [
+        {
+          "chapter": "quick-start",
+          "section": "ten-minute-workflow",
+          "label": "Complete the first planning loop"
+        },
+        {
+          "chapter": "objectives-constraints",
+          "section": "choose-a-policy",
+          "label": "Understand objective policies"
+        }
+      ]
+    },
+    {
+      "id": "people-and-decisions",
+      "title": "Who uses the workspaces",
+      "what": "Demand planners review demand assumptions; supply planners balance materials and finished goods; production and inventory planners examine resource and stock implications; S&OP teams compare scenarios.",
+      "why": "Each role sees part of the same network. A shared context prevents an inventory improvement being achieved by silently reducing service or shifting a problem elsewhere.",
+      "when": "Use the appropriate workspace for the question while keeping the dataset, scenario and horizon visible.",
+      "steps": [
+        "Use Supply Chain Overview for the current result and priority exceptions.",
+        "Use Guided Planning for the complete sequence, or Decision Lab for up to eight supported interventions.",
+        "Use Constraint Workbench for business rules and Scenario Comparison for measured alternatives.",
+        "Use Data Management for input status and Reports for an evidence-based decision brief."
+      ],
+      "example": "An inventory planner can identify an oversized buffer, ask the supply planner to test a lower target in a copy, and show S&OP the resulting service and cost difference.",
+      "interpretation": "Decision Catalogue statuses describe mathematical coverage. A listed decision with no supported configuration mode is not an operational control.",
+      "decision": "Assign an owner to every unresolved exception and keep the original scenario available for review.",
+      "mistakes": [
+        "Assuming every catalogue entry is executable.",
+        "Using the executive page as a data-entry form.",
+        "Losing track of which scenario a colleague is discussing."
+      ],
+      "related": [
+        {
+          "chapter": "supply-planning",
+          "section": "trade-offs-and-exceptions",
+          "label": "Review exceptions"
+        },
+        {
+          "chapter": "running-solver",
+          "section": "compare-and-handover",
+          "label": "Prepare a planning handover"
+        }
+      ]
+    },
+    {
+      "id": "optimization-and-ai",
+      "title": "What optimization and AI each contribute",
+      "what": "The mathematical solver calculates quantities and measured KPIs. AI can interpret a business request, suggest supported constraint drafts and explain supplied execution evidence.",
+      "why": "Separating interpretation from calculation prevents a persuasive explanation being mistaken for a feasible or measured plan.",
+      "when": "Use Standard Planning when the input change is known. Use AI assistance to express or explore a question, with the same review and solver controls.",
+      "steps": [
+        "Describe entities, quantities and exact weeks in the request.",
+        "Review each AI proposal for identifiers, units, timing and importance.",
+        "Confirm only the proposals you accept; confirmation adds rules but does not approve an operational plan.",
+        "Run the solver separately and check actual results before accepting AI commentary."
+      ],
+      "example": "“Reduce capacity at the selected plant by 20% during weeks 3 and 4” is a reviewable input request. “Improve service somehow” needs clarification before a numerical change can be applied.",
+      "interpretation": "AI availability does not affect the manual builder, local samples or Help. The offline provider is a limited deterministic parser, not a language model.",
+      "decision": "Reject unsupported or ambiguous proposals and obtain missing business information.",
+      "mistakes": [
+        "Assuming AI has run optimization because it describes an improvement.",
+        "Accepting a different plant or week than requested.",
+        "Expecting automatic cloud fallback when a provider fails."
+      ],
+      "related": [
+        {
+          "chapter": "objectives-constraints",
+          "section": "mandatory-flexible-preferred",
+          "label": "Review rule importance"
+        },
+        {
+          "chapter": "running-solver",
+          "section": "standard-and-ai-run",
+          "label": "Run Standard and AI planning"
+        }
+      ],
+      "prompts": [
+        "Explain the main risks in the latest measured result. Identify missing evidence.",
+        "Reduce production capacity at TRAIN_PLANT_A by 20% during weeks 3 and 4. Ask for clarification if unsupported."
+      ],
+      "quiz": {
+        "question": "Which result establishes a measured change in fill rate?",
+        "options": [
+          "An AI suggestion",
+          "A completed mathematical solver execution",
+          "Selecting a catalogue template"
+        ],
+        "answer": 1,
+        "explanation": "Only actual solver evidence establishes the calculated result. Proposals and templates remain unexecuted inputs."
+      }
+    }
+  ]
+}

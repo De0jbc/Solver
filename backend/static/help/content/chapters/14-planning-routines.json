@@ -1,0 +1,189 @@
+{
+  "id": "planning-routines",
+  "title": "Daily, Weekly and Monthly Planning Routines",
+  "summary": "Apply the weekly model in daily S&OE, weekly supply planning and monthly S&OP without inventing daily scheduling or automated operational execution.",
+  "level": "intermediate",
+  "minutes": 15,
+  "sections": [
+    {
+      "id": "daily",
+      "title": "Daily S&OE: manage exceptions and justified reruns",
+      "what": "A daily S&OE routine is a business review cadence. The current planning model still operates in weekly periods; visiting it daily does not create daily scheduling variables.",
+      "why": "A consistent exception-first routine directs attention to meaningful input changes and avoids unnecessary repeated optimization.",
+      "when": "At the start of the working day or after a significant supply/demand exception.",
+      "steps": [
+        "Check the shared context, last execution and readiness. Distinguish current, stale, executing, failed and infeasible states.",
+        "Review actual unmet demand, lowest-service markets, near-binding shared labor/lane alerts and measured flexible-constraint violations.",
+        "Confirm changed demand, stock or resource availability with its business owner. Use Data Quality and import integration labels; a staged CSV batch is not a new operational solver dataset.",
+        "Create an isolated scenario for a justified change, enter it manually or review an AI proposal, and validate it.",
+        "Run explicitly only when new information or a new decision warrants it. Review service, cost and stock after completion.",
+        "Assign a responsible owner and next action for unresolved gaps, recording which evidence supports the recommendation."
+      ],
+      "example": "Illustrative routine: a confirmed opening-stock discrepancy affects the current weekly period. Test the reduced usable stock in an isolated scenario, assess the early service gap and coordinate a recovery action; do not describe the result as an hourly replenishment schedule.",
+      "interpretation": "A new alert is a review signal, not necessarily a diagnosed cause. An unchanged valid execution can be reused for discussion; repeatedly running identical inputs does not create additional business evidence.",
+      "decision": "Act on validated exceptions and communicate unresolved service exposure through the existing operational process.",
+      "mistakes": [
+        "Rerunning on every page visit.",
+        "Calling weekly buckets a daily production schedule.",
+        "Changing a baseline from an unverified message.",
+        "Treating every alert as an automatic order or shipment instruction."
+      ],
+      "related": [
+        {
+          "chapter": "results",
+          "section": "screens-and-charts",
+          "label": "Find exception evidence"
+        },
+        {
+          "chapter": "troubleshooting",
+          "section": "stale-results",
+          "label": "Handle stale results"
+        }
+      ]
+    },
+    {
+      "id": "weekly",
+      "title": "Weekly supply planning: balance demand, resources and inventory",
+      "what": "The weekly routine prepares a consistent source snapshot, assesses its supply feasibility and evaluates selected alternatives.",
+      "why": "A common baseline, horizon and strategy make the planning discussion reproducible and prevent different teams comparing incompatible assumptions.",
+      "when": "At the regular weekly planning refresh or S&OE supply-review meeting.",
+      "steps": [
+        "Refresh and validate supported demand, usable opening stock, plant labor/capacity, BOM/component supply, lanes and relevant supplier/line data.",
+        "Review which dataset is actually optimization-ready. Reference files or structurally staged uploads require their missing integration before they can become solver inputs.",
+        "Use Guided Planning for preparation or Planning Studio Manual Planning for scope, strategy and supported constraints; use AI assistance only with reviewed proposals.",
+        "Run a baseline and inspect demand-versus-supply, service by market, closing inventory, labor/lane capacity and modeled cost components.",
+        "Create a small number of clearly named alternatives or a saved Decision Workbench sequence, keeping like-for-like scope.",
+        "Agree a preferred recommendation, remaining operational checks and a handover record. Save configuration and preserve the measured execution identifiers."
+      ],
+      "example": "Illustrative agenda: baseline; promotion +20%; capacity derating; combined promotion and derating; recovery alternative. Compare all relevant alternatives over the same weekly horizon and product/market sets.",
+      "interpretation": "Quantity service and physical cost are calculated. Supplier receipt scheduling, batch-age policy, OTIF and food-safety operational approval are not established by this routine.",
+      "decision": "Select the scenario that meets the agreed requirements and make explicit which external owners must confirm execution feasibility.",
+      "mistakes": [
+        "Mixing input versions between teams.",
+        "Choosing a lower-cost scenario without checking shortage.",
+        "Confusing higher safety stock with an optimized uncertainty-based policy.",
+        "Assuming shared catalogue support means every dataset contains the necessary line/supplier inputs."
+      ],
+      "related": [
+        {
+          "chapter": "scenarios",
+          "section": "compare-scenarios",
+          "label": "Compare alternatives"
+        },
+        {
+          "chapter": "results",
+          "section": "costs",
+          "label": "Read costs correctly"
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Weekly review item",
+            "Available evidence",
+            "Required caution"
+          ],
+          "rows": [
+            [
+              "Demand and service",
+              "Weekly demand/fulfilled/shortage; market fill rate",
+              "Quantity service, not order-level OTIF"
+            ],
+            [
+              "Production and resources",
+              "Production; shared labor; optional line quantities",
+              "No detailed sequence or shift plan"
+            ],
+            [
+              "Inventory",
+              "Opening/closing stock and safety buffers",
+              "No exact weekly stock curve, expiry or valuation"
+            ],
+            [
+              "Purchasing",
+              "Supplier-source quantities/cost in compatible scenarios",
+              "No supplier order/receipt lead-time schedule"
+            ],
+            [
+              "Governance",
+              "Execution status, saved scenario/session, recorded events",
+              "Prototype approvals and mock publication are not operational integration"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "monthly",
+      "title": "Monthly S&OP: compare business choices with transparent scope",
+      "what": "A monthly S&OP routine aggregates the available weekly scenario evidence for a management decision. It does not change the solver's granularity to monthly.",
+      "why": "Executives need a concise explanation of demand/supply gaps, modeled financial trade-offs, key assumptions and limitations.",
+      "when": "Before the monthly demand/supply reconciliation or executive S&OP meeting.",
+      "steps": [
+        "Establish the agreed baseline and the weekly horizon represented in the review. State whether the underlying data is synthetic or business-validated.",
+        "Review aggregate demand, modeled fulfillment and resource feasibility. Identify which targets cannot be met under mandatory restrictions.",
+        "Compare selected alternatives over the same dimensions, reporting absolute cost/quantity variation and service percentage-point changes.",
+        "Prepare a management narrative from actual completed execution evidence. Use AI to explain supplied metrics, not to invent missing KPIs.",
+        "Include unresolved strategic and operational requirements: new facilities/routes, real supplier dates, valuation, waste, OTIF, food-safety and detailed schedules where relevant.",
+        "Export the required existing report artifact, check its inputs/version and record the management decision and follow-up owners separately from solver success."
+      ],
+      "example": "Illustrative executive message: 'Scenario B adds EUR 5,000 of modeled cost and improves quantity fill rate by 3 pp over this common horizon. Order-level delivery performance and supplier receipt timing require separate validation.' The numbers are illustrative, not a precomputed application result.",
+      "interpretation": "The application supports quantified scenario discussion. It does not certify enterprise financial completeness, establish every strategic decision variable or replace business approval.",
+      "decision": "Recommend an explicitly scoped alternative, with a clear cost/service trade-off and a list of decisions requiring external validation or investment analysis.",
+      "mistakes": [
+        "Summing incomparable scenarios.",
+        "Renaming modeled physical cost as a complete P&L.",
+        "Showing unavailable metrics as zero.",
+        "Presenting an AI-generated executive summary without checking its source evidence."
+      ],
+      "related": [
+        {
+          "chapter": "ai-assistant",
+          "section": "context-and-evidence",
+          "label": "Ask for evidence-based summaries"
+        },
+        {
+          "chapter": "results",
+          "section": "approval-boundary",
+          "label": "Keep approval separate"
+        }
+      ]
+    },
+    {
+      "id": "handover",
+      "title": "Save, hand over and resume a planning decision",
+      "what": "A useful handover links the business question, source assumptions, scenario, execution and chosen action rather than relying on a chat conversation alone.",
+      "why": "Different application records retain different evidence. Clear identifiers help the next planner reproduce the intended assessment.",
+      "when": "At shift handover, after a planning meeting or before leaving an incomplete investigation.",
+      "steps": [
+        "Save the relevant Guided Planning session, Planning Studio configuration or Decision Workbench sequence using its explicit save action.",
+        "Record the scenario and execution identifiers, horizon, strategy, selected constraint versions and timestamp.",
+        "State whether the result is current, historical, infeasible or awaiting a rerun; include the main cost/service/stock differences.",
+        "Document unresolved assumptions and who must validate supplier timing, customer commitments, quality/food safety or external execution.",
+        "Save or export a report while its source evidence is available, and confirm the artifact corresponds to the selected inputs.",
+        "When resuming, load the appropriate saved configuration/session/sequence, check the active context and validate before running changed assumptions."
+      ],
+      "example": "Handover template: 'Question: promotion exposure. Source: scenario [actual ID], weeks 1–4, Balanced. Execution: [actual ID/time], completed/current. Alternative: demand +20% for [actual scope]. Evidence: [measured deltas]. Recommendation: [conditional action]. Outstanding checks: [owner and date].'",
+      "interpretation": "Studio configuration snapshots include scope, strategy, capability references, constraint versions, validation state and a bounded UI audit. They are not a full conversation archive. Some legacy AI simulation evidence is retained only in process memory for a limited time.",
+      "decision": "Create a durable, concise decision note and make operational commitments through the organization's authorized approval process.",
+      "mistakes": [
+        "Saving a prompt and assuming it saved a scenario.",
+        "Losing track of which execution supports a report.",
+        "Expecting all conversation history to survive refresh or restart.",
+        "Treating PUBLISHED_MOCK as a live external-system handoff."
+      ],
+      "related": [
+        {
+          "chapter": "ai-assistant",
+          "section": "history",
+          "label": "History and retention"
+        },
+        {
+          "chapter": "scenarios",
+          "section": "scenario-baseline",
+          "label": "Preserve scenario assumptions"
+        }
+      ]
+    }
+  ]
+}

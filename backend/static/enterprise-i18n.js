@@ -1,5 +1,6 @@
 /* Central UI translations; canonical IDs and user content are never translated. */
 const rows=[
+['Help','Ayuda','Ajuda'],['Help Center','Centro de ayuda','Centre d’ajuda'],
 ['Executive Overview','Resumen ejecutivo','Resum executiu'],['Supply Chain Overview','Resumen de la cadena de suministro','Resum de la cadena de subministrament'],
 ['Control Tower','Torre de control','Torre de control'],['Planning Alerts','Alertas de planificación','Alertes de planificació'],['Supply Chain Network','Red de suministro','Xarxa de subministrament'],
 ['Planning Workspace','Espacio de planificación','Espai de planificació'],['Guided Planning','Planificación guiada','Planificació guiada'],['Planning Studio','Estudio de planificación','Estudi de planificació'],['Decision Configuration','Configuración de decisiones','Configuració de decisions'],

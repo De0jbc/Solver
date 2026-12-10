@@ -1,5 +1,7 @@
 # European Supply Chain Solver — VS Code project
 
+The integrated **Help Center** is available from the main Help navigation in both interfaces. It includes an 18-chapter English planner manual, local search, contextual guides, interactive exercises, downloadable PDF and isolated synthetic training scenarios. Reading Help does not require an AI provider. See [Help maintenance and coverage](docs/HELP_CENTER_MAINTENANCE.md) for content, rebuilding and verification instructions.
+
 Runnable **reduced-scope** prototype connected to the Solution Design v2.2.
 The application is a functional demonstration, **not** the complete advanced
 MILP/enterprise product described in that document.

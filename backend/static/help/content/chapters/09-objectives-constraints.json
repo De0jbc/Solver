@@ -1,0 +1,258 @@
+{
+  "id": "objectives-constraints",
+  "title": "Optimization objectives and constraints",
+  "summary": "Configure supported cost/service preferences and business rules while preserving mandatory physical limits.",
+  "level": "Intermediate",
+  "minutes": 18,
+  "sections": [
+    {
+      "id": "choose-a-policy",
+      "title": "Choose the supported optimization policy",
+      "what": "The current optimizer uses one weighted cost-and-shortage objective. The selectable policies are balanced, service_first and cost_first; they are not independent switches for every KPI.",
+      "why": "A lower shortage preference can make an expensive supply option less attractive, but no policy can create unavailable resources.",
+      "when": "Choose the policy before a comparable run and retain it with the result.",
+      "steps": [
+        "Use balanced as a transparent initial reference.",
+        "Use service_first to increase shortage-avoidance weight, or cost_first to reduce that relative weight.",
+        "Review physical cost separately from the objective including shortage and soft-rule penalties.",
+        "Treat objective-catalogue entries without an executable control as support information, not available optimization modes."
+      ],
+      "example": "The shortage multiplier is 1 for balanced, 10 for service_first and 0.25 for cost_first. Production, purchasing, freight and modeled stock costs remain part of the same objective.",
+      "interpretation": "Minimizing stock, improving utilization or reducing transport cost can be an outcome of the supported plan. There is no separate utilization-maximization, waste, margin, working-capital or Pareto optimizer.",
+      "decision": "Choose the service-versus-cost preference agreed for the scenario, and explain its effect on underserved demand.",
+      "mistakes": [
+        "Calling the objective including penalties a cash invoice.",
+        "Expecting independent multiple-objective priorities that have no implemented compiler.",
+        "Assuming service_first guarantees 100% fulfillment."
+      ],
+      "related": [
+        {
+          "chapter": "supply-planning",
+          "section": "trade-offs-and-exceptions",
+          "label": "Service/cost trade-offs"
+        },
+        {
+          "chapter": "master-data",
+          "section": "costs-quality-and-limits",
+          "label": "Cost definitions"
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Supported policy",
+            "Business use",
+            "Trade-off / practical check"
+          ],
+          "rows": [
+            [
+              "balanced",
+              "Reference assessment of modeled cost and unmet demand",
+              "Review fill rate, shortage and physical cost together."
+            ],
+            [
+              "service_first",
+              "Place greater objective weight on avoiding shortage",
+              "May accept more expensive feasible supply; physical limits remain."
+            ],
+            [
+              "cost_first",
+              "Reduce the relative weight on avoiding shortage",
+              "May supply less high-cost demand; review service deterioration explicitly."
+            ],
+            [
+              "Individual cost components",
+              "Production, procurement, freight and holding terms enter the objective when modeled",
+              "The catalogue documents their formulas; they are not separate arbitrary optimization engines."
+            ],
+            [
+              "Unavailable independent objectives",
+              "Waste/expiry, margin, working capital and Pareto selection",
+              "Do not present unavailable controls or inferred KPIs as executable."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mandatory-flexible-preferred",
+      "title": "Understand Mandatory, Flexible and Preferred",
+      "what": "Mandatory business rules must be respected. Flexible and Preferred targets can have measured violations and objective penalties, where mathematically supported.",
+      "why": "A planner needs to know whether a target is a true restriction or an accepted trade-off before interpreting success.",
+      "when": "Use flexible classifications only for business targets the organization is willing to miss.",
+      "steps": [
+        "Choose Mandatory for an actual restriction or input assumption.",
+        "Choose Flexible for a supported target with an agreed penalty; Preferred is lower priority.",
+        "Review advanced penalty values only with a clear business interpretation.",
+        "After solving, review actual violation quantity and penalty as well as overall KPIs."
+      ],
+      "example": "A flexible weekly stock target may be missed if its penalty is outweighed by other modeled costs. It cannot remove the original mandatory terminal safety-stock minimum.",
+      "interpretation": "Preferred uses one tenth of the supplied penalty. Demand, opening inventory and lead-time edits are hard input assumptions, not soft mathematical preferences. Original conservation and physical resource limits remain hard.",
+      "decision": "If a mandatory target is infeasible, escalate the assumptions or requirement; never automatically relax it to obtain a successful status.",
+      "mistakes": [
+        "Using a very large penalty as a substitute for a hard commitment.",
+        "Trying to soften conservation, nonnegativity or original physical limits.",
+        "Assuming an increase target creates capacity beyond the immutable baseline."
+      ],
+      "related": [
+        {
+          "chapter": "running-solver",
+          "section": "status-and-diagnostics",
+          "label": "Handling infeasibility"
+        },
+        {
+          "chapter": "inventory",
+          "section": "safety-and-coverage",
+          "label": "Stock targets and coverage"
+        }
+      ],
+      "quiz": {
+        "question": "Can a soft production target bypass the original plant or labor bound?",
+        "options": [
+          "Yes, if its penalty is high",
+          "No; original physical bounds remain mandatory",
+          "Only in AI mode"
+        ],
+        "answer": 1,
+        "explanation": "Softness applies to the configurable target. It does not relax the original mathematical or physical restrictions."
+      }
+    },
+    {
+      "id": "supported-rule-catalogue",
+      "title": "Configure the supported rule categories",
+      "what": "Manual and AI-reviewed constraints use the same validated categories, actual entity IDs, operators, units and selected weeks.",
+      "why": "A business-friendly label must still map to a supported mathematical rule. The wizard filters invalid choices.",
+      "when": "Use Constraint Builder to see the valid operations and classifications for the active scenario.",
+      "steps": [
+        "Choose the category and actual entities, using All only when that scope is intended.",
+        "Choose a valid operation and unit; review baseline/proposed values.",
+        "Select supported weeks and importance, then validate the summary and conflicts.",
+        "Add or activate the rule, save the scenario as needed and run optimization separately."
+      ],
+      "example": "A 20% production reduction from a baseline 100 becomes a ceiling of 80 per selected SKU/week. A second equivalent rule still uses the immutable baseline rather than reducing 80 again.",
+      "interpretation": "Global rules are combined with the owned scenario's rules. Input warehouse capacity, supplier MOQ and strict eligibility can be mathematically supported by a loaded model even when they are not configurable wizard categories.",
+      "decision": "Use a separate reviewed input scenario when the desired change has no supported business-rule operation; do not invent a menu capability.",
+      "mistakes": [
+        "Using reference-only IDs in the active selector.",
+        "Confusing percentage change with an exact number of units.",
+        "Assuming every solver input is editable through the constraint wizard."
+      ],
+      "related": [
+        {
+          "chapter": "master-data",
+          "section": "inventory-and-service",
+          "label": "Service and stock scopes"
+        },
+        {
+          "chapter": "data-validation",
+          "section": "protect-scenarios",
+          "label": "Keep assumptions isolated"
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Rule category",
+            "Supported business meaning / scope",
+            "Configuration and example"
+          ],
+          "rows": [
+            [
+              "Production capacity",
+              "Plant, selected SKUs and weeks; units or % change",
+              "Reduce 20%, close, or set a supported min/max/exact target; original physical ceilings remain."
+            ],
+            [
+              "Material availability",
+              "Plant component; shared across SKUs",
+              "Reduce component availability or set supported maximum/exact quantity; review all consuming products."
+            ],
+            [
+              "Opening inventory",
+              "DC/SKU, week 1 only; mandatory input assumption",
+              "Set an exact opening balance or supported change; it is not a mid-horizon receipt."
+            ],
+            [
+              "Safety stock",
+              "DC/SKU targets in selected weeks",
+              "Set supported min/max/exact or baseline-relative target; terminal original minimum remains."
+            ],
+            [
+              "Transportation capacity",
+              "Existing inbound/outbound lane, SKU/week",
+              "Reduce, close or set a supported bound; capacity is per SKU/week."
+            ],
+            [
+              "Transportation lead time",
+              "Existing inbound lane only; mandatory whole-week input",
+              "Set exact weeks; outbound dated order delivery is unavailable."
+            ],
+            [
+              "Demand",
+              "Market/SKU/week; mandatory input assumption",
+              "Increase 30%, reduce or set an exact demand quantity."
+            ],
+            [
+              "Sourcing",
+              "Existing inbound/outbound routes",
+              "Close/restrict an existing lane; no new supplier network or route is invented."
+            ],
+            [
+              "Service level",
+              "Selected market/SKU/weeks; minimum percent",
+              "Set minimum fill rate 98; choose hard or supported penalized target."
+            ],
+            [
+              "Production calendar",
+              "Plant weekly available labor hours, all SKUs",
+              "Close/reduce or set supported hours; no date/shift selection."
+            ],
+            [
+              "Other loaded physical restrictions",
+              "Strict plant-SKU eligibility; line option/batch limits; supplier/receipt/MOQ/raw balance; DC compatibility/storage; aggregate market fill targets",
+              "Defined by supported scenario inputs, not automatically by every catalogue label."
+            ],
+            [
+              "Disabled wizard categories",
+              "Warehouse capacity, production lead time, frozen horizon, budget, sustainability",
+              "The wizard does not expose these as configurable rules; some warehouse input capacity is supported only through integrated canonical data."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conflicts-and-governance",
+      "title": "Resolve conflicts and preserve rule ownership",
+      "what": "A conflict occurs when mandatory requirements for the same target cannot be met together, or when they exceed available physical resources.",
+      "why": "Rejecting a conflicting rule protects the meaning of the plan and the audit trail.",
+      "when": "Use validation before saving and investigate any infeasible execution after saving.",
+      "steps": [
+        "Read the affected entity, SKU, week and conflicting rule identifiers.",
+        "Compare the requested minimum, maximum or exact values against the same baseline.",
+        "Edit, deactivate or remove only configurable rules you are authorized to manage.",
+        "For a global mandatory rule, request the administrator's review rather than bypassing it in a personal scenario."
+      ],
+      "example": "A mandatory minimum of 120 and maximum of 100 on the same production target conflict. A single minimum of 120 can also be infeasible against the original physical maximum of 100.",
+      "interpretation": "Early validation detects supported target conflicts. The full solver may still find infeasibility from combined labor, material, timing or original stock requirements; diagnostics are not a complete minimal-cause explanation.",
+      "decision": "Agree the justified change with the business owner and rerun. Retain the failed result and the reason for the revision.",
+      "mistakes": [
+        "Deleting the wrong scenario's rule.",
+        "Assuming deactivating a business rule disables a mathematical invariant.",
+        "Treating a feasible model as evidence that unmodeled food-safety rules were checked."
+      ],
+      "related": [
+        {
+          "chapter": "data-validation",
+          "section": "fix-validation-errors",
+          "label": "Repair inputs versus conflicts"
+        },
+        {
+          "chapter": "running-solver",
+          "section": "status-and-diagnostics",
+          "label": "Review actual solver status"
+        }
+      ]
+    }
+  ]
+}

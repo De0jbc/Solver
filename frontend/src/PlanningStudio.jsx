@@ -178,7 +178,7 @@ export default function PlanningStudio({context,scenario,result,readiness,datase
  return <section className="planning-studio">
   <header className="ps-header">
    <div><span className="ps-eyebrow">Unified planning workspace</span><h1>Planning Studio</h1><p>AI-assisted and manual planning share the active context, constraint catalogue and solver.</p></div>
-   <a className="ps-help-link" href="/ui/planning-studio-help.html" target="_blank" rel="noreferrer">Planning Studio Help</a>
+   <a className="ps-help-link" href="#help?chapter=running-solver&section=standard-and-ai-run" onClick={event=>{event.preventDefault();onNavigate?.("help?chapter=running-solver&section=standard-and-ai-run");}}>Planning Studio Help</a>
   </header>
   <section className="ps-context" aria-label="Shared planning context">
    <div><small>Active dataset</small><strong>{activeDataset?.name||context?.dataset_id||'Not selected'}</strong></div>

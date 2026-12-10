@@ -1,0 +1,145 @@
+{
+  "id": "demand-planning",
+  "title": "Demand planning",
+  "summary": "Translate a reviewed demand assumption into a measured supply assessment without confusing forecasts, orders and service.",
+  "level": "Intermediate",
+  "minutes": 12,
+  "sections": [
+    {
+      "id": "demand-as-an-input",
+      "title": "Define the demand requirement",
+      "what": "The solver consumes weekly demand by market and SKU. It does not create a statistical forecast or reconcile actual sales and customer orders automatically.",
+      "why": "Every production, purchasing and shortage result depends on the requirement that the planner loads.",
+      "when": "Use this review before a promotion, forecast refresh or new market scenario.",
+      "steps": [
+        "Confirm whether the series represents forecast, firm demand or a reviewed combination.",
+        "Check market/SKU IDs, product units and the full weekly horizon.",
+        "Inspect peaks and zero weeks against the business calendar.",
+        "Save the unchanged demand scenario as the reference before editing."
+      ],
+      "example": "A future requirement of 1,000 cases is entered once. Historical sales of 900 cases may inform the forecast, but are not an additional 900 cases to supply.",
+      "interpretation": "A low fill rate can result from higher demand even when the network supplies more units. Forecast accuracy and actual-versus-forecast bias are not KPIs produced by this solver.",
+      "decision": "Agree the demand definition with the demand owner, then test supply feasibility.",
+      "mistakes": [
+        "Adding forecast and orders without a consumption rule.",
+        "Calling an assumed demand change a measured actual sale.",
+        "Using customer-level promises when the active model has markets only."
+      ],
+      "related": [
+        {
+          "chapter": "master-data",
+          "section": "demand-customers-and-orders",
+          "label": "Demand fields and unsupported order data"
+        },
+        {
+          "chapter": "data-validation",
+          "section": "prepare-clean-inputs",
+          "label": "Validate the demand input"
+        }
+      ]
+    },
+    {
+      "id": "promotion-change",
+      "title": "Test a 30% promotion for four weeks",
+      "what": "A promotional scenario changes a known SKU/market demand series during explicitly selected weeks.",
+      "why": "Isolating the promotion shows whether service can be maintained with current stock and resources before assuming extra supply.",
+      "when": "Use this experiment when commercial teams propose a campaign or a short-term forecast uplift.",
+      "steps": [
+        "Save an alternative scenario and retain the reference.",
+        "In Manual Constraint Builder choose Demand, the intended market and SKU, Increase by percentage, value 30 and weeks 1–4 (or the specific four campaign weeks). Demand input assumptions are Mandatory.",
+        "Review the original and proposed values, confirm the rule, then run the changed scenario.",
+        "Compare demand, fulfilled units, shortage, fill rate, production and physical cost; investigate the limiting resource."
+      ],
+      "example": "A baseline of 1,000 cases/week becomes 1,300 cases/week. Four equal weeks add 1,200 cases. The application calculates the percentage from the selected baseline snapshot rather than compounding edits.",
+      "interpretation": "The calculation is an input illustration. Only a completed run establishes the actual service and cost effect across the network.",
+      "decision": "Approve the promotion, reduce its scope or test a separately justified supply response based on the measured gap.",
+      "mistakes": [
+        "Applying +30% twice unintentionally.",
+        "Selecting all SKUs instead of the campaign SKU.",
+        "Assuming higher demand automatically creates production capacity."
+      ],
+      "related": [
+        {
+          "chapter": "objectives-constraints",
+          "section": "supported-rule-catalogue",
+          "label": "Demand rule support"
+        },
+        {
+          "chapter": "case-study",
+          "section": "alternative-run",
+          "label": "See a measured promotion example"
+        }
+      ],
+      "calculator": "demand",
+      "prompts": [
+        "Increase demand for TRAIN_SKU_01 in TRAIN_MARKET_1 by 30% during weeks 3 to 6. Return reviewable constraints and ask about missing information."
+      ]
+    },
+    {
+      "id": "priorities-and-service",
+      "title": "Separate priority from a service commitment",
+      "what": "Market priority changes the relative penalty for unmet demand. A minimum fill-rate rule adds an explicit service restriction or target.",
+      "why": "A priority weight of 2 does not mean 2%, and raising priority does not guarantee 98% service.",
+      "when": "Use priorities to explore allocation preferences and service targets when the business has a clear measurable requirement.",
+      "steps": [
+        "Review the current market priority and shortage policy.",
+        "Use the supported market-priority intervention in Decision Lab for a relative preference.",
+        "Use Service Level in Constraint Workbench for a selected minimum fill percentage, choosing Mandatory or a supported flexible classification.",
+        "Run and check both total service and service by market; identify who gains or loses supply."
+      ],
+      "example": "Giving Market A priority 2 and Market B priority 1 can favor A's shortage avoidance. A mandatory minimum fill rate of 98% is a different instruction that may be infeasible.",
+      "interpretation": "Flexible service targets may be missed with a calculated penalty. Mandatory targets must be met, or the plan is infeasible.",
+      "decision": "Obtain commercial agreement on the trade-off and review lower-priority markets before accepting an allocation.",
+      "mistakes": [
+        "Using a high penalty as a guarantee.",
+        "Interpreting aggregate fill rate as on-time order delivery.",
+        "Removing a hard service commitment just to obtain a successful status."
+      ],
+      "related": [
+        {
+          "chapter": "master-data",
+          "section": "inventory-and-service",
+          "label": "Target units and scope"
+        },
+        {
+          "chapter": "objectives-constraints",
+          "section": "mandatory-flexible-preferred",
+          "label": "Choose target importance"
+        }
+      ]
+    },
+    {
+      "id": "compare-demand-scenarios",
+      "title": "Interpret variability and scenario comparisons",
+      "what": "A scenario comparison measures the effects of specific demand and supply assumptions over a comparable scope.",
+      "why": "A cheaper alternative may fulfill less demand, while a more expensive alternative may serve more customers.",
+      "when": "Use comparisons after promotional, seasonal or forecast changes.",
+      "steps": [
+        "Check matching horizon, SKU and market sets before using a before/after comparison.",
+        "List every changed assumption, including demand, stock, priorities and capacity.",
+        "Read absolute unit changes and percentage-point service changes alongside physical cost.",
+        "Keep unsupported measures such as revenue, margin, forecast accuracy and OTIF explicitly unavailable."
+      ],
+      "example": "A change from 92% to 95% fill rate is +3 percentage points. It is not automatically a 3% revenue improvement.",
+      "interpretation": "Different demand volumes prevent a simple like-for-like cash-saving claim. Review cost per additional unit only as a transparent diagnostic, not as profit.",
+      "decision": "Prepare a short recommendation identifying the supply response required and the remaining unserved demand.",
+      "mistakes": [
+        "Comparing different markets without warning.",
+        "Averaging market fill rates without demand weighting.",
+        "Claiming cost savings while ignoring reduced fulfillment."
+      ],
+      "related": [
+        {
+          "chapter": "running-solver",
+          "section": "compare-and-handover",
+          "label": "Compare and hand over"
+        },
+        {
+          "chapter": "case-study",
+          "section": "decision-brief",
+          "label": "Read the training decision brief"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,698 @@
+{
+  "id": "faq",
+  "title": "Frequently Asked Questions",
+  "summary": "Sixty-five practical questions organized by planning topic and beginner, intermediate or advanced experience level.",
+  "level": "beginner",
+  "minutes": 25,
+  "sections": [
+    {
+      "id": "starting-questions",
+      "title": "Getting started and Planning Studio",
+      "what": "Practical answers about getting started and planning studio, organized by topic and experience level.",
+      "why": "Use a short factual answer before changing planning assumptions or interpreting a result.",
+      "when": "When this topic blocks your next planning step or you need to verify an application capability.",
+      "steps": [
+        "Locate the question in this topic.",
+        "Read its experience-level label and the full answer.",
+        "Follow the related detailed chapter when performing the action."
+      ],
+      "example": "Beginner questions cover everyday use; intermediate and advanced questions explain trade-offs, conditional support and governance.",
+      "interpretation": "Answers describe current implemented behavior, not a promise that every common supply-chain feature is modeled.",
+      "decision": "Use the supported workflow and make limitations explicit when escalating a missing capability.",
+      "mistakes": [
+        "Treating a short answer as permission to bypass validation.",
+        "Applying an answer from a different dataset or scenario without checking its scope."
+      ],
+      "related": [
+        {
+          "chapter": "results",
+          "section": "results-first",
+          "label": "Read the detailed guide"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "What is the difference between Guided Planning and Planning Studio?",
+          "answer": "Guided Planning provides an eight-step journey. Planning Studio combines AI-Assisted and Manual tabs around the same active dataset, scenario, strategy, constraints and existing execution pipeline. They are complementary views, not separate solvers.",
+          "level": "beginner"
+        },
+        {
+          "question": "Does opening a planning page run optimization?",
+          "answer": "No. Use an explicit Run Optimization, Validate & Run Solver or Evaluate Sequence action. Data loading and structural validation are not mathematical executions.",
+          "level": "beginner"
+        },
+        {
+          "question": "Do I need AI to plan manually?",
+          "answer": "No. Manual scope controls, supported strategies, deterministic constraint validation and mathematical optimization remain available when an AI provider is unavailable.",
+          "level": "beginner"
+        },
+        {
+          "question": "Does switching Studio's AI and Manual tabs create a new scenario?",
+          "answer": "No. Both tabs use the active shared context. Use Create scenario when you want a separate alternative and check the returned scenario identifier.",
+          "level": "beginner"
+        },
+        {
+          "question": "What does Save configuration preserve in Planning Studio?",
+          "answer": "It saves a versioned planning session containing the scenario/scope, strategy, capability references, constraint versions, validation state and bounded UI audit history. Saving does not execute, approve or publish a plan.",
+          "level": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "data-questions",
+      "title": "Data, imports and supported samples",
+      "what": "Practical answers about data, imports and supported samples, organized by topic and experience level.",
+      "why": "Use a short factual answer before changing planning assumptions or interpreting a result.",
+      "when": "When this topic blocks your next planning step or you need to verify an application capability.",
+      "steps": [
+        "Locate the question in this topic.",
+        "Read its experience-level label and the full answer.",
+        "Follow the related detailed chapter when performing the action."
+      ],
+      "example": "Beginner questions cover everyday use; intermediate and advanced questions explain trade-offs, conditional support and governance.",
+      "interpretation": "Answers describe current implemented behavior, not a promise that every common supply-chain feature is modeled.",
+      "decision": "Use the supported workflow and make limitations explicit when escalating a missing capability.",
+      "mistakes": [
+        "Treating a short answer as permission to bypass validation.",
+        "Applying an answer from a different dataset or scenario without checking its scope."
+      ],
+      "related": [
+        {
+          "chapter": "results",
+          "section": "results-first",
+          "label": "Read the detailed guide"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can I run any uploaded CSV immediately?",
+          "answer": "No. The generic CSV gateway validates interface structure and stages a batch. Read STAGED_ONLY and the integration notice. Select an actually optimization-ready solver sample or complete the required integration first.",
+          "level": "beginner"
+        },
+        {
+          "question": "What is the difference between reference and optimization-ready datasets?",
+          "answer": "A reference dataset is available for inspection/download/staging. Optimization-ready identifies a supported adapter/snapshot that the existing solver can use. The label does not mean business approval or complete food-safety validation.",
+          "level": "beginner"
+        },
+        {
+          "question": "Is the 1,000-SKU reference dataset automatically optimized?",
+          "answer": "No. Its presence as a sample/download does not establish a validated full-scale optimizer integration. The bounded master-data test adapter uses selected dimensions and is a different executable sample.",
+          "level": "intermediate"
+        },
+        {
+          "question": "Why does an ID from a CSV fail in a proposal?",
+          "answer": "The active solvable scenario may use different IDs from the reference file. Select identifiers from its actual master-data selectors; the application does not validate an entity by a similar name alone.",
+          "level": "beginner"
+        },
+        {
+          "question": "Are example costs and datasets real operational data?",
+          "answer": "Repository samples are synthetic. Replace or validate assumptions through the intended data/business process before using results for commercial or operational commitments.",
+          "level": "beginner"
+        }
+      ]
+    },
+    {
+      "id": "demand-questions",
+      "title": "Demand and customer service",
+      "what": "Practical answers about demand and customer service, organized by topic and experience level.",
+      "why": "Use a short factual answer before changing planning assumptions or interpreting a result.",
+      "when": "When this topic blocks your next planning step or you need to verify an application capability.",
+      "steps": [
+        "Locate the question in this topic.",
+        "Read its experience-level label and the full answer.",
+        "Follow the related detailed chapter when performing the action."
+      ],
+      "example": "Beginner questions cover everyday use; intermediate and advanced questions explain trade-offs, conditional support and governance.",
+      "interpretation": "Answers describe current implemented behavior, not a promise that every common supply-chain feature is modeled.",
+      "decision": "Use the supported workflow and make limitations explicit when escalating a missing capability.",
+      "mistakes": [
+        "Treating a short answer as permission to bypass validation.",
+        "Applying an answer from a different dataset or scenario without checking its scope."
+      ],
+      "related": [
+        {
+          "chapter": "results",
+          "section": "results-first",
+          "label": "Read the detailed guide"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Does demand mean customer orders?",
+          "answer": "The current core model uses market/SKU/week demand quantities. It does not provide complete individual customer-order, requested delivery-date or contractual order-allocation modeling.",
+          "level": "beginner"
+        },
+        {
+          "question": "How do I test a 20% demand increase?",
+          "answer": "Create an isolated scenario, select Demand with existing market/SKU scope, choose Increase by percentage, enter 20 and explicit weeks, review the proposal, then run and compare actual results.",
+          "level": "beginner"
+        },
+        {
+          "question": "Can fulfilled quantity increase while fill rate decreases?",
+          "answer": "Yes. If total demand grows faster than fulfilled quantity, the percentage served can fall even though more units are supplied. Read demand, fulfilled quantity and shortage together.",
+          "level": "intermediate"
+        },
+        {
+          "question": "Is fill rate the same as OTIF?",
+          "answer": "No. Fill rate is fulfilled quantity divided by demand quantity. Order-level on-time in-full needs requested and actual delivery information that this model does not calculate.",
+          "level": "beginner"
+        },
+        {
+          "question": "Does Service first guarantee 100% service?",
+          "answer": "No. It increases the shortage weighting in the existing objective. A supported hard minimum service rule is different and can make a scenario infeasible when capacity or timing cannot support it.",
+          "level": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "production-questions",
+      "title": "Production, lines and capacity",
+      "what": "Practical answers about production, lines and capacity, organized by topic and experience level.",
+      "why": "Use a short factual answer before changing planning assumptions or interpreting a result.",
+      "when": "When this topic blocks your next planning step or you need to verify an application capability.",
+      "steps": [
+        "Locate the question in this topic.",
+        "Read its experience-level label and the full answer.",
+        "Follow the related detailed chapter when performing the action."
+      ],
+      "example": "Beginner questions cover everyday use; intermediate and advanced questions explain trade-offs, conditional support and governance.",
+      "interpretation": "Answers describe current implemented behavior, not a promise that every common supply-chain feature is modeled.",
+      "decision": "Use the supported workflow and make limitations explicit when escalating a missing capability.",
+      "mistakes": [
+        "Treating a short answer as permission to bypass validation.",
+        "Applying an answer from a different dataset or scenario without checking its scope."
+      ],
+      "related": [
+        {
+          "chapter": "results",
+          "section": "results-first",
+          "label": "Read the detailed guide"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Does selecting fewer plants switch off the others?",
+          "answer": "No. Selected plants in the shared context/Studio scope are a display filter. Use an explicit supported capacity or sourcing restriction to change mathematical availability.",
+          "level": "beginner"
+        },
+        {
+          "question": "Can I close a plant for two weeks?",
+          "answer": "Yes, test a mandatory Production Capacity closure for the existing plant, all intended SKUs and selected weeks. This changes supported production bounds; it does not delete the facility or redesign the network.",
+          "level": "beginner"
+        },
+        {
+          "question": "Why can production be below nominal capacity?",
+          "answer": "Shared labor, BOM components, line/plant eligibility, supply, lanes, timing, opening stock and objective costs may determine the plan. Unused nominal capacity alone does not establish an error.",
+          "level": "intermediate"
+        },
+        {
+          "question": "Are line quantities a detailed production schedule?",
+          "answer": "No. Compatible scenarios can model line selection and one aggregate batch per line/SKU/week with bounds. Order sequencing, repeated detailed batches, changeovers and mandatory cleaning schedules are not implemented.",
+          "level": "advanced"
+        },
+        {
+          "question": "Why can the legacy production-utilization figure exceed 100%?",
+          "answer": "Its numerator aggregates production across SKUs, while the nominal capacity bound is per SKU. Use shared labor utilization for a shared plant resource and inspect the documented capacity basis before drawing conclusions.",
+          "level": "advanced"
+        }
+      ]
+    },
+    {
+      "id": "purchasing-questions",
+      "title": "Purchasing and supplier timing",
+      "what": "Practical answers about purchasing and supplier timing, organized by topic and experience level.",
+      "why": "Use a short factual answer before changing planning assumptions or interpreting a result.",
+      "when": "When this topic blocks your next planning step or you need to verify an application capability.",
+      "steps": [
+        "Locate the question in this topic.",
+        "Read its experience-level label and the full answer.",
+        "Follow the related detailed chapter when performing the action."
+      ],
+      "example": "Beginner questions cover everyday use; intermediate and advanced questions explain trade-offs, conditional support and governance.",
+      "interpretation": "Answers describe current implemented behavior, not a promise that every common supply-chain feature is modeled.",
+      "decision": "Use the supported workflow and make limitations explicit when escalating a missing capability.",
+      "mistakes": [
+        "Treating a short answer as permission to bypass validation.",
+        "Applying an answer from a different dataset or scenario without checking its scope."
+      ],
+      "related": [
+        {
+          "chapter": "results",
+          "section": "results-first",
+          "label": "Read the detailed guide"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "When are purchase quantities and procurement cost available?",
+          "answer": "They are meaningful when the selected scenario includes supplier-source purchasing variables and unit prices. A compact snapshot without those variables is not a full purchasing plan.",
+          "level": "beginner"
+        },
+        {
+          "question": "Are supplier minimum order quantities represented?",
+          "answer": "Supported supplier-enabled scenarios use purchase/source activation decisions and MOQ/capacity bounds. Their scope is the supplied model options, not a complete purchase-order lifecycle.",
+          "level": "intermediate"
+        },
+        {
+          "question": "Can the solver move supplier order dates when lead time increases?",
+          "answer": "No. Supplier order/receipt lead-time scheduling is not implemented. You may test an explicitly labeled availability assumption, but it is not a supplier-date optimization.",
+          "level": "intermediate"
+        },
+        {
+          "question": "Can inbound transportation lead time stand in for supplier lead time?",
+          "answer": "No. That supported field shifts existing plant-to-DC shipment arrivals. Changing it would model a different business process and must not be presented as supplier delivery timing.",
+          "level": "beginner"
+        },
+        {
+          "question": "Does an available supplier source prove the material will arrive on time?",
+          "answer": "No. The modeled capacity/price/MOQ representation is not operational delivery confirmation. Purchasing must validate the actual supplier commitment and calendar.",
+          "level": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "inventory-questions",
+      "title": "Inventory, buffers and valuation",
+      "what": "Practical answers about inventory, buffers and valuation, organized by topic and experience level.",
+      "why": "Use a short factual answer before changing planning assumptions or interpreting a result.",
+      "when": "When this topic blocks your next planning step or you need to verify an application capability.",
+      "steps": [
+        "Locate the question in this topic.",
+        "Read its experience-level label and the full answer.",
+        "Follow the related detailed chapter when performing the action."
+      ],
+      "example": "Beginner questions cover everyday use; intermediate and advanced questions explain trade-offs, conditional support and governance.",
+      "interpretation": "Answers describe current implemented behavior, not a promise that every common supply-chain feature is modeled.",
+      "decision": "Use the supported workflow and make limitations explicit when escalating a missing capability.",
+      "mistakes": [
+        "Treating a short answer as permission to bypass validation.",
+        "Applying an answer from a different dataset or scenario without checking its scope."
+      ],
+      "related": [
+        {
+          "chapter": "results",
+          "section": "results-first",
+          "label": "Read the detailed guide"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Where can I change opening finished-goods stock?",
+          "answer": "Use Inventory in the constraint builder or Opening inventory in Decision Workbench for an existing DC/SKU. The workbench opening-inventory assumption applies at week 1.",
+          "level": "beginner"
+        },
+        {
+          "question": "Is safety stock automatically optimized?",
+          "answer": "No. The application enforces or tests configured targets. It does not derive a statistical optimal safety-stock policy from forecast uncertainty and service distributions.",
+          "level": "intermediate"
+        },
+        {
+          "question": "Why is the original safety stock described as terminal?",
+          "answer": "The source scenario's safety-stock minimum applies at the horizon end. Additional workbench safety-stock targets can apply in explicitly selected weeks without removing that original minimum.",
+          "level": "intermediate"
+        },
+        {
+          "question": "Can I calculate coverage from stock and weekly demand?",
+          "answer": "You can make a clearly labeled business calculation using matching units, such as stock divided by average weekly demand. Inventory coverage is not a native optimized constraint or a precise dated stockout forecast.",
+          "level": "beginner"
+        },
+        {
+          "question": "Why is inventory value unavailable when holding cost exists?",
+          "answer": "Holding cost charges modeled stock over time. Inventory value requires a separate valuation basis and is not calculated by renaming that carrying-cost output.",
+          "level": "beginner"
+        }
+      ]
+    },
+    {
+      "id": "constraints-questions",
+      "title": "Constraint classes, baseline arithmetic and governance",
+      "what": "Practical answers about constraint classes, baseline arithmetic and governance, organized by topic and experience level.",
+      "why": "Use a short factual answer before changing planning assumptions or interpreting a result.",
+      "when": "When this topic blocks your next planning step or you need to verify an application capability.",
+      "steps": [
+        "Locate the question in this topic.",
+        "Read its experience-level label and the full answer.",
+        "Follow the related detailed chapter when performing the action."
+      ],
+      "example": "Beginner questions cover everyday use; intermediate and advanced questions explain trade-offs, conditional support and governance.",
+      "interpretation": "Answers describe current implemented behavior, not a promise that every common supply-chain feature is modeled.",
+      "decision": "Use the supported workflow and make limitations explicit when escalating a missing capability.",
+      "mistakes": [
+        "Treating a short answer as permission to bypass validation.",
+        "Applying an answer from a different dataset or scenario without checking its scope."
+      ],
+      "related": [
+        {
+          "chapter": "results",
+          "section": "results-first",
+          "label": "Read the detailed guide"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "What is a hard constraint?",
+          "answer": "A supported mandatory row or bound that a feasible solution must respect. Original physical/conservation invariants stay mandatory; a failed configuration is not automatically relaxed to create a successful plan.",
+          "level": "beginner"
+        },
+        {
+          "question": "How do flexible and preferred constraints differ?",
+          "answer": "Both use supported penalized slack. Flexible uses the supplied penalty; preferred uses one tenth of it. They are weighted business targets, not guarantees that violations will never occur.",
+          "level": "intermediate"
+        },
+        {
+          "question": "Do repeated percentage runs compound the change?",
+          "answer": "No. The workbench recalculates against the selected immutable scenario baseline each time. A 30% reduction of 10,000 stays 7,000 across repeated runs.",
+          "level": "intermediate"
+        },
+        {
+          "question": "Can a capacity increase rule exceed original physical limits?",
+          "answer": "No. A configurable target can loosen its own business restriction but cannot create extra original physical capacity. An exact/minimum target beyond a hard bound can be infeasible.",
+          "level": "intermediate"
+        },
+        {
+          "question": "Can any user override a mandatory global rule?",
+          "answer": "No. Mandatory global overrides require administrator authorization. Ordinary users may add tighter local restrictions; they cannot suppress a hard global requirement by editing a local rule.",
+          "level": "advanced"
+        }
+      ]
+    },
+    {
+      "id": "scenario-questions",
+      "title": "Scenarios and sequence evaluation",
+      "what": "Practical answers about scenarios and sequence evaluation, organized by topic and experience level.",
+      "why": "Use a short factual answer before changing planning assumptions or interpreting a result.",
+      "when": "When this topic blocks your next planning step or you need to verify an application capability.",
+      "steps": [
+        "Locate the question in this topic.",
+        "Read its experience-level label and the full answer.",
+        "Follow the related detailed chapter when performing the action."
+      ],
+      "example": "Beginner questions cover everyday use; intermediate and advanced questions explain trade-offs, conditional support and governance.",
+      "interpretation": "Answers describe current implemented behavior, not a promise that every common supply-chain feature is modeled.",
+      "decision": "Use the supported workflow and make limitations explicit when escalating a missing capability.",
+      "mistakes": [
+        "Treating a short answer as permission to bypass validation.",
+        "Applying an answer from a different dataset or scenario without checking its scope."
+      ],
+      "related": [
+        {
+          "chapter": "results",
+          "section": "results-first",
+          "label": "Read the detailed guide"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "How do I avoid overwriting the baseline?",
+          "answer": "Create an isolated named scenario before the change, retain the original executed baseline and verify the active scenario identifier. Saved source snapshots support reproducible percentage calculations.",
+          "level": "beginner"
+        },
+        {
+          "question": "How many Decision Workbench interventions can I evaluate?",
+          "answer": "At most eight supported interventions per sequence. Disabled interventions remain in a saved sequence but are excluded from the evaluated list.",
+          "level": "beginner"
+        },
+        {
+          "question": "Does the order of interventions matter?",
+          "answer": "It can. Decision Workbench modifies the current hypothetical snapshot step by step, so later multipliers or overrides may operate on earlier changes. This differs from independent alternatives sharing one baseline.",
+          "level": "intermediate"
+        },
+        {
+          "question": "What do incremental and cumulative impact mean?",
+          "answer": "Incremental impact compares a step with the preceding evaluated result. Cumulative impact compares it with the original baseline. Keep their denominators and scope clear.",
+          "level": "beginner"
+        },
+        {
+          "question": "When are scenarios directly comparable?",
+          "answer": "The existing comparison workflow requires matching planning horizon, SKU set and market set. Check the warning, units, assumptions and solver status before reporting deltas.",
+          "level": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "execution-questions",
+      "title": "Execution states and financial interpretation",
+      "what": "Practical answers about execution states and financial interpretation, organized by topic and experience level.",
+      "why": "Use a short factual answer before changing planning assumptions or interpreting a result.",
+      "when": "When this topic blocks your next planning step or you need to verify an application capability.",
+      "steps": [
+        "Locate the question in this topic.",
+        "Read its experience-level label and the full answer.",
+        "Follow the related detailed chapter when performing the action."
+      ],
+      "example": "Beginner questions cover everyday use; intermediate and advanced questions explain trade-offs, conditional support and governance.",
+      "interpretation": "Answers describe current implemented behavior, not a promise that every common supply-chain feature is modeled.",
+      "decision": "Use the supported workflow and make limitations explicit when escalating a missing capability.",
+      "mistakes": [
+        "Treating a short answer as permission to bypass validation.",
+        "Applying an answer from a different dataset or scenario without checking its scope."
+      ],
+      "related": [
+        {
+          "chapter": "results",
+          "section": "results-first",
+          "label": "Read the detailed guide"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Does Validate guarantee a feasible plan?",
+          "answer": "No. Structural validation and direct conflict checks can pass while interacting resource, timing or hard service rules make the full model infeasible. The mathematical run establishes feasibility.",
+          "level": "beginner"
+        },
+        {
+          "question": "What should I do with an infeasible result?",
+          "answer": "Treat it as no feasible plan. Read the actual message, review recent changes and mandatory interactions, then rerun an authorized correction. Do not fill missing KPIs with zeros.",
+          "level": "beginner"
+        },
+        {
+          "question": "Can I navigate or refresh while an asynchronous run is executing?",
+          "answer": "The current shared execution pipeline records owned runs and polls their actual status, allowing result recovery after refresh when available. Do not assume refresh cancels the calculation.",
+          "level": "intermediate"
+        },
+        {
+          "question": "Is objective-with-penalties a cash-cost total?",
+          "answer": "No. It also contains shortage and supported soft-rule penalty weights. Use physical cost and its supported components for modeled cash-cost discussion, with completeness limitations disclosed.",
+          "level": "intermediate"
+        },
+        {
+          "question": "Why is a service change reported in percentage points?",
+          "answer": "An absolute change from 94% to 97% is 3 percentage points. A relative percentage change uses the baseline as a denominator and is a different number.",
+          "level": "beginner"
+        }
+      ]
+    },
+    {
+      "id": "ai-questions",
+      "title": "AI, voice and provider behavior",
+      "what": "Practical answers about ai, voice and provider behavior, organized by topic and experience level.",
+      "why": "Use a short factual answer before changing planning assumptions or interpreting a result.",
+      "when": "When this topic blocks your next planning step or you need to verify an application capability.",
+      "steps": [
+        "Locate the question in this topic.",
+        "Read its experience-level label and the full answer.",
+        "Follow the related detailed chapter when performing the action."
+      ],
+      "example": "Beginner questions cover everyday use; intermediate and advanced questions explain trade-offs, conditional support and governance.",
+      "interpretation": "Answers describe current implemented behavior, not a promise that every common supply-chain feature is modeled.",
+      "decision": "Use the supported workflow and make limitations explicit when escalating a missing capability.",
+      "mistakes": [
+        "Treating a short answer as permission to bypass validation.",
+        "Applying an answer from a different dataset or scenario without checking its scope."
+      ],
+      "related": [
+        {
+          "chapter": "ai-assistant",
+          "section": "studio-tools",
+          "label": "Read the detailed guide"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Does AI calculate the optimized supply plan?",
+          "answer": "No. The deterministic mathematical engine calculates quantities and feasibility. AI can draft supported changes or explain supplied measured evidence; those are not independent solver results.",
+          "level": "beginner"
+        },
+        {
+          "question": "Can the AI apply proposed constraints automatically?",
+          "answer": "The proposal workflow requires explicit review/confirmation before rules are added. You must still validate/run their combined scenario and review actual outcomes.",
+          "level": "beginner"
+        },
+        {
+          "question": "Can I plan if Ollama or OpenAI is unavailable?",
+          "answer": "Yes. Manual Planning, the builder and the solver remain usable. Some legacy AI paths may show a labeled deterministic fallback; read the actual provider/mode instead of assuming a live model answered.",
+          "level": "beginner"
+        },
+        {
+          "question": "Can I run optimization by voice?",
+          "answer": "Where the browser supports recognition and microphone access, an exact supported run command can start the active configuration through the shared pipeline. Other spoken instructions remain a transcript for review; they do not directly apply changes.",
+          "level": "intermediate"
+        },
+        {
+          "question": "Is all Copilot history permanently stored?",
+          "answer": "No. Drawer conversation continuity is in memory and up to the latest 12 text messages are supplied with requests. Prompt versions, saved sessions and execution audit are separate records, not a universal chat/audio archive.",
+          "level": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "prompt-questions",
+      "title": "Prompt templates, playground and imports",
+      "what": "Practical answers about prompt templates, playground and imports, organized by topic and experience level.",
+      "why": "Use a short factual answer before changing planning assumptions or interpreting a result.",
+      "when": "When this topic blocks your next planning step or you need to verify an application capability.",
+      "steps": [
+        "Locate the question in this topic.",
+        "Read its experience-level label and the full answer.",
+        "Follow the related detailed chapter when performing the action."
+      ],
+      "example": "Beginner questions cover everyday use; intermediate and advanced questions explain trade-offs, conditional support and governance.",
+      "interpretation": "Answers describe current implemented behavior, not a promise that every common supply-chain feature is modeled.",
+      "decision": "Use the supported workflow and make limitations explicit when escalating a missing capability.",
+      "mistakes": [
+        "Treating a short answer as permission to bypass validation.",
+        "Applying an answer from a different dataset or scenario without checking its scope."
+      ],
+      "related": [
+        {
+          "chapter": "ai-assistant",
+          "section": "studio-tools",
+          "label": "Read the detailed guide"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "What are double-curly-bracket parameters?",
+          "answer": "Markers such as {{plant}} or {{percentage}} define reusable inputs. The editor detects them, and configured parameter types/defaults/ranges create a dynamic form before resolution.",
+          "level": "beginner"
+        },
+        {
+          "question": "Does testing a prompt change my planning data?",
+          "answer": "Playground testing does not automatically modify master data, constraints or approved plans. Explicitly transfer supported proposals to the workbench, then review and confirm them.",
+          "level": "beginner"
+        },
+        {
+          "question": "Can I publish an untested prompt?",
+          "answer": "The lifecycle provides draft, test and publication actions. Test first as a planning practice, but publication is catalogue availability—not proof of mathematical feasibility or business approval.",
+          "level": "intermediate"
+        },
+        {
+          "question": "Can an unsupported seed prompt run its missing solver capability?",
+          "answer": "No. Support labels and validation prevent presenting an unimplemented capability as executable. A training prompt mentioning warehouse closure, expiry or another unavailable feature does not create that model.",
+          "level": "intermediate"
+        },
+        {
+          "question": "Does importing prompts replace ownership with CSV owner values?",
+          "answer": "Imports are validated and confirmed as private drafts under the importing user's ownership. Duplicate identifiers and invalid parameters are checked; authorized exports exclude other users' unavailable private prompts.",
+          "level": "advanced"
+        }
+      ]
+    },
+    {
+      "id": "sharing-questions",
+      "title": "Access, versions and approval",
+      "what": "Practical answers about access, versions and approval, organized by topic and experience level.",
+      "why": "Use a short factual answer before changing planning assumptions or interpreting a result.",
+      "when": "When this topic blocks your next planning step or you need to verify an application capability.",
+      "steps": [
+        "Locate the question in this topic.",
+        "Read its experience-level label and the full answer.",
+        "Follow the related detailed chapter when performing the action."
+      ],
+      "example": "Beginner questions cover everyday use; intermediate and advanced questions explain trade-offs, conditional support and governance.",
+      "interpretation": "Answers describe current implemented behavior, not a promise that every common supply-chain feature is modeled.",
+      "decision": "Use the supported workflow and make limitations explicit when escalating a missing capability.",
+      "mistakes": [
+        "Treating a short answer as permission to bypass validation.",
+        "Applying an answer from a different dataset or scenario without checking its scope."
+      ],
+      "related": [
+        {
+          "chapter": "results",
+          "section": "results-first",
+          "label": "Read the detailed guide"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Does Public mean visible on the Internet?",
+          "answer": "For the prompt catalogue it means available to authenticated application users. It is not anonymous Internet publication.",
+          "level": "beginner"
+        },
+        {
+          "question": "What do VIEW, EXECUTE and EDIT allow?",
+          "answer": "They are progressively broader prompt permissions: reading, executing and editing supported content. Ownership/admin controls still govern lifecycle and sharing; use the least access the collaborator needs.",
+          "level": "intermediate"
+        },
+        {
+          "question": "Why does saving report a version conflict?",
+          "answer": "The server is protecting a newer record from being overwritten by an older edit. Reload, compare the current content and deliberately reconcile your intended change.",
+          "level": "intermediate"
+        },
+        {
+          "question": "Is a completed optimization already an approved plan?",
+          "answer": "No. Feasible mathematical output is a recommendation or draft until reviewed through the appropriate business process. Current approval roles/publication remain prototype features.",
+          "level": "beginner"
+        },
+        {
+          "question": "Does PUBLISHED_MOCK send a plan to ERP, MES or WMS?",
+          "answer": "No. It is a controlled mock status, not proof of a live external-system integration. Operational actions require the organization's authorized systems and permissions.",
+          "level": "beginner"
+        }
+      ]
+    },
+    {
+      "id": "model-limits",
+      "title": "Model scope and unsupported business requirements",
+      "what": "Practical answers about model scope and unsupported business requirements, organized by topic and experience level.",
+      "why": "Use a short factual answer before changing planning assumptions or interpreting a result.",
+      "when": "When this topic blocks your next planning step or you need to verify an application capability.",
+      "steps": [
+        "Locate the question in this topic.",
+        "Read its experience-level label and the full answer.",
+        "Follow the related detailed chapter when performing the action."
+      ],
+      "example": "Beginner questions cover everyday use; intermediate and advanced questions explain trade-offs, conditional support and governance.",
+      "interpretation": "Answers describe current implemented behavior, not a promise that every common supply-chain feature is modeled.",
+      "decision": "Use the supported workflow and make limitations explicit when escalating a missing capability.",
+      "mistakes": [
+        "Treating a short answer as permission to bypass validation.",
+        "Applying an answer from a different dataset or scenario without checking its scope."
+      ],
+      "related": [
+        {
+          "chapter": "results",
+          "section": "results-first",
+          "label": "Read the detailed guide"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can I add a new individual customer and calculate its OTIF?",
+          "answer": "Not as a native customer-order model. You can label an aggregate demand approximation in an existing market, but individual customer calendars, delivery promises and OTIF remain outside the current calculation.",
+          "level": "intermediate"
+        },
+        {
+          "question": "Is there a one-click distribution-centre closure?",
+          "answer": "No. A temporary access disruption can be approximated by explicitly closing every affected existing inbound/outbound lane. State that this is a route-access approximation, not complete facility-loss modeling.",
+          "level": "advanced"
+        },
+        {
+          "question": "Are warehouse capacity and packaging capacity the same support case?",
+          "answer": "No. Compatible master-data scenarios can contain aggregate DC storage-volume constraints. The builder does not expose a generic warehouse-capacity editing category, and separate packaging resource capacity is not implemented.",
+          "level": "advanced"
+        },
+        {
+          "question": "Are food safety, expiry and traceability guaranteed by a feasible result?",
+          "answer": "No. Allergen sequencing/cleaning, organic certification, batch expiry/FEFO and lot genealogy are not operationally implemented. Their readiness and business validation remain separate.",
+          "level": "beginner"
+        },
+        {
+          "question": "Can I choose FIXED, BOUNDED or DISABLED decision modes from the catalogue?",
+          "answer": "They are catalogued but have no general decision-configuration compiler. Supported native optimization and retaining baseline inputs do not mean those missing mode controls have been implemented.",
+          "level": "advanced"
+        }
+      ]
+    }
+  ]
+}

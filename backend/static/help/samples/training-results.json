@@ -1,0 +1,5806 @@
+{
+  "case_version": "1.0",
+  "measured_at": "2026-12-10T10:20:59.978674+00:00",
+  "method": "Actual optimize() calls, balanced policy, same eight weeks/entities; no AI estimates.",
+  "counts": {
+    "plants": 3,
+    "distribution_centers": 5,
+    "skus": 20,
+    "weeks": 8,
+    "production_lines": 6,
+    "suppliers": 3
+  },
+  "baseline": {
+    "status": "optimal",
+    "solver_engine": "scipy_highs_milp",
+    "policy": "balanced",
+    "demand": 21580.0,
+    "fulfilled": 20050.0,
+    "shortage": 1530.0,
+    "fill_rate": 92.91,
+    "physical_cost_eur": 72493.14,
+    "production_cost_eur": 39182.5,
+    "procurement_cost_eur": 16761.0,
+    "freight_cost_eur": 16296.14,
+    "inventory_holding_cost_eur": 253.5,
+    "raw_material_holding_cost_eur": 0.0,
+    "constraint_penalty_cost": 0,
+    "objective_with_penalties": 415573.14,
+    "weekly_summary": [
+      {
+        "week": 1,
+        "demand": 2210.0,
+        "fulfilled": 2210.0,
+        "shortage": 0.0,
+        "production": 2400.0
+      },
+      {
+        "week": 2,
+        "demand": 2470.0,
+        "fulfilled": 2470.0,
+        "shortage": 0.0,
+        "production": 2400.0
+      },
+      {
+        "week": 3,
+        "demand": 2730.0,
+        "fulfilled": 2730.0,
+        "shortage": 0.0,
+        "production": 2400.0
+      },
+      {
+        "week": 4,
+        "demand": 3120.0,
+        "fulfilled": 3120.0,
+        "shortage": 0.0,
+        "production": 2400.0
+      },
+      {
+        "week": 5,
+        "demand": 3250.0,
+        "fulfilled": 2820.0,
+        "shortage": 430.0,
+        "production": 2400.0
+      },
+      {
+        "week": 6,
+        "demand": 2860.0,
+        "fulfilled": 2400.0,
+        "shortage": 460.0,
+        "production": 2400.0
+      },
+      {
+        "week": 7,
+        "demand": 2600.0,
+        "fulfilled": 2400.0,
+        "shortage": 200.0,
+        "production": 2400.0
+      },
+      {
+        "week": 8,
+        "demand": 2340.0,
+        "fulfilled": 1900.0,
+        "shortage": 440.0,
+        "production": 1750.0
+      }
+    ],
+    "labor_utilization": {
+      "TRAIN_PLANT_A": {
+        "used_hours": 7200.0,
+        "available_hours": 7200.0,
+        "utilization_percent": 100.0
+      },
+      "TRAIN_PLANT_B": {
+        "used_hours": 6800.0,
+        "available_hours": 6800.0,
+        "utilization_percent": 100.0
+      },
+      "TRAIN_PLANT_C": {
+        "used_hours": 4550.0,
+        "available_hours": 5200.0,
+        "utilization_percent": 87.5
+      }
+    },
+    "inventory_by_dc": {
+      "TRAIN_DC_1": {
+        "opening": 400.0,
+        "shipped": 3984.0,
+        "closing": 100.0,
+        "safety_target": 100.0,
+        "buffer": 0.0
+      },
+      "TRAIN_DC_2": {
+        "opening": 400.0,
+        "shipped": 3964.6,
+        "closing": 100.0,
+        "safety_target": 100.0,
+        "buffer": 0.0
+      },
+      "TRAIN_DC_3": {
+        "opening": 400.0,
+        "shipped": 3884.4,
+        "closing": 100.0,
+        "safety_target": 100.0,
+        "buffer": 0.0
+      },
+      "TRAIN_DC_4": {
+        "opening": 400.0,
+        "shipped": 4033.8,
+        "closing": 100.0,
+        "safety_target": 100.0,
+        "buffer": 0.0
+      },
+      "TRAIN_DC_5": {
+        "opening": 400.0,
+        "shipped": 4183.2,
+        "closing": 100.0,
+        "safety_target": 100.0,
+        "buffer": 0.0
+      }
+    },
+    "production_by_line": [
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_01",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 1,
+        "quantity": 33.3
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_01",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 2,
+        "quantity": 22.8
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_01",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 3,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_01",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 4,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_01",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 5,
+        "quantity": 52.5
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_01",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 7,
+        "quantity": 41.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_01",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 8,
+        "quantity": 97.4
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_02",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 3,
+        "quantity": 78.75
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_02",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 6,
+        "quantity": 25.3
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_02",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 7,
+        "quantity": 73.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_02",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 8,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_03",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 1,
+        "quantity": 5.05
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_03",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 5,
+        "quantity": 66.25
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_03",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 7,
+        "quantity": 75.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_03",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 8,
+        "quantity": 16.8
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_04",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 1,
+        "quantity": 44.45
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_04",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 2,
+        "quantity": 55.1
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_04",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 3,
+        "quantity": 92.25
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_04",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 4,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_04",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 5,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_04",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 6,
+        "quantity": 54.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_04",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 7,
+        "quantity": 2.3
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_04",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 8,
+        "quantity": 5.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_05",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 1,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_05",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 2,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_05",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 3,
+        "quantity": 73.6
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_05",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 4,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_05",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 5,
+        "quantity": 37.5
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_05",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 6,
+        "quantity": 29.8
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_05",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 7,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_05",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 8,
+        "quantity": 74.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_06",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 1,
+        "quantity": 18.2
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_06",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 3,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_06",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 6,
+        "quantity": 96.8
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_06",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 7,
+        "quantity": 10.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_06",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 8,
+        "quantity": 77.6
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_07",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 1,
+        "quantity": 90.95
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_07",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 3,
+        "quantity": 26.25
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_07",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 7,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_07",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 8,
+        "quantity": 55.5
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_08",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 1,
+        "quantity": 0.4
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_08",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 2,
+        "quantity": 25.65
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_08",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 3,
+        "quantity": 55.65
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_08",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 4,
+        "quantity": 28.8
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_08",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 5,
+        "quantity": 62.5
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_08",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 6,
+        "quantity": 20.1
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_08",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 7,
+        "quantity": 50.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_08",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 8,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_09",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 1,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_09",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 2,
+        "quantity": 35.2
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_09",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 5,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_09",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 6,
+        "quantity": 91.3
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_09",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 7,
+        "quantity": 58.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_09",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 8,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_10",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 1,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_10",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 2,
+        "quantity": 79.95
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_10",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 4,
+        "quantity": 50.35
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_10",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 5,
+        "quantity": 6.55
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_10",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 6,
+        "quantity": 30.9
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_10",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 7,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_11",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 1,
+        "quantity": 0.4
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_11",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 2,
+        "quantity": 17.8
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_11",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 4,
+        "quantity": 12.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_11",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 5,
+        "quantity": 55.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_11",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 6,
+        "quantity": 46.2
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_11",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 7,
+        "quantity": 21.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_11",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 8,
+        "quantity": 71.6
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_12",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 1,
+        "quantity": 0.4
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_12",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 2,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_12",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 4,
+        "quantity": 8.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_12",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 5,
+        "quantity": 30.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_12",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 6,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_12",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 8,
+        "quantity": 2.7
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_13",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 1,
+        "quantity": 88.7
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_13",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 3,
+        "quantity": 48.3
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_13",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 4,
+        "quantity": 82.9
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_13",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 5,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_13",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 6,
+        "quantity": 55.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_13",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 7,
+        "quantity": 98.7
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_13",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 8,
+        "quantity": 89.3
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_14",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 1,
+        "quantity": 81.3
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_14",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 2,
+        "quantity": 58.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_14",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 5,
+        "quantity": 66.25
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_14",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 6,
+        "quantity": 61.6
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_15",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 1,
+        "quantity": 71.1
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_15",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 2,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_15",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 4,
+        "quantity": 95.9
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_15",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 5,
+        "quantity": 51.25
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_15",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 6,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_15",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 7,
+        "quantity": 50.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_15",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 8,
+        "quantity": 30.2
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_16",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 1,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_16",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 2,
+        "quantity": 61.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_16",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 4,
+        "quantity": 4.4
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_16",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 5,
+        "quantity": 79.7
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_16",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 7,
+        "quantity": 89.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_17",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 1,
+        "quantity": 42.7
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_17",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 3,
+        "quantity": 25.2
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_17",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 4,
+        "quantity": 87.65
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_17",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 5,
+        "quantity": 57.5
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_17",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 6,
+        "quantity": 27.5
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_18",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 1,
+        "quantity": 7.85
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_18",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 2,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_18",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 3,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_18",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 4,
+        "quantity": 30.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_18",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 6,
+        "quantity": 12.2
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_18",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 7,
+        "quantity": 3.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_19",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 1,
+        "quantity": 15.2
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_19",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 2,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_19",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 3,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_19",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 4,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_19",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 5,
+        "quantity": 35.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_19",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 6,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_19",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 7,
+        "quantity": 29.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_19",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 8,
+        "quantity": 19.9
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_20",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 2,
+        "quantity": 44.5
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_20",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 3,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_20",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 4,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_20",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 6,
+        "quantity": 49.3
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_20",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 8,
+        "quantity": 60.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_01",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 1,
+        "quantity": 57.4
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_01",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 4,
+        "quantity": 62.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_01",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 5,
+        "quantity": 28.75
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_01",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 6,
+        "quantity": 96.8
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_01",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 7,
+        "quantity": 47.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_01",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 8,
+        "quantity": 26.6
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_02",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 1,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_02",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 4,
+        "quantity": 86.4
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_02",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 5,
+        "quantity": 50.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_02",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 6,
+        "quantity": 79.2
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_02",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 7,
+        "quantity": 22.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_02",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 8,
+        "quantity": 33.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_03",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 1,
+        "quantity": 5.45
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_03",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 2,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_03",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 3,
+        "quantity": 84.8
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_03",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 4,
+        "quantity": 31.2
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_03",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 6,
+        "quantity": 33.3
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_03",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 8,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_04",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 1,
+        "quantity": 2.1
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_04",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 2,
+        "quantity": 68.7
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_04",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 3,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_04",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 4,
+        "quantity": 40.65
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_04",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 6,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_04",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 7,
+        "quantity": 80.7
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_05",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 1,
+        "quantity": 11.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_05",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 2,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_05",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 3,
+        "quantity": 34.5
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_05",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 4,
+        "quantity": 38.4
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_05",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 6,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_05",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 7,
+        "quantity": 50.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_05",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 8,
+        "quantity": 31.1
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_06",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 1,
+        "quantity": 19.6
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_06",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 2,
+        "quantity": 63.05
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_06",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 3,
+        "quantity": 20.9
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_06",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 4,
+        "quantity": 0.95
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_06",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 5,
+        "quantity": 80.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_06",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 7,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_07",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 1,
+        "quantity": 68.1
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_07",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 4,
+        "quantity": 96.65
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_07",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 5,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_07",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 6,
+        "quantity": 51.7
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_08",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 1,
+        "quantity": 34.8
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_08",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 2,
+        "quantity": 98.35
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_08",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 3,
+        "quantity": 86.85
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_08",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 4,
+        "quantity": 49.5
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_08",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 5,
+        "quantity": 25.95
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_08",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 6,
+        "quantity": 66.8
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_08",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 7,
+        "quantity": 27.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_08",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 8,
+        "quantity": 42.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_09",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 1,
+        "quantity": 3.7
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_09",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 3,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_09",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 5,
+        "quantity": 44.6
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_09",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 7,
+        "quantity": 82.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_09",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 8,
+        "quantity": 26.7
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_10",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 1,
+        "quantity": 21.9
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_10",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 2,
+        "quantity": 28.5
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_10",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 3,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_10",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 5,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_10",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 6,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_10",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 7,
+        "quantity": 50.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_10",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 8,
+        "quantity": 71.7
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_11",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 1,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_11",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 2,
+        "quantity": 22.8
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_11",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 3,
+        "quantity": 92.5
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_11",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 5,
+        "quantity": 56.25
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_11",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 8,
+        "quantity": 30.8
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_12",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 1,
+        "quantity": 66.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_12",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 3,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_12",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 4,
+        "quantity": 30.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_12",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 5,
+        "quantity": 58.75
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_12",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 6,
+        "quantity": 32.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_12",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 7,
+        "quantity": 26.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_12",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 8,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_13",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 1,
+        "quantity": 77.2
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_13",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 2,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_13",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 5,
+        "quantity": 27.5
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_13",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 7,
+        "quantity": 28.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_14",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 1,
+        "quantity": 2.1
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_14",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 2,
+        "quantity": 31.6
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_14",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 4,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_14",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 6,
+        "quantity": 61.6
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_14",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 7,
+        "quantity": 95.3
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_14",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 8,
+        "quantity": 35.2
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_15",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 1,
+        "quantity": 30.4
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_15",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 3,
+        "quantity": 30.45
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_15",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 4,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_15",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 5,
+        "quantity": 16.65
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_15",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 7,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_16",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 1,
+        "quantity": 43.1
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_16",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 2,
+        "quantity": 37.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_16",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 5,
+        "quantity": 29.05
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_16",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 8,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_17",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 1,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_17",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 2,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_17",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 4,
+        "quantity": 40.45
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_17",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 5,
+        "quantity": 32.5
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_17",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 6,
+        "quantity": 28.6
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_17",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 7,
+        "quantity": 22.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_17",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 8,
+        "quantity": 79.8
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_18",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 1,
+        "quantity": 3.35
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_18",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 3,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_18",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 4,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_18",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 6,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_18",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 7,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_18",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 8,
+        "quantity": 42.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_19",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 1,
+        "quantity": 3.8
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_19",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 2,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_19",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 4,
+        "quantity": 36.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_19",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 5,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_19",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 8,
+        "quantity": 31.1
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_20",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 1,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_20",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 4,
+        "quantity": 37.8
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_20",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 5,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_20",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 7,
+        "quantity": 20.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_20",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 8,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_01",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 4,
+        "quantity": 26.25
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_01",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 5,
+        "quantity": 24.2
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_02",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 1,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_02",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 2,
+        "quantity": 20.85
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_02",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 4,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_03",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 1,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_03",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 2,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_03",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 4,
+        "quantity": 96.25
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_03",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 5,
+        "quantity": 78.9
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_03",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 6,
+        "quantity": 27.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_04",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 4,
+        "quantity": 38.75
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_04",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 6,
+        "quantity": 57.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_04",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 7,
+        "quantity": 89.3
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_05",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 4,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_06",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 1,
+        "quantity": 22.8
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_06",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 3,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_06",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 7,
+        "quantity": 26.6
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_07",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 1,
+        "quantity": 22.8
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_07",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 2,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_07",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 5,
+        "quantity": 51.7
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_07",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 6,
+        "quantity": 20.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_07",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 7,
+        "quantity": 32.5
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_08",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 3,
+        "quantity": 46.5
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_08",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 4,
+        "quantity": 39.05
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_08",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 6,
+        "quantity": 53.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_09",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 1,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_09",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 2,
+        "quantity": 58.5
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_09",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 3,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_09",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 5,
+        "quantity": 30.8
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_10",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 1,
+        "quantity": 7.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_10",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 2,
+        "quantity": 60.75
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_10",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 3,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_10",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 7,
+        "quantity": 61.3
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_11",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 3,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_11",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 5,
+        "quantity": 49.5
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_11",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 6,
+        "quantity": 89.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_12",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 2,
+        "quantity": 54.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_12",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 3,
+        "quantity": 27.6
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_12",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 4,
+        "quantity": 61.25
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_12",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 6,
+        "quantity": 71.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_13",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 2,
+        "quantity": 29.4
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_13",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 5,
+        "quantity": 58.3
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_13",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 7,
+        "quantity": 5.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_14",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 1,
+        "quantity": 94.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_14",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 2,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_14",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 4,
+        "quantity": 37.5
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_14",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 6,
+        "quantity": 14.7
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_14",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 7,
+        "quantity": 89.7
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_15",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 2,
+        "quantity": 99.25
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_15",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 4,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_15",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 5,
+        "quantity": 65.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_15",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 7,
+        "quantity": 88.2
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_16",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 3,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_16",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 5,
+        "quantity": 95.7
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_16",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 7,
+        "quantity": 4.2
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_17",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 1,
+        "quantity": 50.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_17",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 5,
+        "quantity": 75.9
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_17",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 6,
+        "quantity": 98.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_17",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 7,
+        "quantity": 53.2
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_18",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 1,
+        "quantity": 48.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_18",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 2,
+        "quantity": 26.25
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_18",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 3,
+        "quantity": 42.3
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_18",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 6,
+        "quantity": 27.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_18",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 7,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_19",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 1,
+        "quantity": 14.8
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_19",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 4,
+        "quantity": 37.2
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_19",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 5,
+        "quantity": 54.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_19",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 6,
+        "quantity": 93.3
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_19",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 7,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_20",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 1,
+        "quantity": 90.6
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_20",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 2,
+        "quantity": 1.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_20",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 3,
+        "quantity": 33.6
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_20",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 4,
+        "quantity": 13.75
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_20",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 5,
+        "quantity": 66.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_20",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 6,
+        "quantity": 100.0
+      }
+    ],
+    "sourcing_decisions": [
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_A",
+        "component": "BASE_MIX",
+        "week": 1,
+        "quantity": 600.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_A",
+        "component": "BASE_MIX",
+        "week": 2,
+        "quantity": 600.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_A",
+        "component": "BASE_MIX",
+        "week": 3,
+        "quantity": 600.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_A",
+        "component": "BASE_MIX",
+        "week": 4,
+        "quantity": 600.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_A",
+        "component": "BASE_MIX",
+        "week": 5,
+        "quantity": 600.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_A",
+        "component": "BASE_MIX",
+        "week": 6,
+        "quantity": 600.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_A",
+        "component": "BASE_MIX",
+        "week": 7,
+        "quantity": 600.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_A",
+        "component": "BASE_MIX",
+        "week": 8,
+        "quantity": 600.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_A",
+        "component": "BASE_MIX",
+        "week": 1,
+        "quantity": 300.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_A",
+        "component": "BASE_MIX",
+        "week": 2,
+        "quantity": 300.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_A",
+        "component": "BASE_MIX",
+        "week": 3,
+        "quantity": 300.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_A",
+        "component": "BASE_MIX",
+        "week": 4,
+        "quantity": 300.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_A",
+        "component": "BASE_MIX",
+        "week": 5,
+        "quantity": 300.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_A",
+        "component": "BASE_MIX",
+        "week": 6,
+        "quantity": 300.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_A",
+        "component": "BASE_MIX",
+        "week": 7,
+        "quantity": 300.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_A",
+        "component": "BASE_MIX",
+        "week": 8,
+        "quantity": 300.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_A",
+        "component": "PACK",
+        "week": 1,
+        "quantity": 900.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_A",
+        "component": "PACK",
+        "week": 2,
+        "quantity": 900.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_A",
+        "component": "PACK",
+        "week": 3,
+        "quantity": 900.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_A",
+        "component": "PACK",
+        "week": 4,
+        "quantity": 900.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_A",
+        "component": "PACK",
+        "week": 5,
+        "quantity": 900.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_A",
+        "component": "PACK",
+        "week": 6,
+        "quantity": 900.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_A",
+        "component": "PACK",
+        "week": 7,
+        "quantity": 900.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_A",
+        "component": "PACK",
+        "week": 8,
+        "quantity": 900.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_B",
+        "component": "BASE_MIX",
+        "week": 1,
+        "quantity": 550.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_B",
+        "component": "BASE_MIX",
+        "week": 2,
+        "quantity": 550.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_B",
+        "component": "BASE_MIX",
+        "week": 3,
+        "quantity": 550.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_B",
+        "component": "BASE_MIX",
+        "week": 4,
+        "quantity": 550.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_B",
+        "component": "BASE_MIX",
+        "week": 5,
+        "quantity": 550.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_B",
+        "component": "BASE_MIX",
+        "week": 6,
+        "quantity": 550.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_B",
+        "component": "BASE_MIX",
+        "week": 7,
+        "quantity": 550.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_B",
+        "component": "BASE_MIX",
+        "week": 8,
+        "quantity": 550.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_B",
+        "component": "BASE_MIX",
+        "week": 1,
+        "quantity": 300.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_B",
+        "component": "BASE_MIX",
+        "week": 2,
+        "quantity": 300.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_B",
+        "component": "BASE_MIX",
+        "week": 3,
+        "quantity": 300.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_B",
+        "component": "BASE_MIX",
+        "week": 4,
+        "quantity": 300.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_B",
+        "component": "BASE_MIX",
+        "week": 5,
+        "quantity": 300.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_B",
+        "component": "BASE_MIX",
+        "week": 6,
+        "quantity": 300.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_B",
+        "component": "BASE_MIX",
+        "week": 7,
+        "quantity": 300.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_B",
+        "component": "BASE_MIX",
+        "week": 8,
+        "quantity": 300.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_B",
+        "component": "PACK",
+        "week": 1,
+        "quantity": 850.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_B",
+        "component": "PACK",
+        "week": 2,
+        "quantity": 850.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_B",
+        "component": "PACK",
+        "week": 3,
+        "quantity": 850.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_B",
+        "component": "PACK",
+        "week": 4,
+        "quantity": 850.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_B",
+        "component": "PACK",
+        "week": 5,
+        "quantity": 850.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_B",
+        "component": "PACK",
+        "week": 6,
+        "quantity": 850.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_B",
+        "component": "PACK",
+        "week": 7,
+        "quantity": 850.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_B",
+        "component": "PACK",
+        "week": 8,
+        "quantity": 850.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_C",
+        "component": "BASE_MIX",
+        "week": 1,
+        "quantity": 450.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_C",
+        "component": "BASE_MIX",
+        "week": 2,
+        "quantity": 450.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_C",
+        "component": "BASE_MIX",
+        "week": 3,
+        "quantity": 450.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_C",
+        "component": "BASE_MIX",
+        "week": 4,
+        "quantity": 450.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_C",
+        "component": "BASE_MIX",
+        "week": 5,
+        "quantity": 450.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_C",
+        "component": "BASE_MIX",
+        "week": 6,
+        "quantity": 450.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_C",
+        "component": "BASE_MIX",
+        "week": 7,
+        "quantity": 450.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_C",
+        "component": "BASE_MIX",
+        "week": 1,
+        "quantity": 200.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_C",
+        "component": "BASE_MIX",
+        "week": 2,
+        "quantity": 200.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_C",
+        "component": "BASE_MIX",
+        "week": 3,
+        "quantity": 200.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_C",
+        "component": "BASE_MIX",
+        "week": 4,
+        "quantity": 200.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_C",
+        "component": "BASE_MIX",
+        "week": 5,
+        "quantity": 200.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_C",
+        "component": "BASE_MIX",
+        "week": 6,
+        "quantity": 200.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_C",
+        "component": "BASE_MIX",
+        "week": 7,
+        "quantity": 200.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_C",
+        "component": "PACK",
+        "week": 1,
+        "quantity": 650.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_C",
+        "component": "PACK",
+        "week": 2,
+        "quantity": 650.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_C",
+        "component": "PACK",
+        "week": 3,
+        "quantity": 650.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_C",
+        "component": "PACK",
+        "week": 4,
+        "quantity": 650.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_C",
+        "component": "PACK",
+        "week": 5,
+        "quantity": 650.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_C",
+        "component": "PACK",
+        "week": 6,
+        "quantity": 650.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_C",
+        "component": "PACK",
+        "week": 7,
+        "quantity": 650.0,
+        "unit_cost_eur": 0.12
+      }
+    ],
+    "service_by_market": {
+      "TRAIN_MARKET_1": {
+        "fill_rate": 100.0,
+        "shortage": 0.0
+      },
+      "TRAIN_MARKET_2": {
+        "fill_rate": 95.53,
+        "shortage": 185.4
+      },
+      "TRAIN_MARKET_3": {
+        "fill_rate": 90.0,
+        "shortage": 431.6
+      },
+      "TRAIN_MARKET_4": {
+        "fill_rate": 90.0,
+        "shortage": 448.2
+      },
+      "TRAIN_MARKET_5": {
+        "fill_rate": 90.0,
+        "shortage": 464.8
+      }
+    },
+    "model_stats": {
+      "variables": 6432,
+      "equalities": 2128,
+      "inequalities": 1825,
+      "integer_variables": 552,
+      "nonzero_coefficients": 15214
+    },
+    "runtime_ms": 2120.53,
+    "closing_inventory_units": 500.0,
+    "production_units": 18550.0
+  },
+  "alternative": {
+    "status": "optimal",
+    "solver_engine": "scipy_highs_milp",
+    "policy": "balanced",
+    "demand": 21731.8,
+    "fulfilled": 20850.0,
+    "shortage": 881.8,
+    "fill_rate": 95.94,
+    "physical_cost_eur": 76076.14,
+    "production_cost_eur": 41222.5,
+    "procurement_cost_eur": 17617.0,
+    "freight_cost_eur": 16978.58,
+    "inventory_holding_cost_eur": 258.06,
+    "raw_material_holding_cost_eur": 0.0,
+    "constraint_penalty_cost": 0,
+    "objective_with_penalties": 252436.14,
+    "weekly_summary": [
+      {
+        "week": 1,
+        "demand": 2210.0,
+        "fulfilled": 2210.0,
+        "shortage": 0.0,
+        "production": 2400.0
+      },
+      {
+        "week": 2,
+        "demand": 2470.0,
+        "fulfilled": 2470.0,
+        "shortage": 0.0,
+        "production": 2400.0
+      },
+      {
+        "week": 3,
+        "demand": 2764.65,
+        "fulfilled": 2764.65,
+        "shortage": 0.0,
+        "production": 2600.0
+      },
+      {
+        "week": 4,
+        "demand": 3159.6,
+        "fulfilled": 3159.6,
+        "shortage": 0.0,
+        "production": 2600.0
+      },
+      {
+        "week": 5,
+        "demand": 3291.25,
+        "fulfilled": 3145.75,
+        "shortage": 145.5,
+        "production": 2600.0
+      },
+      {
+        "week": 6,
+        "demand": 2896.3,
+        "fulfilled": 2600.0,
+        "shortage": 296.3,
+        "production": 2600.0
+      },
+      {
+        "week": 7,
+        "demand": 2600.0,
+        "fulfilled": 2600.0,
+        "shortage": 0.0,
+        "production": 2400.0
+      },
+      {
+        "week": 8,
+        "demand": 2340.0,
+        "fulfilled": 1900.0,
+        "shortage": 440.0,
+        "production": 1750.0
+      }
+    ],
+    "labor_utilization": {
+      "TRAIN_PLANT_A": {
+        "used_hours": 7200.0,
+        "available_hours": 7200.0,
+        "utilization_percent": 100.0
+      },
+      "TRAIN_PLANT_B": {
+        "used_hours": 6800.0,
+        "available_hours": 6800.0,
+        "utilization_percent": 100.0
+      },
+      "TRAIN_PLANT_C": {
+        "used_hours": 5350.0,
+        "available_hours": 6000.0,
+        "utilization_percent": 89.17
+      }
+    },
+    "inventory_by_dc": {
+      "TRAIN_DC_1": {
+        "opening": 400.0,
+        "shipped": 4011.6,
+        "closing": 100.0,
+        "safety_target": 100.0,
+        "buffer": 0.0
+      },
+      "TRAIN_DC_2": {
+        "opening": 400.0,
+        "shipped": 4178.98,
+        "closing": 100.0,
+        "safety_target": 100.0,
+        "buffer": 0.0
+      },
+      "TRAIN_DC_3": {
+        "opening": 400.0,
+        "shipped": 4346.36,
+        "closing": 100.0,
+        "safety_target": 100.0,
+        "buffer": 0.0
+      },
+      "TRAIN_DC_4": {
+        "opening": 400.0,
+        "shipped": 4100.05,
+        "closing": 100.0,
+        "safety_target": 100.0,
+        "buffer": 0.0
+      },
+      "TRAIN_DC_5": {
+        "opening": 400.0,
+        "shipped": 4213.01,
+        "closing": 100.0,
+        "safety_target": 100.0,
+        "buffer": 0.0
+      }
+    },
+    "production_by_line": [
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_01",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 1,
+        "quantity": 25.35
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_01",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 3,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_01",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 4,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_01",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 5,
+        "quantity": 57.5
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_01",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 7,
+        "quantity": 43.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_01",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 8,
+        "quantity": 72.6
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_02",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 3,
+        "quantity": 83.55
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_02",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 6,
+        "quantity": 25.3
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_02",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 7,
+        "quantity": 88.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_02",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 8,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_03",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 1,
+        "quantity": 11.25
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_03",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 5,
+        "quantity": 66.25
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_03",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 7,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_04",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 1,
+        "quantity": 16.9
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_04",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 2,
+        "quantity": 55.1
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_04",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 3,
+        "quantity": 92.25
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_04",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 4,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_04",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 5,
+        "quantity": 68.75
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_04",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 6,
+        "quantity": 33.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_04",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 8,
+        "quantity": 29.3
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_05",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 1,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_05",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 2,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_05",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 3,
+        "quantity": 57.7
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_05",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 4,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_05",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 5,
+        "quantity": 37.5
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_05",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 7,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_05",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 8,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_06",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 1,
+        "quantity": 21.47
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_06",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 3,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_06",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 6,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_06",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 7,
+        "quantity": 10.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_06",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 8,
+        "quantity": 97.4
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_07",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 1,
+        "quantity": 99.95
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_07",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 7,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_07",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 8,
+        "quantity": 77.1
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_08",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 2,
+        "quantity": 48.7
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_08",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 3,
+        "quantity": 55.65
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_08",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 4,
+        "quantity": 4.47
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_08",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 5,
+        "quantity": 62.5
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_08",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 6,
+        "quantity": 43.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_08",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 7,
+        "quantity": 26.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_08",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 8,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_09",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 1,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_09",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 2,
+        "quantity": 35.95
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_09",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 5,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_09",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 6,
+        "quantity": 91.3
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_09",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 7,
+        "quantity": 30.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_09",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 8,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_10",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 1,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_10",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 2,
+        "quantity": 40.95
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_10",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 4,
+        "quantity": 58.6
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_10",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 6,
+        "quantity": 30.9
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_10",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 7,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_11",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 2,
+        "quantity": 17.8
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_11",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 4,
+        "quantity": 58.25
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_11",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 5,
+        "quantity": 55.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_11",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 6,
+        "quantity": 46.2
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_11",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 7,
+        "quantity": 10.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_11",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 8,
+        "quantity": 53.9
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_12",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 1,
+        "quantity": 0.4
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_12",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 2,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_12",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 5,
+        "quantity": 30.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_12",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 6,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_13",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 1,
+        "quantity": 88.7
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_13",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 3,
+        "quantity": 85.65
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_13",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 4,
+        "quantity": 74.95
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_13",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 5,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_13",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 6,
+        "quantity": 84.7
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_13",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 7,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_13",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 8,
+        "quantity": 87.5
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_14",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 1,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_14",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 2,
+        "quantity": 57.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_14",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 4,
+        "quantity": 1.03
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_14",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 5,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_14",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 6,
+        "quantity": 92.4
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_15",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 1,
+        "quantity": 71.1
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_15",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 2,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_15",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 4,
+        "quantity": 70.8
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_15",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 5,
+        "quantity": 51.25
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_15",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 6,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_15",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 7,
+        "quantity": 50.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_15",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 8,
+        "quantity": 30.2
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_16",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 1,
+        "quantity": 99.83
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_16",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 2,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_16",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 5,
+        "quantity": 78.75
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_16",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 7,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_17",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 1,
+        "quantity": 42.7
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_17",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 3,
+        "quantity": 25.2
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_17",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 4,
+        "quantity": 87.65
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_17",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 5,
+        "quantity": 57.5
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_17",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 6,
+        "quantity": 3.4
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_18",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 1,
+        "quantity": 7.15
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_18",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 2,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_18",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 3,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_18",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 4,
+        "quantity": 61.25
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_18",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 6,
+        "quantity": 12.2
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_18",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 7,
+        "quantity": 3.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_19",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 1,
+        "quantity": 15.2
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_19",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 2,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_19",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 3,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_19",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 4,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_19",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 5,
+        "quantity": 35.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_19",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 6,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_19",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 7,
+        "quantity": 40.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_19",
+        "line_id": "TRAIN_PLANT_A_LINE_1",
+        "week": 8,
+        "quantity": 19.9
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_20",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 2,
+        "quantity": 44.5
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_20",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 3,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_20",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 4,
+        "quantity": 83.0
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_20",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 6,
+        "quantity": 37.6
+      },
+      {
+        "plant": "TRAIN_PLANT_A",
+        "sku": "TRAIN_SKU_20",
+        "line_id": "TRAIN_PLANT_A_LINE_2",
+        "week": 8,
+        "quantity": 32.1
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_01",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 1,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_01",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 4,
+        "quantity": 71.6
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_01",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 5,
+        "quantity": 37.38
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_01",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 6,
+        "quantity": 92.95
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_01",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 7,
+        "quantity": 47.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_01",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 8,
+        "quantity": 51.4
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_02",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 1,
+        "quantity": 95.65
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_02",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 3,
+        "quantity": 1.2
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_02",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 4,
+        "quantity": 86.4
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_02",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 5,
+        "quantity": 50.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_02",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 6,
+        "quantity": 79.2
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_02",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 7,
+        "quantity": 32.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_02",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 8,
+        "quantity": 33.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_03",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 1,
+        "quantity": 5.45
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_03",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 2,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_03",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 3,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_03",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 6,
+        "quantity": 16.05
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_03",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 8,
+        "quantity": 92.5
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_04",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 1,
+        "quantity": 2.1
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_04",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 2,
+        "quantity": 96.25
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_04",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 3,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_04",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 4,
+        "quantity": 33.6
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_04",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 6,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_04",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 7,
+        "quantity": 83.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_05",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 1,
+        "quantity": 11.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_05",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 2,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_05",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 3,
+        "quantity": 34.5
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_05",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 4,
+        "quantity": 38.4
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_05",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 6,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_05",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 7,
+        "quantity": 50.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_05",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 8,
+        "quantity": 32.1
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_06",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 1,
+        "quantity": 16.33
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_06",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 2,
+        "quantity": 82.4
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_06",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 3,
+        "quantity": 25.63
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_06",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 5,
+        "quantity": 84.37
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_06",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 6,
+        "quantity": 21.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_06",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 7,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_07",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 1,
+        "quantity": 94.35
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_07",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 4,
+        "quantity": 87.65
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_07",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 5,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_07",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 6,
+        "quantity": 51.7
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_08",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 1,
+        "quantity": 10.5
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_08",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 2,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_08",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 3,
+        "quantity": 58.22
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_08",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 4,
+        "quantity": 58.63
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_08",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 6,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_08",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 7,
+        "quantity": 11.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_08",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 8,
+        "quantity": 42.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_09",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 1,
+        "quantity": 2.95
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_09",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 3,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_09",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 5,
+        "quantity": 75.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_09",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 7,
+        "quantity": 56.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_09",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 8,
+        "quantity": 8.6
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_10",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 1,
+        "quantity": 41.5
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_10",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 2,
+        "quantity": 28.5
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_10",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 3,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_10",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 5,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_10",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 6,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_10",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 7,
+        "quantity": 50.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_10",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 8,
+        "quantity": 98.7
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_11",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 1,
+        "quantity": 57.4
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_11",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 2,
+        "quantity": 22.8
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_11",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 3,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_11",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 5,
+        "quantity": 56.25
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_11",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 8,
+        "quantity": 48.5
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_12",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 1,
+        "quantity": 52.82
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_12",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 2,
+        "quantity": 13.18
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_12",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 3,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_12",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 4,
+        "quantity": 30.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_12",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 5,
+        "quantity": 58.75
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_12",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 6,
+        "quantity": 28.6
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_12",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 7,
+        "quantity": 26.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_12",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 8,
+        "quantity": 87.1
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_13",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 1,
+        "quantity": 77.2
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_13",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 2,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_13",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 5,
+        "quantity": 19.5
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_13",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 7,
+        "quantity": 30.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_14",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 1,
+        "quantity": 2.1
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_14",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 2,
+        "quantity": 6.87
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_14",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 4,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_14",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 6,
+        "quantity": 31.9
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_14",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 7,
+        "quantity": 83.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_14",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 8,
+        "quantity": 28.4
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_15",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 1,
+        "quantity": 30.4
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_15",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 3,
+        "quantity": 30.45
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_15",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 4,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_15",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 5,
+        "quantity": 36.25
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_15",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 7,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_16",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 1,
+        "quantity": 43.1
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_16",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 4,
+        "quantity": 2.57
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_16",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 7,
+        "quantity": 10.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_16",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 8,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_17",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 1,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_17",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 2,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_17",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 4,
+        "quantity": 40.45
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_17",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 5,
+        "quantity": 32.5
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_17",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 6,
+        "quantity": 28.6
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_17",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 7,
+        "quantity": 22.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_17",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 8,
+        "quantity": 79.8
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_18",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 1,
+        "quantity": 3.35
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_18",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 3,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_18",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 4,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_18",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 6,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_18",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 7,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_18",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 8,
+        "quantity": 16.8
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_19",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 1,
+        "quantity": 3.8
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_19",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 2,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_19",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 4,
+        "quantity": 33.2
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_19",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 5,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_19",
+        "line_id": "TRAIN_PLANT_B_LINE_1",
+        "week": 8,
+        "quantity": 31.1
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_20",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 1,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_20",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 4,
+        "quantity": 67.5
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_20",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 5,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_20",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 7,
+        "quantity": 50.0
+      },
+      {
+        "plant": "TRAIN_PLANT_B",
+        "sku": "TRAIN_SKU_20",
+        "line_id": "TRAIN_PLANT_B_LINE_2",
+        "week": 8,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_01",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 1,
+        "quantity": 22.8
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_01",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 4,
+        "quantity": 83.87
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_01",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 5,
+        "quantity": 64.35
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_01",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 6,
+        "quantity": 20.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_02",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 1,
+        "quantity": 94.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_02",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 2,
+        "quantity": 25.2
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_02",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 4,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_03",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 1,
+        "quantity": 99.3
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_03",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 2,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_03",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 3,
+        "quantity": 10.5
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_03",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 4,
+        "quantity": 96.25
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_03",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 5,
+        "quantity": 96.15
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_03",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 6,
+        "quantity": 30.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_04",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 4,
+        "quantity": 77.05
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_04",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 5,
+        "quantity": 21.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_04",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 6,
+        "quantity": 57.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_04",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 7,
+        "quantity": 94.7
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_05",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 3,
+        "quantity": 15.9
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_05",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 4,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_05",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 5,
+        "quantity": 29.8
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_06",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 1,
+        "quantity": 22.8
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_06",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 3,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_06",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 7,
+        "quantity": 26.6
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_07",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 1,
+        "quantity": 22.8
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_07",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 2,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_07",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 3,
+        "quantity": 31.25
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_07",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 5,
+        "quantity": 57.69
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_07",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 6,
+        "quantity": 20.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_07",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 7,
+        "quantity": 32.5
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_08",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 3,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_08",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 4,
+        "quantity": 90.33
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_08",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 6,
+        "quantity": 93.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_09",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 1,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_09",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 2,
+        "quantity": 28.1
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_09",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 3,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_09",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 5,
+        "quantity": 33.21
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_09",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 6,
+        "quantity": 54.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_09",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 7,
+        "quantity": 4.7
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_10",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 2,
+        "quantity": 85.45
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_10",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 3,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_10",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 7,
+        "quantity": 61.3
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_11",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 2,
+        "quantity": 15.5
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_11",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 3,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_11",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 5,
+        "quantity": 49.5
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_11",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 6,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_12",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 2,
+        "quantity": 2.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_12",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 3,
+        "quantity": 87.6
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_12",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 4,
+        "quantity": 61.25
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_12",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 5,
+        "quantity": 3.4
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_12",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 6,
+        "quantity": 94.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_13",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 4,
+        "quantity": 32.5
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_13",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 5,
+        "quantity": 58.3
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_13",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 7,
+        "quantity": 5.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_14",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 1,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_14",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 2,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_14",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 4,
+        "quantity": 38.75
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_14",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 5,
+        "quantity": 29.7
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_14",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 6,
+        "quantity": 57.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_14",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 7,
+        "quantity": 96.5
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_15",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 2,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_15",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 3,
+        "quantity": 4.75
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_15",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 4,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_15",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 5,
+        "quantity": 65.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_15",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 7,
+        "quantity": 73.1
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_16",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 3,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_16",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 4,
+        "quantity": 30.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_16",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 5,
+        "quantity": 95.7
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_16",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 7,
+        "quantity": 2.4
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_17",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 1,
+        "quantity": 50.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_17",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 5,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_17",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 6,
+        "quantity": 98.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_17",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 7,
+        "quantity": 53.2
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_18",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 1,
+        "quantity": 23.5
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_18",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 2,
+        "quantity": 93.75
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_18",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 6,
+        "quantity": 27.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_18",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 7,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_19",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 1,
+        "quantity": 14.8
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_19",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 4,
+        "quantity": 40.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_19",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 5,
+        "quantity": 54.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_19",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 6,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_19",
+        "line_id": "TRAIN_PLANT_C_LINE_1",
+        "week": 7,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_20",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 1,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_20",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 3,
+        "quantity": 100.0
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_20",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 5,
+        "quantity": 92.2
+      },
+      {
+        "plant": "TRAIN_PLANT_C",
+        "sku": "TRAIN_SKU_20",
+        "line_id": "TRAIN_PLANT_C_LINE_2",
+        "week": 6,
+        "quantity": 100.0
+      }
+    ],
+    "sourcing_decisions": [
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_A",
+        "component": "BASE_MIX",
+        "week": 1,
+        "quantity": 600.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_A",
+        "component": "BASE_MIX",
+        "week": 2,
+        "quantity": 600.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_A",
+        "component": "BASE_MIX",
+        "week": 3,
+        "quantity": 600.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_A",
+        "component": "BASE_MIX",
+        "week": 4,
+        "quantity": 600.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_A",
+        "component": "BASE_MIX",
+        "week": 5,
+        "quantity": 600.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_A",
+        "component": "BASE_MIX",
+        "week": 6,
+        "quantity": 600.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_A",
+        "component": "BASE_MIX",
+        "week": 7,
+        "quantity": 600.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_A",
+        "component": "BASE_MIX",
+        "week": 8,
+        "quantity": 600.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_A",
+        "component": "BASE_MIX",
+        "week": 1,
+        "quantity": 300.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_A",
+        "component": "BASE_MIX",
+        "week": 2,
+        "quantity": 300.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_A",
+        "component": "BASE_MIX",
+        "week": 3,
+        "quantity": 300.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_A",
+        "component": "BASE_MIX",
+        "week": 4,
+        "quantity": 300.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_A",
+        "component": "BASE_MIX",
+        "week": 5,
+        "quantity": 300.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_A",
+        "component": "BASE_MIX",
+        "week": 6,
+        "quantity": 300.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_A",
+        "component": "BASE_MIX",
+        "week": 7,
+        "quantity": 300.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_A",
+        "component": "BASE_MIX",
+        "week": 8,
+        "quantity": 300.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_A",
+        "component": "PACK",
+        "week": 1,
+        "quantity": 900.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_A",
+        "component": "PACK",
+        "week": 2,
+        "quantity": 900.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_A",
+        "component": "PACK",
+        "week": 3,
+        "quantity": 900.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_A",
+        "component": "PACK",
+        "week": 4,
+        "quantity": 900.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_A",
+        "component": "PACK",
+        "week": 5,
+        "quantity": 900.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_A",
+        "component": "PACK",
+        "week": 6,
+        "quantity": 900.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_A",
+        "component": "PACK",
+        "week": 7,
+        "quantity": 900.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_A",
+        "component": "PACK",
+        "week": 8,
+        "quantity": 900.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_B",
+        "component": "BASE_MIX",
+        "week": 1,
+        "quantity": 550.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_B",
+        "component": "BASE_MIX",
+        "week": 2,
+        "quantity": 550.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_B",
+        "component": "BASE_MIX",
+        "week": 3,
+        "quantity": 550.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_B",
+        "component": "BASE_MIX",
+        "week": 4,
+        "quantity": 550.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_B",
+        "component": "BASE_MIX",
+        "week": 5,
+        "quantity": 550.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_B",
+        "component": "BASE_MIX",
+        "week": 6,
+        "quantity": 550.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_B",
+        "component": "BASE_MIX",
+        "week": 7,
+        "quantity": 550.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_B",
+        "component": "BASE_MIX",
+        "week": 8,
+        "quantity": 550.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_B",
+        "component": "BASE_MIX",
+        "week": 1,
+        "quantity": 300.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_B",
+        "component": "BASE_MIX",
+        "week": 2,
+        "quantity": 300.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_B",
+        "component": "BASE_MIX",
+        "week": 3,
+        "quantity": 300.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_B",
+        "component": "BASE_MIX",
+        "week": 4,
+        "quantity": 300.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_B",
+        "component": "BASE_MIX",
+        "week": 5,
+        "quantity": 300.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_B",
+        "component": "BASE_MIX",
+        "week": 6,
+        "quantity": 300.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_B",
+        "component": "BASE_MIX",
+        "week": 7,
+        "quantity": 300.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_B",
+        "component": "BASE_MIX",
+        "week": 8,
+        "quantity": 300.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_B",
+        "component": "PACK",
+        "week": 1,
+        "quantity": 850.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_B",
+        "component": "PACK",
+        "week": 2,
+        "quantity": 850.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_B",
+        "component": "PACK",
+        "week": 3,
+        "quantity": 850.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_B",
+        "component": "PACK",
+        "week": 4,
+        "quantity": 850.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_B",
+        "component": "PACK",
+        "week": 5,
+        "quantity": 850.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_B",
+        "component": "PACK",
+        "week": 6,
+        "quantity": 850.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_B",
+        "component": "PACK",
+        "week": 7,
+        "quantity": 850.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_B",
+        "component": "PACK",
+        "week": 8,
+        "quantity": 850.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_C",
+        "component": "BASE_MIX",
+        "week": 1,
+        "quantity": 450.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_C",
+        "component": "BASE_MIX",
+        "week": 2,
+        "quantity": 450.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_C",
+        "component": "BASE_MIX",
+        "week": 3,
+        "quantity": 450.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_C",
+        "component": "BASE_MIX",
+        "week": 4,
+        "quantity": 450.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_C",
+        "component": "BASE_MIX",
+        "week": 5,
+        "quantity": 450.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_C",
+        "component": "BASE_MIX",
+        "week": 6,
+        "quantity": 450.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_BASE",
+        "plant": "TRAIN_PLANT_C",
+        "component": "BASE_MIX",
+        "week": 7,
+        "quantity": 450.0,
+        "unit_cost_eur": 0.7
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_C",
+        "component": "BASE_MIX",
+        "week": 1,
+        "quantity": 200.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_C",
+        "component": "BASE_MIX",
+        "week": 2,
+        "quantity": 200.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_C",
+        "component": "BASE_MIX",
+        "week": 3,
+        "quantity": 400.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_C",
+        "component": "BASE_MIX",
+        "week": 4,
+        "quantity": 400.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_C",
+        "component": "BASE_MIX",
+        "week": 5,
+        "quantity": 400.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_C",
+        "component": "BASE_MIX",
+        "week": 6,
+        "quantity": 400.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_FLEX",
+        "plant": "TRAIN_PLANT_C",
+        "component": "BASE_MIX",
+        "week": 7,
+        "quantity": 200.0,
+        "unit_cost_eur": 0.95
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_C",
+        "component": "PACK",
+        "week": 1,
+        "quantity": 650.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_C",
+        "component": "PACK",
+        "week": 2,
+        "quantity": 650.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_C",
+        "component": "PACK",
+        "week": 3,
+        "quantity": 850.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_C",
+        "component": "PACK",
+        "week": 4,
+        "quantity": 850.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_C",
+        "component": "PACK",
+        "week": 5,
+        "quantity": 850.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_C",
+        "component": "PACK",
+        "week": 6,
+        "quantity": 850.0,
+        "unit_cost_eur": 0.12
+      },
+      {
+        "supplier_id": "TRAIN_SUPPLIER_PACK",
+        "plant": "TRAIN_PLANT_C",
+        "component": "PACK",
+        "week": 7,
+        "quantity": 650.0,
+        "unit_cost_eur": 0.12
+      }
+    ],
+    "service_by_market": {
+      "TRAIN_MARKET_1": {
+        "fill_rate": 100.0,
+        "shortage": 0.0
+      },
+      "TRAIN_MARKET_2": {
+        "fill_rate": 100.0,
+        "shortage": 0.0
+      },
+      "TRAIN_MARKET_3": {
+        "fill_rate": 100.0,
+        "shortage": 0.0
+      },
+      "TRAIN_MARKET_4": {
+        "fill_rate": 90.83,
+        "shortage": 413.69
+      },
+      "TRAIN_MARKET_5": {
+        "fill_rate": 90.0,
+        "shortage": 468.11
+      }
+    },
+    "model_stats": {
+      "variables": 6432,
+      "equalities": 2128,
+      "inequalities": 1825,
+      "integer_variables": 552,
+      "nonzero_coefficients": 15214
+    },
+    "runtime_ms": 765.39,
+    "closing_inventory_units": 500.0,
+    "production_units": 19350.0
+  },
+  "delta": {
+    "demand": 151.8,
+    "fulfilled": 800.0,
+    "shortage": -648.2,
+    "fill_rate": 3.03,
+    "physical_cost_eur": 3583.0,
+    "production_units": 800.0,
+    "closing_inventory_units": 0.0,
+    "procurement_cost_eur": 856.0
+  },
+  "comparison_note": "Demand and labor assumptions differ, so cost changes include different served volumes. Fill-rate differences are percentage points.",
+  "limitations": [
+    "Supplier lead times are reference data, not modeled purchase-to-receipt lags.",
+    "Production lines have per-SKU bounds; line-wide shared capacity is not modeled as a separate aggregate.",
+    "No batch expiry, FEFO, allergens, separate packaging line or OTIF.",
+    "Additional labor is a hypothetical new scenario input; it does not relax the baseline's physical constraints.",
+    "The 90% market targets are hard aggregate horizon minima, not order-level service promises.",
+    "Raw-material opening stock is zero; supplier receipts are in the purchase period."
+  ]
+}

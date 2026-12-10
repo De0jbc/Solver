@@ -1,0 +1,548 @@
+{
+  "id": "scenarios",
+  "title": "Scenario Planning and What-If Analysis",
+  "summary": "Create isolated alternatives, use the appropriate existing workflow and work through ten business disruptions with explicit support limits.",
+  "level": "intermediate",
+  "minutes": 35,
+  "sections": [
+    {
+      "id": "scenario-baseline",
+      "title": "Preserve a baseline before changing assumptions",
+      "what": "A scenario is a versioned set of planning assumptions and supported business constraints. Its baseline is the snapshot against which percentage changes and comparisons are defined.",
+      "why": "An uncontrolled series of edits makes it difficult to explain which assumption caused a change in cost, service or inventory.",
+      "when": "Before a promotion, disruption, policy change, recovery test or management comparison.",
+      "steps": [
+        "Load a solver-ready sample or your validated active solver snapshot, and record its scenario, horizon and strategy.",
+        "Run that baseline explicitly and retain its measured result.",
+        "In Planning Studio, enter a scenario name in Manual Planning and choose Create scenario. This creates a separate scenario from the current baseline and constraints.",
+        "Check that the global planning context now identifies the new scenario before editing or confirming proposals.",
+        "Save a named configuration or sequence when you want to resume that work; saving alone does not execute or approve it."
+      ],
+      "example": "Illustrative labels: 'Baseline — approved assumptions', 'Germany promotion +20%' and 'Spain outage weeks 1–2'. Use the application's returned scenario identifiers rather than inventing master-data IDs.",
+      "interpretation": "Scenario-specific changes do not rewrite the saved baseline. The workbench recalculates a percentage from the selected immutable baseline on each run, so repeated execution does not compound the adjustment.",
+      "decision": "Change one assumption first when investigating causality; add combined scenarios only after the individual mechanisms are understood.",
+      "mistakes": [
+        "Editing the only baseline before saving it.",
+        "Using an executed, already-adjusted candidate as an accidental new percentage base.",
+        "Assuming selected plants in the header disable unselected plants.",
+        "Treating Save configuration as Run optimization."
+      ],
+      "related": [
+        {
+          "chapter": "scenarios",
+          "section": "studio-and-guided",
+          "label": "Choose the correct workspace"
+        },
+        {
+          "chapter": "results",
+          "section": "results-first",
+          "label": "Check result context"
+        }
+      ]
+    },
+    {
+      "id": "studio-and-guided",
+      "title": "Planning Studio, Guided Planning and Decision Workbench",
+      "what": "These are complementary interfaces over the existing planning services, not three different mathematical solvers.",
+      "why": "The safest workflow depends on whether you need guided preparation, manual/AI constraint configuration or a sequence of explicit interventions.",
+      "when": "When choosing where to begin a what-if analysis.",
+      "steps": [
+        "Use Guided Planning for the eight-step journey: data, scope, decisions, constraints, objectives, run, analyze, approve/export.",
+        "Use Planning Studio when you want AI-Assisted Planning and Manual Planning tabs on the same active dataset, scenario and strategy.",
+        "In Studio Manual Planning, review scope and the support catalogue, use the Manual Constraint Builder, choose Validate, then Validate & Run Solver.",
+        "In Studio AI-Assisted Planning, distinguish AI Supply Planner intervention suggestions from AI Constraint Assistant rule proposals. Review and confirm the appropriate changes.",
+        "Use Decision Workbench to evaluate up to eight ordered interventions, with the original snapshot retained as step 0."
+      ],
+      "example": "Example: use Studio to impose a temporary lane closure and service target; use Decision Workbench to explain the incremental effects of a capacity change followed by a freight-cost change.",
+      "interpretation": "Switching Studio tabs does not create another scenario. Supported catalogue rows describe native model capabilities; they do not enable missing FIXED, BOUNDED, DISABLED, frozen-horizon or arbitrary multi-objective controls.",
+      "decision": "Choose the smallest workflow that provides the evidence needed, while retaining the same selected source assumptions and strategy.",
+      "mistakes": [
+        "Duplicating constraints in two scenarios without noticing the active context.",
+        "Assuming Manual Planning calls an AI provider.",
+        "Interpreting a catalogue mode as an editable mathematical control.",
+        "Using different baselines for interventions you intend to compare."
+      ],
+      "related": [
+        {
+          "chapter": "ai-assistant",
+          "section": "studio-tools",
+          "label": "AI tools inside Planning Studio"
+        },
+        {
+          "chapter": "scenarios",
+          "section": "decision-workbench",
+          "label": "Sequential interventions"
+        }
+      ]
+    },
+    {
+      "id": "demand-increase",
+      "title": "What if demand increases by 20%?",
+      "what": "Supported directly: adjust forecast demand for selected existing markets, SKUs and weeks.",
+      "why": "A demand peak may require extra supply, stock consumption or higher modeled cost; increasing the forecast does not create capacity.",
+      "when": "For a promotion, revised forecast or a market demand shock within the current planning horizon.",
+      "steps": [
+        "Create an isolated scenario and select the Demand category in Manual Constraint Builder.",
+        "Select an existing market, such as Germany in the compact sample, and the affected SKU or All SKUs.",
+        "Choose Increase by percentage, enter 20 and choose explicit planning weeks. Demand input changes are mandatory assumptions.",
+        "Review baseline and proposed quantities and add the constraint.",
+        "Run the scenario and compare fulfilled quantity, shortage, fill rate, production, freight and closing inventory against the baseline."
+      ],
+      "example": "Illustrative input arithmetic: an existing SKU has 1,000 cases of weekly demand; a 20% increase produces 1,200 cases for each selected week. This is a hypothetical input calculation, not an asserted solver outcome.",
+      "interpretation": "A lower fill rate can occur even if fulfilled quantity increases, because the denominator also grew. A higher physical cost may fund additional service, while opening stock can absorb part of the peak.",
+      "decision": "Accept the higher demand assumption only with an agreed response to any residual shortage; evaluate an additional supported capacity or lane intervention if justified.",
+      "mistakes": [
+        "Entering 0.20 when the percentage input expects 20.",
+        "Changing every market when only one promotion applies.",
+        "Using weeks outside the loaded horizon.",
+        "Calling higher fulfilled volume a service improvement without checking fill rate."
+      ],
+      "related": [
+        {
+          "chapter": "results",
+          "section": "service-and-shortage",
+          "label": "Understand demand and service"
+        },
+        {
+          "chapter": "scenarios",
+          "section": "compare-scenarios",
+          "label": "Compare the alternative"
+        }
+      ],
+      "prompts": [
+        "Increase demand in Germany for COLA_330 by 20% during weeks 1 to 2. Generate a constraint proposal for review; do not apply it automatically."
+      ]
+    },
+    {
+      "id": "plant-outage",
+      "title": "What if a production plant becomes unavailable?",
+      "what": "Supported as a temporary production-capacity closure of an existing plant. It is not strategic facility removal or network redesign.",
+      "why": "The disruption tests whether the remaining eligible plants, labor, materials, lanes and inventory can serve demand.",
+      "when": "For an outage, maintenance interruption or a hypothetical plant shutdown over selected weeks.",
+      "steps": [
+        "Create an isolated scenario and choose Production Capacity.",
+        "Select the actual plant ID from master data, for example PLANT_ES in the compact sample.",
+        "Choose Close or disable, select the affected weeks and Mandatory classification.",
+        "Review all selected SKUs and the proposed zero production cap, then add the rule.",
+        "Run and inspect alternative production locations, inbound/outbound flows, shortage and cost. Keep existing-route and eligibility limits visible."
+      ],
+      "example": "Illustrative disruption: PLANT_ES is unavailable in weeks 1–2 of a four-week scenario. The exercise sets its selected production upper bounds to zero for those weeks; it does not delete the plant or create new routes.",
+      "interpretation": "The solver can use only the modeled alternatives. Remaining stock may preserve service even with zero local production. If a separate hard minimum production target remains at the closed plant, the configuration can be conflicting or infeasible.",
+      "decision": "Investigate the feasible recovery allocation and confirm actual operational permissions, quality requirements and transport arrangements outside the model.",
+      "mistakes": [
+        "Deselecting a plant display checkbox instead of constraining production.",
+        "Expecting the model to open a new plant or lane.",
+        "Leaving an exact/minimum production target at a closed plant.",
+        "Claiming strategic network optimization from a temporary capacity test."
+      ],
+      "related": [
+        {
+          "chapter": "results",
+          "section": "capacity",
+          "label": "Read resource evidence"
+        },
+        {
+          "chapter": "troubleshooting",
+          "section": "conflicting-rules",
+          "label": "Resolve conflicting rules"
+        }
+      ]
+    },
+    {
+      "id": "supplier-lead-time",
+      "title": "What if supplier lead time increases?",
+      "what": "Not directly modeled as supplier order/receipt timing. The purchasing representation has supplier capacity, cost and MOQ, but no supplier lead-time calendar decision.",
+      "why": "Substituting a transportation lead-time field would change the wrong process and could produce a misleading supplier-risk analysis.",
+      "when": "When a supplier announces a delay or when an S&OE discussion needs a clearly bounded shortage assumption.",
+      "steps": [
+        "Record the delayed component, affected plant, expected receipt period and quantity using validated business information.",
+        "Check the support catalogue: supplier lead time is not an implemented solver constraint.",
+        "If a simplified what-if is acceptable, create an explicitly labeled material-availability restriction for the affected weeks or use a supported component-supply intervention.",
+        "Run that restricted-availability scenario and inspect service and production consequences.",
+        "Keep the actual purchase-order/receipt rescheduling and supplier confirmation in the organization's operational process. Document that the model did not calculate supplier dates."
+      ],
+      "example": "Illustrative proxy: a delayed delivery means only 3,000 component units can be consumed in week 1 instead of the baseline 5,000. A scenario can test that availability bound. It must not be described as a two-week supplier lead-time optimization.",
+      "interpretation": "The result quantifies a chosen availability assumption. It does not confirm the delay duration, generate a purchase schedule or determine the earliest supplier receipt.",
+      "decision": "Use the scenario for exposure assessment and coordinate the true recovery dates with purchasing. Escalate a requirement for supplier timing if the decision depends on it.",
+      "mistakes": [
+        "Changing plant-to-DC inbound lead time and calling it supplier delay.",
+        "Inventing a receipt week from an AI narrative.",
+        "Assuming an available supplier source proves timely delivery.",
+        "Treating the proxy as a complete purchasing lead-time model."
+      ],
+      "related": [
+        {
+          "chapter": "scenarios",
+          "section": "inbound-lead-time",
+          "label": "Distinguish inbound transport lead time"
+        },
+        {
+          "chapter": "faq",
+          "section": "purchasing-questions",
+          "label": "Purchasing limitations"
+        }
+      ]
+    },
+    {
+      "id": "transport-cost",
+      "title": "What if transportation costs increase?",
+      "what": "Supported in Decision Workbench as a cost multiplier on an existing inbound or outbound lane. It is not a configurable budget or a new-route design feature.",
+      "why": "Cost increases can change preferred routes or supply allocation and may change service when cost and shortage penalties compete.",
+      "when": "For a revised freight quote, surcharge or transport-cost stress test.",
+      "steps": [
+        "Open Decision Workbench with the intended baseline and strategy.",
+        "Add Transportation cost, choose inbound or outbound and select an existing source/destination pair.",
+        "Enter the factor: 1.20 means a 20% increase, while 1.00 keeps the baseline unchanged. This multiplier field is not the percentage field used by the constraint wizard.",
+        "Evaluate Sequence and review the baseline and intervention result.",
+        "Compare freight cost, total physical cost, lane flows and service, then save the sequence if it should be reused."
+      ],
+      "example": "Illustrative assumption: a lane cost of EUR 1.00 per unit multiplied by 1.20 becomes EUR 1.20. No particular cost saving or rerouting outcome is guaranteed.",
+      "interpretation": "The optimizer may retain the route if alternatives are infeasible or more expensive. A cost-first strategy can also alter the service trade-off; keep strategy changes separate when isolating the surcharge effect.",
+      "decision": "Confirm the quote and assess whether any modeled rerouting is operationally acceptable before recommending it.",
+      "mistakes": [
+        "Entering 20 rather than 1.20 in a factor field.",
+        "Expecting the Manual Constraint Builder to contain a freight-cost editing category.",
+        "Creating an arbitrary route that the source network does not contain.",
+        "Reading lower total cost without checking shortage."
+      ],
+      "related": [
+        {
+          "chapter": "results",
+          "section": "costs",
+          "label": "Interpret cost components"
+        },
+        {
+          "chapter": "scenarios",
+          "section": "decision-workbench",
+          "label": "Read sequence deltas"
+        }
+      ]
+    },
+    {
+      "id": "capacity-reduction",
+      "title": "What if production capacity decreases?",
+      "what": "Supported as a tighter business production bound for selected plants, SKUs and weeks; Decision Workbench also supports hypothetical source-input capacity multipliers.",
+      "why": "The two workflows answer related but different questions. Workbench business targets cannot relax original physical limits, while a Decision Workbench intervention explicitly changes the hypothetical input snapshot.",
+      "when": "For a capacity derating, reduced availability or a temporary production constraint.",
+      "steps": [
+        "For a business restriction, choose Production Capacity in Manual Constraint Builder and select the relevant plant/SKUs/weeks.",
+        "Choose Reduce by percentage and enter the reduction against the scenario's fixed baseline.",
+        "Review the resulting quantity and select Mandatory, or an available supported flexible classification if this is genuinely a business target rather than an inviolable physical limit.",
+        "Run and inspect shared labor/material use, fulfilled demand, shortage and inventory.",
+        "If testing an explicit new physical-capacity assumption in Decision Workbench, label it as a hypothetical input change and preserve the original baseline separately."
+      ],
+      "example": "Illustrative arithmetic: reducing a 10,000-unit weekly baseline bound by 30% creates a 7,000-unit business upper bound. Repeating the run still uses 7,000; it does not reduce 7,000 by another 30%.",
+      "interpretation": "Capacity may not be the binding limit: labor, components, eligibility, supplier supply or transport can prevent any service improvement from a different production cap.",
+      "decision": "Focus recovery effort on the resource whose justified change improves the actual modeled outcome.",
+      "mistakes": [
+        "Assuming every capacity increase in the constraint wizard creates new physical capacity.",
+        "Compounding repeated percentage runs.",
+        "Reducing only capacity while overlooking conflicting minimum targets.",
+        "Using a flexible target for a physical restriction that must never be violated."
+      ],
+      "related": [
+        {
+          "chapter": "results",
+          "section": "capacity",
+          "label": "Capacity interpretation"
+        },
+        {
+          "chapter": "faq",
+          "section": "constraints-questions",
+          "label": "Constraint behavior"
+        }
+      ]
+    },
+    {
+      "id": "safety-stock-change",
+      "title": "What if safety-stock targets increase?",
+      "what": "Supported as configurable inventory targets for selected DCs/SKUs/weeks; original source safety stock remains a terminal mandatory lower bound.",
+      "why": "A larger buffer can protect a chosen inventory target but may require production and freight or compete with current demand.",
+      "when": "For a buffer-policy review or a temporary protection requirement.",
+      "steps": [
+        "Create an isolated scenario and choose Safety Stock.",
+        "Select the existing DC and SKU, choose the supported minimum/percentage operation and explicit weeks.",
+        "Review the baseline target and proposed level; decide whether this additional business target is mandatory or flexible.",
+        "Run and inspect target compliance, closing stock, physical cost, service and any soft penalty.",
+        "For a simple original terminal-target input change, Decision Workbench's Safety stock intervention sets a new quantity in that hypothetical snapshot; do not confuse it with automatic safety-stock optimization."
+      ],
+      "example": "Illustrative target: a 20-case baseline safety target increased by 50% becomes 30 cases. A weekly workbench target and the original horizon-end safety target can both apply.",
+      "interpretation": "The system tests the configured target; it does not calculate an optimal safety-stock policy from forecast uncertainty. More target stock can lower current service or make a hard configuration infeasible.",
+      "decision": "Choose a buffer justified by service risk and supply behavior, and document the modeled cost/service trade-off.",
+      "mistakes": [
+        "Calling a user-entered target an optimized statistical safety-stock recommendation.",
+        "Assuming the original terminal minimum disappears when another rule is edited.",
+        "Setting exact stock below an existing mandatory minimum.",
+        "Ignoring the selected weeks."
+      ],
+      "related": [
+        {
+          "chapter": "results",
+          "section": "inventory-results",
+          "label": "Inventory evidence"
+        },
+        {
+          "chapter": "results",
+          "section": "minimum-service",
+          "label": "Soft-target interpretation"
+        }
+      ]
+    },
+    {
+      "id": "new-customer",
+      "title": "What if a new customer is introduced?",
+      "what": "Individual customer/order creation and customer-specific delivery constraints are not implemented in the compact market-level demand model.",
+      "why": "Presenting an aggregated market demand increase as a modeled customer onboarding decision would overstate what the solver validated.",
+      "when": "When sales needs to assess the volume impact of a potential new customer.",
+      "steps": [
+        "Identify which existing market and SKUs would carry the additional forecast, with the correct quantity unit and weeks.",
+        "Create an isolated market-demand scenario using the supported Demand category or a Demand adjustment intervention.",
+        "Label the scenario as an aggregate volume approximation for a new customer; do not claim customer-order, delivery-calendar or OTIF modeling.",
+        "Run and compare incremental fulfilled quantity, shortage, cost and stock.",
+        "Keep customer onboarding, commercial priorities, requested dates, shelf-life requirements and order-level promises in a separately authorized business process."
+      ],
+      "example": "Illustrative proxy: a potential customer adds 200 cases per week of an existing SKU in Germany. The scenario can test adding that volume to Germany's demand; it cannot represent a separate customer identity and delivery promise.",
+      "interpretation": "The result measures aggregate market exposure under a stated assumption. It does not certify that the specific new customer's orders can be served on time.",
+      "decision": "Use the approximation for a preliminary supply conversation, then perform the missing customer-level validation before accepting a commitment.",
+      "mistakes": [
+        "Inventing a customer selector that the actual solver does not support.",
+        "Treating a market priority weight as a contractual customer-service guarantee.",
+        "Adding a new market/SKU without complete master data and lanes.",
+        "Reporting modeled fill rate as the new customer's OTIF."
+      ],
+      "related": [
+        {
+          "chapter": "results",
+          "section": "unavailable-kpis",
+          "label": "Unavailable customer KPIs"
+        },
+        {
+          "chapter": "faq",
+          "section": "model-limits",
+          "label": "What the model does not cover"
+        }
+      ]
+    },
+    {
+      "id": "stock-shortage",
+      "title": "What if opening inventory is lower than expected?",
+      "what": "Supported as an opening finished-goods inventory input change at an existing DC/SKU. The workbench opening-inventory category applies at week 1 only.",
+      "why": "A stock discrepancy can increase immediate production needs or unmet demand, especially when inbound transit consumes early planning periods.",
+      "when": "After an inventory count, stock correction or a clearly labeled stock-availability stress test.",
+      "steps": [
+        "Record the validated available opening quantity and separate reserved, damaged or expired stock in your business assessment.",
+        "Create an isolated scenario and select Inventory in the constraint builder, or Opening inventory in Decision Workbench.",
+        "Set the exact opening quantity at the selected DC/SKU; use week 1 for the opening-inventory workbench category.",
+        "Run and inspect early-week service, required production, shipments and final buffers.",
+        "Treat the model's stock correction as an assumption; do not claim it generated a loss transaction, stock reservation release or expiry disposal."
+      ],
+      "example": "Illustrative input: recorded usable stock falls from 1,000 to 600 cases. Enter 600 as the new opening stock. Whether the 400-case reduction creates shortage depends on actual demand and feasible replenishment.",
+      "interpretation": "Stockouts can result from timing as well as insufficient total supply. A high horizon-end fill rate does not erase an early-period shortage.",
+      "decision": "Validate the discrepancy, evaluate feasible recovery and communicate any unresolved near-term service gap.",
+      "mistakes": [
+        "Applying an opening-stock change to an arbitrary later week.",
+        "Entering total stock when only usable stock should be available.",
+        "Assuming finished-goods opening stock includes raw-material opening stock.",
+        "Describing aggregate stock as batch-level FEFO-controlled inventory."
+      ],
+      "related": [
+        {
+          "chapter": "results",
+          "section": "inventory-results",
+          "label": "Inventory interpretation"
+        },
+        {
+          "chapter": "troubleshooting",
+          "section": "timing-and-lead-time",
+          "label": "Timing-related shortages"
+        }
+      ]
+    },
+    {
+      "id": "dc-outage",
+      "title": "What if a distribution centre becomes unavailable?",
+      "what": "There is no one-click facility-closure or strategic DC-activation decision. A temporary flow disruption can be approximated through supported closures of every affected existing inbound/outbound lane.",
+      "why": "A facility outage has consequences beyond transport, including trapped or lost stock and handling constraints, which must not be silently invented.",
+      "when": "For an explicitly bounded test of route access to an existing DC.",
+      "steps": [
+        "List the affected DC's existing inbound and outbound lanes and the outage weeks.",
+        "Create an isolated scenario and add mandatory Sourcing closures for each affected lane and relevant SKU scope.",
+        "Retain a checklist: missing one lane leaves a possible flow path. Do not rely on deselecting a display filter.",
+        "Run and inspect whether alternative existing DC/lane paths can serve the markets and where stock remains trapped.",
+        "State the approximation's limits. A full-horizon closure can conflict with existing mandatory stock targets or other restrictions; do not automatically relax them to force success."
+      ],
+      "example": "Illustrative disruption: all inbound and outbound paths serving DC_ES are closed in weeks 1–2. Existing stock may remain at the DC but cannot be shipped on those closed paths. This does not model a destroyed building, handling labor or inventory write-off.",
+      "interpretation": "The result is a lane-access scenario, not a fully modeled facility outage. Any unavailable warehouse functionality remains outside the calculation.",
+      "decision": "Use the result to identify exposed markets and candidate rerouting, then validate the physical recovery plan and stock accessibility separately.",
+      "mistakes": [
+        "Looking for a nonexistent DC Close action.",
+        "Closing only one of several serving lanes.",
+        "Assuming inaccessible stock was automatically discarded.",
+        "Expecting new transfer lanes or facilities to be created."
+      ],
+      "related": [
+        {
+          "chapter": "scenarios",
+          "section": "plant-outage",
+          "label": "Compare a supported plant closure"
+        },
+        {
+          "chapter": "troubleshooting",
+          "section": "infeasible",
+          "label": "Retain mandatory rules when infeasible"
+        }
+      ]
+    },
+    {
+      "id": "service-change",
+      "title": "What if customer service targets change?",
+      "what": "Supported business service targets constrain fill rate for selected existing market/SKU/week combinations. Native master-data scenarios can also contain aggregate market fill targets.",
+      "why": "A higher mandatory target may require costlier supply or may be impossible; an objective preference alone is not the same as a contractual constraint.",
+      "when": "For a proposed increase in a market's quantity service commitment.",
+      "steps": [
+        "Create an isolated scenario and choose Service Level in Manual Constraint Builder.",
+        "Select the actual market and SKU scope, choose Set minimum value, enter the percent and select weeks.",
+        "Choose Mandatory if the modeled target must be met, or a supported flexible/preferred class with a consciously chosen penalty.",
+        "Run and read actual fill rate, shortage, target violations and cost.",
+        "Keep the distinction between per-SKU/week workbench targets and aggregate native market targets visible. Neither calculates order-level delivery punctuality."
+      ],
+      "example": "Illustrative assumption: a selected market/SKU/week has demand of 1,000 units. A 98% hard target permits at most 20 shortage units for that combination.",
+      "interpretation": "A service-first strategy changes shortage weighting but does not guarantee a particular fill rate. A hard minimum does guarantee the modeled rate only when a feasible solution exists.",
+      "decision": "Accept the target only with a feasible, validated supply response or record the unresolved gap for management escalation.",
+      "mistakes": [
+        "Entering 0.98 when the workbench expects 98 percent.",
+        "Assuming Service first means a guaranteed 100% fill rate.",
+        "Confusing aggregate market service with every individual SKU/week.",
+        "Labeling this target OTIF."
+      ],
+      "related": [
+        {
+          "chapter": "results",
+          "section": "minimum-service",
+          "label": "Service slack and penalties"
+        },
+        {
+          "chapter": "results",
+          "section": "service-and-shortage",
+          "label": "Quantity service measures"
+        }
+      ]
+    },
+    {
+      "id": "inbound-lead-time",
+      "title": "A supported lead-time example: plant to DC",
+      "what": "The Transportation Lead Time workbench category changes an existing inbound plant-to-DC lead time, in whole weeks, for selected departure weeks.",
+      "why": "Arrivals can shift beyond the demand week or even beyond the planning horizon without changing the amount of production capacity.",
+      "when": "For a known transit-time change on an existing inbound lane—not for supplier purchasing dates.",
+      "steps": [
+        "Choose Transportation Lead Time and select an existing inbound lane.",
+        "Choose Set exact value and enter an integer number of weeks. Select the affected departure weeks.",
+        "Keep this scenario input mandatory and review the proposed lead times.",
+        "Run and inspect shortages in early weeks, shipment departures and later service.",
+        "Remember that outbound delivery lead times and supplier order/receipt timing are not implemented by this field."
+      ],
+      "example": "Illustrative timing: a shipment departing in week 1 with a two-week inbound lead time arrives in week 3 of the weekly model. It cannot satisfy week-1 demand without other stock or supply.",
+      "interpretation": "Enough total volume can coexist with a timing-related shortage. The result does not invent an expedited lane or future opening pipeline.",
+      "decision": "Check whether existing stock and modeled alternative routes cover the gap; validate any actual expedition operationally.",
+      "mistakes": [
+        "Using fractional weeks or periods outside the horizon.",
+        "Applying the value to outbound lanes.",
+        "Confusing departure weeks with arrival weeks.",
+        "Calling this a supplier lead-time model."
+      ],
+      "related": [
+        {
+          "chapter": "scenarios",
+          "section": "supplier-lead-time",
+          "label": "Unsupported supplier timing"
+        },
+        {
+          "chapter": "troubleshooting",
+          "section": "timing-and-lead-time",
+          "label": "Investigate timing"
+        }
+      ]
+    },
+    {
+      "id": "decision-workbench",
+      "title": "Interpret incremental and cumulative interventions",
+      "what": "Decision Workbench evaluates an unchanged baseline followed by up to eight ordered, supported input interventions using the same solver.",
+      "why": "The order can matter when a later intervention changes values that an earlier one already adjusted.",
+      "when": "When explaining how successive planning actions change modeled performance.",
+      "steps": [
+        "Add a supported intervention, set its actual entities and parameters, and review the baseline source.",
+        "Duplicate, edit, reorder, enable/disable or remove interventions as needed; disabled items remain in a saved sequence but are excluded from evaluation.",
+        "Save the sequence when it should be reusable; load an owned saved sequence to recover its parameters and source snapshot.",
+        "Choose Evaluate Sequence and inspect each step's calculated result.",
+        "Read incremental impact against the previous feasible step and cumulative impact against the original baseline. Keep the eight-intervention limit and use the explicit Export/report actions separately."
+      ],
+      "example": "Illustrative sequence: reduce a plant capacity assumption, increase a serving lane's capacity assumption, then change freight cost. The final result is not the same evidence as independently testing each edit against the original snapshot.",
+      "interpretation": "An adverse step can show that a recovery action addressed the wrong limit. A failed/infeasible alternative must not be treated as a measured successful endpoint. The AI Supply Planner's independent simulation mode is different: alternatives share one common executed baseline.",
+      "decision": "Retain the sequence that demonstrates the business reasoning, and compare the final alternative against a valid common baseline before selecting it.",
+      "mistakes": [
+        "Reading cumulative deltas as incremental deltas.",
+        "Ignoring disabled interventions or execution order.",
+        "Reusing a saved sequence against a different source without reviewing IDs.",
+        "Assuming generated PowerPoint output is an additional optimization strategy."
+      ],
+      "related": [
+        {
+          "chapter": "results",
+          "section": "screens-and-charts",
+          "label": "Where results appear"
+        },
+        {
+          "chapter": "scenarios",
+          "section": "compare-scenarios",
+          "label": "Compare alternatives"
+        }
+      ]
+    },
+    {
+      "id": "compare-scenarios",
+      "title": "Compare and select an alternative",
+      "what": "Scenario Comparison displays measured baseline/alternative results or explicitly calculates a comparison for selected inputs. It does not optimize merely because the page opens.",
+      "why": "A persuasive comparison requires consistent horizons, SKU and market sets and a clear statement of which assumptions changed.",
+      "when": "Before recommending an alternative in S&OE or S&OP.",
+      "steps": [
+        "Select a baseline and an alternative execution or planning snapshot.",
+        "Check the comparability warning. Different horizons or SKU/market sets are not directly comparable in this workflow.",
+        "Use stored evidence when it exists; choose the explicit Compare action if current inputs require a new calculation.",
+        "Read absolute cost and quantity changes, relative changes where the baseline is nonzero, and fill-rate changes in percentage points.",
+        "Inspect the scenario assumptions and solver status; label unsupported inventory valuation, waste and OTIF as unavailable.",
+        "Record the preferred scenario, evidence timestamp, costs, service outcome and unresolved operational checks."
+      ],
+      "example": "Illustrative comparison: physical cost rises from EUR 100,000 to EUR 105,000 while fill rate rises from 94% to 97%. The cost change is EUR 5,000 or 5%; the service change is 3 pp. These are sample arithmetic values, not application benchmark results.",
+      "interpretation": "A zero baseline has no meaningful percentage-change denominator. An alternative can be financially attractive but operationally infeasible or incomplete; solver status takes precedence over a persuasive narrative.",
+      "decision": "Choose the alternative that best satisfies the agreed service, cost and mandatory-rule requirements, with external operational limitations disclosed.",
+      "mistakes": [
+        "Comparing a four-week result with an eight-week result as if cost were like-for-like.",
+        "Reporting a percentage change from a zero denominator.",
+        "Using a stale result for newly edited assumptions.",
+        "Selecting a scenario based on AI prose instead of measured output."
+      ],
+      "related": [
+        {
+          "chapter": "results",
+          "section": "approval-boundary",
+          "label": "Recommendation and approval"
+        },
+        {
+          "chapter": "planning-routines",
+          "section": "monthly",
+          "label": "Use comparisons in S&OP"
+        }
+      ],
+      "quiz": {
+        "question": "An alternative has attractive estimated cost but an infeasible solver status. What should the planner do?",
+        "options": [
+          "Recommend it because cost is lower",
+          "Treat it as no feasible plan and investigate the incompatible assumptions",
+          "Replace the missing result with zero shortage"
+        ],
+        "answer": 1,
+        "explanation": "There is no valid feasible alternative to recommend. Preserve the actual status and investigate the model assumptions without silently relaxing mandatory rules."
+      }
+    }
+  ]
+}

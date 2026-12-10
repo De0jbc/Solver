@@ -1,0 +1,454 @@
+{
+  "version": 1,
+  "routes": [
+    {
+      "route": "dashboard",
+      "chapter": "results",
+      "section": "",
+      "title": "Executive Overview",
+      "explanation": "Review measured fill rate, modeled cost and shortages from the selected execution. Missing results are shown as unavailable."
+    },
+    {
+      "route": "alerts",
+      "chapter": "results",
+      "section": "",
+      "title": "Planning alerts",
+      "explanation": "Investigate measured shortages, binding limits and data readiness. Alerts describe model evidence; they do not prove an operational root cause."
+    },
+    {
+      "route": "network",
+      "chapter": "master-data",
+      "section": "locations-and-lanes",
+      "title": "Supply chain network",
+      "explanation": "The optimizer uses the existing plant-to-DC and DC-to-market lanes. A displayed plant filter does not close a plant."
+    },
+    {
+      "route": "planning",
+      "chapter": "quick-start",
+      "section": "ten-minute-workflow",
+      "title": "Guided Planning",
+      "explanation": "Follow scope, data, objectives, business rules, execution and review. A successful validation checks inputs; feasibility is determined by the solver."
+    },
+    {
+      "route": "planning-studio",
+      "chapter": "running-solver",
+      "section": "standard-and-ai-run",
+      "title": "Planning Studio",
+      "explanation": "AI-assisted and manual modes share the active context and solver. Validate before running; review measured outcomes and the execution status."
+    },
+    {
+      "route": "decisions",
+      "chapter": "objectives-constraints",
+      "section": "choose-a-policy",
+      "title": "Decision Configuration",
+      "explanation": "The catalogue describes decision domains and support levels. Only implemented controls change the model; unsupported configuration modes stay unavailable."
+    },
+    {
+      "route": "decision-lab",
+      "chapter": "scenarios",
+      "section": "",
+      "title": "Decision Workbench",
+      "explanation": "Build up to eight supported interventions, evaluate their sequence and compare actual optimized outcomes against the baseline."
+    },
+    {
+      "route": "scenarios",
+      "chapter": "scenarios",
+      "section": "",
+      "title": "Active Scenarios",
+      "explanation": "Keep a named baseline and create separate alternatives. Scenario and execution evidence must refer to the same input and constraint version."
+    },
+    {
+      "route": "before-after",
+      "chapter": "scenarios",
+      "section": "",
+      "title": "Scenario Comparison",
+      "explanation": "Compare saved actual results on cost, service and shortage. Check demand, horizon, objective and constraint differences before preferring a scenario."
+    },
+    {
+      "route": "ai",
+      "chapter": "ai-assistant",
+      "section": "",
+      "title": "AI Supply Planner",
+      "explanation": "Ask a business question, review candidate actions and validate them. AI text is guidance; only the mathematical solver produces a plan."
+    },
+    {
+      "route": "constraint-assistant",
+      "chapter": "ai-assistant",
+      "section": "",
+      "title": "AI Constraint Assistant",
+      "explanation": "Natural language produces structured candidate constraints. Review entities, units, weeks and importance before confirming any rule."
+    },
+    {
+      "route": "prompt-catalogue",
+      "chapter": "ai-assistant",
+      "section": "",
+      "title": "Prompt Catalogue",
+      "explanation": "Find an accessible prompt, supply typed parameters and review its rendered text. Visibility and execution permissions are enforced by the backend."
+    },
+    {
+      "route": "prompt-playground",
+      "chapter": "ai-assistant",
+      "section": "",
+      "title": "Prompt Playground",
+      "explanation": "Test a prompt using the selected provider and authorized scenario evidence. A text response does not itself execute optimization."
+    },
+    {
+      "route": "constraints",
+      "chapter": "objectives-constraints",
+      "section": "supported-rule-catalogue",
+      "title": "Active business rules",
+      "explanation": "Review enabled constraints, scope and effective weeks. Hard rules can make the model infeasible; soft penalties are available only for supported categories."
+    },
+    {
+      "route": "constraint-builder",
+      "chapter": "objectives-constraints",
+      "section": "mandatory-flexible-preferred",
+      "title": "Manual Constraint Builder",
+      "explanation": "Select a supported category, entities, operation, period and importance. Percentages always use the selected immutable baseline."
+    },
+    {
+      "route": "constraint-violations",
+      "chapter": "objectives-constraints",
+      "section": "conflicts-and-governance",
+      "title": "Constraint Violations",
+      "explanation": "Review measured slack or violations after solving. Conflicting hard rules are blockers; a soft violation can be the least costly feasible trade-off."
+    },
+    {
+      "route": "objectives",
+      "chapter": "objectives-constraints",
+      "section": "choose-a-policy",
+      "title": "Objectives and KPIs",
+      "explanation": "Balanced, Service first and Cost first are the executable strategies. Catalogue objective descriptions do not create arbitrary solver weights."
+    },
+    {
+      "route": "master-data",
+      "chapter": "master-data",
+      "section": "",
+      "title": "Master Data",
+      "explanation": "Inspect canonical products, plants, locations, lanes, demand and inventory. Keep units consistent and identifiers exact."
+    },
+    {
+      "route": "data-import",
+      "chapter": "data-validation",
+      "section": "choose-the-integration-path",
+      "title": "CSV Input Gateway",
+      "explanation": "CSV staging checks structure and headers. STAGED_ONLY means the uploaded files have not been compiled into a solver-ready dataset."
+    },
+    {
+      "route": "data-quality",
+      "chapter": "data-validation",
+      "section": "fix-validation-errors",
+      "title": "Data Quality",
+      "explanation": "Resolve missing keys, unknown references, wrong array lengths and invalid values before optimization. Structural validity does not guarantee feasible capacity."
+    },
+    {
+      "route": "sample-data",
+      "chapter": "case-study",
+      "section": "business-and-inputs",
+      "title": "Sample Datasets",
+      "explanation": "Use a solver-ready bounded dataset or the separate Academy JSON case. Reference enterprise datasets cannot yet run directly."
+    },
+    {
+      "route": "analytics",
+      "chapter": "results",
+      "section": "",
+      "title": "Operational Analytics",
+      "explanation": "Read actual weekly demand, fulfilled volume, shortages and production. Closing stock is available; weekly inventory projections and order OTIF are not."
+    },
+    {
+      "route": "solver-steps",
+      "chapter": "running-solver",
+      "section": "status-and-diagnostics",
+      "title": "Solver Diagnostics",
+      "explanation": "Inspect actual engine status, execution stages and model statistics. Queue/running states are not completed results."
+    },
+    {
+      "route": "reports",
+      "chapter": "results",
+      "section": "",
+      "title": "Report Center",
+      "explanation": "Generate an explanation from selected actual scenario evidence. Provider failures or stale evidence must be addressed before using a management narrative."
+    },
+    {
+      "route": "approvals",
+      "chapter": "planning-routines",
+      "section": "",
+      "title": "Plan Approvals",
+      "explanation": "Recommendations remain drafts until reviewed. The current approval/publication flow is a demonstration and publishes a mock operational event."
+    },
+    {
+      "route": "administration",
+      "chapter": "troubleshooting",
+      "section": "",
+      "title": "Workspace Settings",
+      "explanation": "Administrator settings control supported workspace defaults. User account administration and provider secrets remain server-side responsibilities."
+    },
+    {
+      "route": "prompt-management",
+      "chapter": "ai-assistant",
+      "section": "",
+      "title": "AI Prompt Management",
+      "explanation": "Create, version, parameterize, test and share prompts within your permissions. Private prompts remain visible to their owner."
+    },
+    {
+      "route": "readiness",
+      "chapter": "troubleshooting",
+      "section": "",
+      "title": "Implementation Readiness",
+      "explanation": "Check capability support, validation gaps and execution readiness. Partial or missing implementation is not production certification."
+    },
+    {
+      "route": "help",
+      "chapter": "quick-start",
+      "section": "prepare-your-first-run",
+      "title": "Help Center",
+      "explanation": "Search local chapters, use learning examples and open contextual explanations without depending on an AI provider."
+    }
+  ],
+  "fields": [
+    {
+      "key": "demand",
+      "labels": [
+        "Demand",
+        "Forecast demand",
+        "Total demand",
+        "Demanda"
+      ],
+      "chapter": "demand-planning",
+      "section": "demand-as-an-input",
+      "title": "Demand",
+      "explanation": "The model uses non-negative demand per market, SKU and week. It does not infer a statistical forecast or import dated customer orders.",
+      "source": "backend/solver.py",
+      "needle": "demand"
+    },
+    {
+      "key": "fill-rate",
+      "labels": [
+        "Customer fill rate",
+        "Fill rate",
+        "Service level",
+        "Demand fulfillment",
+        "Nivel de servicio"
+      ],
+      "chapter": "results",
+      "section": "",
+      "title": "Modeled fill rate",
+      "explanation": "Fulfilled units divided by demand units, expressed as a percentage. This is aggregate volume service, not order-level on-time in-full delivery.",
+      "source": "backend/solver.py",
+      "needle": "fill_rate"
+    },
+    {
+      "key": "cost",
+      "labels": [
+        "Total supply chain cost",
+        "Total modeled cost",
+        "Physical cost",
+        "Supply chain cost"
+      ],
+      "chapter": "results",
+      "section": "",
+      "title": "Modeled supply chain cost",
+      "explanation": "Review production, procurement, freight and inventory holding components. Physical cost excludes shortage/soft-rule penalties used by the objective.",
+      "source": "backend/solver.py",
+      "needle": "physical_cost_eur"
+    },
+    {
+      "key": "shortage",
+      "labels": [
+        "Shortage",
+        "Shortages",
+        "Unfulfilled demand"
+      ],
+      "chapter": "results",
+      "section": "",
+      "title": "Unfulfilled demand",
+      "explanation": "Demand not supplied within the modeled network and horizon. Compare shortage by market, SKU and week before selecting a corrective action.",
+      "source": "backend/solver.py",
+      "needle": "shortage"
+    },
+    {
+      "key": "capacity",
+      "labels": [
+        "Production capacity",
+        "Capacity",
+        "Weekly capacity",
+        "Capacidad"
+      ],
+      "chapter": "production-capacity",
+      "section": "capacity-bases",
+      "title": "Production capacity",
+      "explanation": "Plant capacity is applied per SKU per week; labor is a separate shared limit. Raising one planning limit cannot create physical resources.",
+      "source": "backend/solver.py",
+      "needle": "capacity"
+    },
+    {
+      "key": "hours",
+      "labels": [
+        "Labor hours",
+        "Available hours",
+        "Production calendar"
+      ],
+      "chapter": "production-capacity",
+      "section": "calendars-and-alternatives",
+      "title": "Shared labor and calendar",
+      "explanation": "Available plant hours bound total SKU production using labor-hours-per-unit. Calendar rules change supported weekly hours.",
+      "source": "backend/solver.py",
+      "needle": "labor_hours"
+    },
+    {
+      "key": "opening",
+      "labels": [
+        "Opening inventory",
+        "Opening stock"
+      ],
+      "chapter": "inventory",
+      "section": "opening-and-projected-stock",
+      "title": "Opening inventory",
+      "explanation": "Inventory available at the start of week one. Repeated weekly opening stock would count the same supply more than once.",
+      "source": "backend/solver.py",
+      "needle": "opening_inventory"
+    },
+    {
+      "key": "safety",
+      "labels": [
+        "Safety stock",
+        "Safety stock target"
+      ],
+      "chapter": "inventory",
+      "section": "safety-and-coverage",
+      "title": "Safety stock targets",
+      "explanation": "Original baseline safety stock applies at the horizon end. Additional supported workbench stock targets can apply in selected weeks; review their importance and any measured violations.",
+      "source": "backend/solver.py",
+      "needle": "safety_stock"
+    },
+    {
+      "key": "inventory-cost",
+      "labels": [
+        "Inventory holding cost",
+        "Holding cost",
+        "Inventory value"
+      ],
+      "chapter": "inventory",
+      "section": "inventory-cost-and-limits",
+      "title": "Inventory holding versus value",
+      "explanation": "Holding cost charges modeled stored units over time. Monetary inventory valuation is unavailable and cannot be inferred from that charge.",
+      "source": "backend/solver.py",
+      "needle": "holding_cost_eur"
+    },
+    {
+      "key": "transport",
+      "labels": [
+        "Transportation capacity",
+        "Transportation lane",
+        "Lane capacity",
+        "Freight cost",
+        "Transportation cost"
+      ],
+      "chapter": "master-data",
+      "section": "locations-and-lanes",
+      "title": "Transportation lanes",
+      "explanation": "Existing lane capacity and cost apply to supported flows. No arbitrary new routing or vehicle scheduling is performed.",
+      "source": "backend/solver.py",
+      "needle": "freight_cost_eur"
+    },
+    {
+      "key": "lead-time",
+      "labels": [
+        "Lead time",
+        "Transportation lead time",
+        "Lead periods"
+      ],
+      "chapter": "supply-planning",
+      "section": "distribution-and-timing",
+      "title": "Lead time",
+      "explanation": "Inbound lane lead_periods delay arrival in whole planning weeks. Supplier reference lead time does not create dated purchase receipts.",
+      "source": "backend/solver.py",
+      "needle": "lead_periods"
+    },
+    {
+      "key": "policy",
+      "labels": [
+        "Objective strategy",
+        "Policy",
+        "Planning policy",
+        "Optimization strategy"
+      ],
+      "chapter": "objectives-constraints",
+      "section": "choose-a-policy",
+      "title": "Objective strategy",
+      "explanation": "Choose Balanced, Service first or Cost first. Compare actual cost and shortage because the policy changes trade-off weighting.",
+      "source": "backend/solver.py",
+      "needle": "shortage_penalty"
+    },
+    {
+      "key": "hardness",
+      "labels": [
+        "Importance",
+        "Hard constraint",
+        "Constraint importance",
+        "Hard / soft"
+      ],
+      "chapter": "objectives-constraints",
+      "section": "mandatory-flexible-preferred",
+      "title": "Rule importance",
+      "explanation": "A hard rule must hold in a feasible solution. Soft or preference rules use penalties only where modeled; physical balances remain mandatory.",
+      "source": "backend/solver.py",
+      "needle": "workspace_constraints"
+    },
+    {
+      "key": "bom",
+      "labels": [
+        "BOM",
+        "Bill of materials",
+        "Materials"
+      ],
+      "chapter": "master-data",
+      "section": "products-and-bom",
+      "title": "Bill of materials",
+      "explanation": "The BOM links finished SKU production to component use. Wrong component coefficients can make material requirements or production feasibility misleading.",
+      "source": "backend/solver.py",
+      "needle": "bom"
+    },
+    {
+      "key": "production",
+      "labels": [
+        "Production",
+        "Total production",
+        "Recommended production"
+      ],
+      "chapter": "production-capacity",
+      "section": "production-plan-review",
+      "title": "Recommended production",
+      "explanation": "Review quantity by plant, SKU and week, plus line decisions when present. A recommended quantity is not an approved dispatch instruction.",
+      "source": "backend/solver.py",
+      "needle": "production_by_line"
+    }
+  ],
+  "capabilityReferences": [
+    {
+      "source": "backend/static/enterprise-core.js",
+      "needle": "planning-studio",
+      "description": "Shared route registry"
+    },
+    {
+      "source": "backend/enterprise_ui.py",
+      "needle": "/execute",
+      "description": "Shared solver orchestration"
+    },
+    {
+      "source": "backend/constraint_workbench.py",
+      "needle": "/scenarios",
+      "description": "Isolated owner-scoped scenario creation"
+    },
+    {
+      "source": "backend/static/enterprise-copilot.js",
+      "needle": "SpeechRecognition",
+      "description": "Browser-dependent voice recognition"
+    },
+    {
+      "source": "backend/app.py",
+      "needle": "STAGED_ONLY",
+      "description": "CSV staging is not solver ingestion"
+    }
+  ]
+}

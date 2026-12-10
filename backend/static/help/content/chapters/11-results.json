@@ -1,0 +1,453 @@
+{
+  "id": "results",
+  "title": "Understanding Optimization Results",
+  "summary": "Read measured results, distinguish business costs from penalties, diagnose constrained service and separate recommendations from approved plans.",
+  "level": "beginner",
+  "minutes": 24,
+  "sections": [
+    {
+      "id": "results-first",
+      "title": "Start with status and the correct planning context",
+      "what": "A result belongs to a specific executed dataset, scenario, horizon and strategy. It is an output from the mathematical solver, not an AI prediction.",
+      "why": "A valid calculation can still be irrelevant if it describes yesterday's inputs or another scenario. Status and context must be checked before interpreting any KPI.",
+      "when": "Every time you open Executive Overview, Shared solver results in Planning Studio, Operational Analytics or a saved execution.",
+      "steps": [
+        "Read the active dataset and synthetic-data label, scenario identifier, weekly horizon and optimization strategy.",
+        "Check the last execution and its status. Completed execution records contain an optimal solver result; infeasible and failed records do not supply a usable replacement plan.",
+        "Look for Results Outdated or STALE_CONFIGURATION after input, strategy or constraint changes.",
+        "Open Solver Diagnostics when you need the actual execution trace. Opening a results page does not itself execute optimization.",
+        "Use the current execution's scenario inputs when explaining a chart. Do not mix an old result with a newly edited working snapshot."
+      ],
+      "example": "Illustrative reading exercise: an execution completed at 09:00; at 09:15 you increased demand. The 09:00 fill rate remains historical evidence and must not be presented as the new demand scenario's result.",
+      "interpretation": "Completed means a solver calculation succeeded. Validated means structural checks and supported conflict checks passed; it does not prove that the model has a feasible solution. An outdated result is not automatically wrong, but it no longer demonstrates the current configuration.",
+      "decision": "Run the updated scenario explicitly, or deliberately return to the historical configuration before presenting its results.",
+      "mistakes": [
+        "Treating validation as proof of feasibility.",
+        "Reading an infeasible run as zero cost or zero demand.",
+        "Assuming a successful calculation is operational approval.",
+        "Comparing values with different units or horizons."
+      ],
+      "related": [
+        {
+          "chapter": "troubleshooting",
+          "section": "execution-states",
+          "label": "Understand execution states"
+        },
+        {
+          "chapter": "scenarios",
+          "section": "compare-scenarios",
+          "label": "Compare like-for-like scenarios"
+        }
+      ]
+    },
+    {
+      "id": "service-and-shortage",
+      "title": "Demand, fulfillment, fill rate and shortage",
+      "what": "The service measures describe quantities delivered to markets over the selected planning periods. Unfulfilled demand is recorded explicitly instead of disappearing from the plan.",
+      "why": "Service and cost must be read together: a cheap plan that leaves important demand unserved may not meet the business requirement.",
+      "when": "When evaluating a demand increase, capacity disruption, service-first strategy or proposed recovery action.",
+      "steps": [
+        "Read total demand, fulfilled demand and unmet demand for the same execution.",
+        "Use Customer Fill Rate for the aggregate quantity result and service-by-market rows to locate low-service markets.",
+        "Inspect the weekly demand-versus-supply chart for the timing of the gap.",
+        "Check SKU-specific and weekly flow evidence where available before concluding that every product has the aggregate fill rate.",
+        "Review market priorities and hard minimum service rules if the allocation differs from your commercial expectations."
+      ],
+      "example": "Illustrative arithmetic only: demand of 10,000 cases and shortage of 600 cases gives fulfilled demand of 9,400 cases and fill rate of 94%. Raising fill rate from 94% to 97% improves it by 3 percentage points; the relative increase is about 3.19%.",
+      "interpretation": "Higher fill rate and lower shortage are usually favourable, subject to modeled cost and feasibility. Aggregate service is demand-weighted: it can hide a severe shortage in a small market. Zero modeled demand is displayed with a 100% fill-rate convention, not proof of actual customer delivery performance.",
+      "decision": "Prioritize the affected market/SKU/week, test an available production or transport response, and verify the resulting service improvement with a new run.",
+      "mistakes": [
+        "Averaging market percentages without demand weights.",
+        "Calling fill rate OTIF.",
+        "Interpreting weekly shortage as a confirmed supplier root cause.",
+        "Assuming unfulfilled demand automatically carries forward as backlog; the model records shortage in the affected period."
+      ],
+      "related": [
+        {
+          "chapter": "results",
+          "section": "minimum-service",
+          "label": "Read minimum-service targets"
+        },
+        {
+          "chapter": "scenarios",
+          "section": "demand-increase",
+          "label": "Demand rises by 20%"
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Measure",
+            "Calculation",
+            "Unit",
+            "Interpretation"
+          ],
+          "rows": [
+            [
+              "Demand",
+              "Sum of selected market × SKU × week demand inputs",
+              "Dataset quantity unit, such as cases",
+              "Business requirement supplied to the model"
+            ],
+            [
+              "Fulfilled demand",
+              "Demand − shortage",
+              "Same quantity unit as demand",
+              "Modeled quantities supplied to markets"
+            ],
+            [
+              "Unmet demand / shortage",
+              "Sum of shortage quantities",
+              "Same quantity unit as demand",
+              "Demand not fulfilled within its model period"
+            ],
+            [
+              "Quantity fill rate",
+              "100 × (demand − shortage) / demand",
+              "Percent",
+              "Demand-weighted quantity service; not order-level punctuality"
+            ]
+          ]
+        }
+      ],
+      "quiz": {
+        "question": "Fill rate rises from 92% to 96%. What is its absolute service improvement?",
+        "options": [
+          "4 percentage points",
+          "4 cases",
+          "A confirmed 4% OTIF improvement"
+        ],
+        "answer": 0,
+        "explanation": "Subtract the two percentages to obtain a four-percentage-point improvement. No order-level OTIF calculation is available."
+      }
+    },
+    {
+      "id": "costs",
+      "title": "Modeled costs and optimization penalties",
+      "what": "Physical cost is the sum of supported production, purchasing, freight and inventory-holding cost terms. The optimization objective also includes shortage penalties and supported soft-constraint penalties.",
+      "why": "Financial interpretation becomes misleading if penalty weights are reported as cash spend, or if carrying cost is labeled as the monetary value of inventory.",
+      "when": "When selecting a cost/service trade-off, explaining an executive cost chart or comparing strategies.",
+      "steps": [
+        "Read Total Supply Chain Cost as modeled physical cost in EUR for the selected horizon.",
+        "Reconcile its breakdown with production, inbound/outbound freight, finished-goods holding, and—when supplier purchasing is modeled—procurement and raw-material holding.",
+        "Check that the dataset contains the relevant cost rates. Synthetic fixture rates are training assumptions, not validated commercial budgets.",
+        "Use objective-with-penalties only to understand optimization trade-offs. Keep it separate from physical cash-cost reporting.",
+        "Compare the same horizon and scenario dimensions before reporting a cost saving."
+      ],
+      "example": "Illustrative arithmetic only: EUR 20,000 production + EUR 3,000 purchasing + EUR 4,000 freight + EUR 500 finished-goods holding + EUR 50 raw-material holding = EUR 27,550 modeled physical cost. A shortage penalty of EUR-weighted 8,000 is an objective term, not another supplier invoice.",
+      "interpretation": "A lower physical cost is favourable only if service, mandatory rules and the completeness of modeled costs are acceptable. The total excludes unsupported financial concepts such as full inventory valuation, waste disposal, working capital and contribution margin.",
+      "decision": "Report which cost terms are included and the associated service result. Escalate missing real cost rates before using a synthetic result for a commercial commitment.",
+      "mistakes": [
+        "Reporting objective penalties as actual spend.",
+        "Calling holding cost inventory value.",
+        "Assuming all transportation fixed costs or disposal costs are included.",
+        "Using cost-first as a promise of the cheapest possible fully served operational plan."
+      ],
+      "related": [
+        {
+          "chapter": "results",
+          "section": "unavailable-kpis",
+          "label": "Recognize unavailable financial measures"
+        },
+        {
+          "chapter": "scenarios",
+          "section": "transport-cost",
+          "label": "Transportation cost increases"
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Output",
+            "Calculation basis",
+            "Unit / availability"
+          ],
+          "rows": [
+            [
+              "Production cost",
+              "Production quantity × plant unit production cost",
+              "EUR"
+            ],
+            [
+              "Freight cost",
+              "Inbound and outbound quantity × the corresponding variable lane cost",
+              "EUR"
+            ],
+            [
+              "Finished-goods holding cost",
+              "Sum of end-of-week finished stock × modeled holding rate; current base rate is 0.05",
+              "EUR over the horizon"
+            ],
+            [
+              "Procurement cost",
+              "Purchase quantity × supplier-source unit price",
+              "EUR when supplier purchasing is represented"
+            ],
+            [
+              "Raw-material holding cost",
+              "Raw-stock quantity × configured material holding rate",
+              "EUR when raw-stock variables are represented"
+            ],
+            [
+              "Physical cost",
+              "Sum of the supported physical components above",
+              "EUR; excludes shortage and soft-rule penalties"
+            ],
+            [
+              "Objective with penalties",
+              "Physical terms + weighted shortage + supported soft-rule penalties",
+              "Optimization score with EUR-like coefficients; not a cash-cost statement"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "capacity",
+      "title": "Labor, production and transportation utilization",
+      "what": "Capacity evidence shows which modeled bounds are heavily used. Labor is shared across products, whereas the compact production and lane capacity bounds apply per SKU per week.",
+      "why": "Confusing a per-SKU bound with a shared factory total can create false bottlenecks or incorrect claims that the solver exceeded capacity.",
+      "when": "When the plan shows shortage, when evaluating a capacity change, or when deciding which plant or lane needs investigation.",
+      "steps": [
+        "Use the shared Labor Utilization card and plant labor table for total consumed versus available hours.",
+        "For lanes, inspect peak SKU, peak week, peak quantity and lane capacity together. The reported lane utilization is based on that peak SKU-week quantity.",
+        "Read native production quantities and, for compatible master-data samples, Production by Line output.",
+        "Treat a near-binding resource as a review candidate rather than a proven root cause. The overview's 99.5% threshold is an alert convention.",
+        "If you use the legacy plant production-utilization figure, read its definition: total production across SKUs is divided by the summed nominal plant capacity series. It may exceed 100% because the underlying bound is per SKU."
+      ],
+      "example": "Illustrative example: two SKUs can each produce 50 units under a per-SKU 50-unit bound, provided their combined labor and material use fits shared limits. Their total production of 100 does not violate that per-SKU bound.",
+      "interpretation": "High shared labor or lane peak utilization can indicate little flexibility. Low utilization can be appropriate when demand is low, another resource is constrained, stock is available or production would be uneconomic. A line quantity table is not a reconciled line-utilization KPI.",
+      "decision": "Test a specific, justified resource change and evaluate whether service actually improves. Do not add capacity solely to make utilization look higher.",
+      "mistakes": [
+        "Adding different SKUs' lane flows and comparing the sum with a per-SKU bound.",
+        "Calling all production utilization percentages shared plant utilization.",
+        "Assuming idle capacity proves an optimization error.",
+        "Treating a warning threshold as a contractual operational limit."
+      ],
+      "related": [
+        {
+          "chapter": "scenarios",
+          "section": "capacity-reduction",
+          "label": "Capacity decreases"
+        },
+        {
+          "chapter": "troubleshooting",
+          "section": "unexpected-allocation",
+          "label": "Unexpected or low production"
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Measure",
+            "Formula / basis",
+            "Unit",
+            "Use with care"
+          ],
+          "rows": [
+            [
+              "Shared labor utilization",
+              "100 × Σ(production × SKU labor hours) / Σavailable plant labor hours",
+              "Percent",
+              "Uses all modeled SKUs sharing the plant's labor"
+            ],
+            [
+              "Lane peak utilization",
+              "100 × largest SKU-week lane quantity / lane capacity",
+              "Percent",
+              "The numerator is a peak, not total shipments over the horizon"
+            ],
+            [
+              "Legacy production utilization",
+              "100 × total plant production / Σnominal plant capacity by week",
+              "Percent",
+              "Can exceed 100% across multiple SKUs; not a shared-capacity guarantee"
+            ],
+            [
+              "Production by line",
+              "Selected line × SKU × week production quantity",
+              "Dataset quantity unit",
+              "Available only when line options are modeled; sequencing remains unsupported"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inventory-results",
+      "title": "Closing inventory, buffers and coverage",
+      "what": "Inventory results describe finished goods remaining at distribution centres at the horizon end. Supplier-enabled scenarios can also report closing raw-material inventory by plant and component.",
+      "why": "A low shortage figure can depend on consuming opening stock. A closing buffer above safety stock is not automatically excess, and its financial value is not calculated.",
+      "when": "When evaluating replenishment, a safety-stock change, stock loss, MOQ effects or demand growth.",
+      "steps": [
+        "Open the Closing Inventory and inventory-by-DC results and identify the SKU/location before aggregating.",
+        "Compare closing stock with the original terminal safety-stock target and any additional weekly configurable targets.",
+        "Use raw-material closing inventory only for scenarios that include supplier purchasing and raw-stock variables.",
+        "If calculating simple coverage yourself, divide a clearly defined stock quantity by a matching weekly demand rate and label the result as an illustrative business calculation.",
+        "Do not infer an exact weekly inventory curve: native results expose closing stock and inventory summaries, not a complete unrounded weekly stock series."
+      ],
+      "example": "Illustrative business arithmetic: 20,000 cases divided by 5,000 cases of average weekly demand equals 4 weeks of gross coverage. Subtracting a 7,500-case buffer leaves 12,500 cases, or 2.5 weeks above that buffer. These calculations are not an optimized coverage target or a dated stockout forecast.",
+      "interpretation": "Closing inventory is a quantity. The buffer is closing inventory minus the terminal safety target. Holding cost charges modeled stock over time and is different from both inventory quantity and inventory valuation.",
+      "decision": "Investigate the next replenishment timing, demand assumptions and minimum batch/order effects before deciding whether to increase or reduce stock.",
+      "mistakes": [
+        "Comparing inventory in cases with demand in individual units.",
+        "Treating positive safety-stock buffer as proven obsolete stock.",
+        "Presenting simple coverage as a built-in solver constraint.",
+        "Claiming expiry or FEFO compliance from aggregate stock results."
+      ],
+      "related": [
+        {
+          "chapter": "scenarios",
+          "section": "stock-shortage",
+          "label": "Opening inventory shortage"
+        },
+        {
+          "chapter": "faq",
+          "section": "inventory-questions",
+          "label": "Inventory questions"
+        }
+      ]
+    },
+    {
+      "id": "minimum-service",
+      "title": "Hard targets, flexible violations and service slack",
+      "what": "Constraint results show target, actual quantity or rate, violation, classification and penalty where the selected category supports soft targets.",
+      "why": "An optimal plan may intentionally violate a flexible target. That does not mean mandatory physical limits were automatically relaxed.",
+      "when": "After any run containing flexible or preferred constraints, or when a mandatory service target makes the model infeasible.",
+      "steps": [
+        "Open Constraint Violations and review the execution and scenario.",
+        "For each row, check whether its classification is hard, soft/flexible or preference/preferred.",
+        "Read the target's unit. Capacity, stock and material targets use quantity or hours; service targets display percent and percentage-point deficits.",
+        "For service-level targets, inspect slack_quantity separately: the penalty is calculated on excess shortage quantity, not directly on percentage points.",
+        "If a mandatory target is infeasible, return to its business assumption and supporting capacity. The application does not silently convert it to flexible."
+      ],
+      "example": "Illustrative service example: demand is 50 units, minimum fill rate is 98%, so permitted shortage is 1 unit. Actual shortage of 10 units means fill rate of 80%, an 18-percentage-point deficit and 9 excess shortage units. A flexible penalty of 10 per excess unit produces a penalty cost of 90.",
+      "interpretation": "The solver uses penalized nonnegative slack for flexible targets. Preferred targets use one tenth of the supplied penalty. The original conservation equations, physical resource bounds and mandatory configured rows remain hard.",
+      "decision": "Decide whether a measured flexible deviation is commercially tolerable. An administrator must review any proposed override of a mandatory global business rule.",
+      "mistakes": [
+        "Multiplying a service percentage-point deficit by a quantity-based penalty.",
+        "Interpreting a preferred target as a guaranteed commitment.",
+        "Assuming all constraint categories permit flexibility.",
+        "Overriding a mandatory rule just to obtain a green status."
+      ],
+      "related": [
+        {
+          "chapter": "troubleshooting",
+          "section": "infeasible",
+          "label": "Investigate infeasibility"
+        },
+        {
+          "chapter": "scenarios",
+          "section": "service-change",
+          "label": "Service-target changes"
+        }
+      ]
+    },
+    {
+      "id": "screens-and-charts",
+      "title": "Where to find the measured evidence",
+      "what": "The application presents the same modeled evidence in several focused workspaces, each serving a different planning question.",
+      "why": "Choosing the appropriate screen prevents long searches and avoids treating an explanatory narrative as a second independent calculation.",
+      "when": "When moving from an executive question to detailed operational evidence.",
+      "steps": [
+        "Use Executive Overview for readiness, service, physical cost, shared labor, demand-versus-supply, low-service markets, closing inventory, exceptions and recorded activity.",
+        "Use Operational Analytics for weekly quantity tables, cost components and lane evidence; use production/purchasing/inventory views where that scenario supplies their outputs.",
+        "Use Planning Studio's Shared solver results for the active calculation while configuring AI-assisted or manual planning.",
+        "Use Decision Workbench for baseline, sequential intervention results and incremental/cumulative deltas.",
+        "Use Scenario Comparison for like-for-like alternatives and Solver Diagnostics for technical execution status, row/variable counts and trace.",
+        "Use Report Center and explicit report-generation actions for exported narratives or PowerPoint artifacts; verify their source execution and inputs."
+      ],
+      "example": "Example workflow: an overview shows unmet demand; inspect the affected market and lane peak, open the relevant constraint or Decision Workbench, evaluate one intervention and then compare its measured result.",
+      "interpretation": "Charts display only available evidence. A missing chart or Unavailable label is an honest indication of absent modeled data, not a hidden zero. Fallback views can use recorded rounded flows, while native KPI outputs use the original solution values.",
+      "decision": "Keep an evidence chain from the business question through execution, scenario and selected table or chart.",
+      "mistakes": [
+        "Comparing charts from different selected scenarios.",
+        "Using rounded display-flow sums as an exact accounting audit.",
+        "Assuming a recommendation narrative has already been simulated.",
+        "Treating a generated report as approval or publication."
+      ],
+      "related": [
+        {
+          "chapter": "scenarios",
+          "section": "decision-workbench",
+          "label": "Use sequential evidence"
+        },
+        {
+          "chapter": "results",
+          "section": "approval-boundary",
+          "label": "Recommendations and approval"
+        }
+      ]
+    },
+    {
+      "id": "unavailable-kpis",
+      "title": "Unavailable and partially modeled KPIs",
+      "what": "Some common planning measures are deliberately unavailable because the necessary business records or mathematical variables are absent.",
+      "why": "Showing an unsupported measure as zero would suggest performance the application has not calculated.",
+      "when": "When building an executive summary or interpreting an Unavailable card.",
+      "steps": [
+        "Read the KPI availability tooltip and the Objectives and KPIs catalogue.",
+        "Keep quantity fill rate separate from order-level on-time in-full service.",
+        "Label closing inventory as quantity, not monetary inventory value.",
+        "Do not invent waste, expiry, working-capital, contribution-margin, packaging-utilization or batch-traceability results.",
+        "If a business decision requires one of these measures, gather external validated evidence and record the model limitation explicitly."
+      ],
+      "example": "Example: a report can state 'Closing inventory: 8,400 cases; inventory valuation unavailable'. It cannot infer an inventory value by relabeling EUR 420 of carrying cost.",
+      "interpretation": "Unavailable means not calculated, not necessarily poor performance. Partial means that a restricted representation exists and needs its documented scope to be understood.",
+      "decision": "Use the available evidence for the decision it supports and escalate requirements outside that scope.",
+      "mistakes": [
+        "Filling blank KPIs with zero.",
+        "Renaming fill rate to OTIF.",
+        "Claiming that food-safety readiness follows from optimizer success.",
+        "Estimating unsupported financial metrics without explicit external assumptions."
+      ],
+      "related": [
+        {
+          "chapter": "faq",
+          "section": "model-limits",
+          "label": "Model limitations"
+        },
+        {
+          "chapter": "glossary",
+          "section": "m-o",
+          "label": "OTIF and other terms"
+        }
+      ]
+    },
+    {
+      "id": "approval-boundary",
+      "title": "A recommended plan is not an approved operational decision",
+      "what": "Optimization produces a draft or hypothetical plan. Business review, approval and operational execution are separate responsibilities.",
+      "why": "A mathematically feasible plan can still depend on synthetic data, incomplete cost terms or operational constraints that the model does not represent.",
+      "when": "Before sharing a plan as a commitment, approving a demonstration plan or exporting a management recommendation.",
+      "steps": [
+        "Check that inputs and cost rates are valid for the intended business use.",
+        "Review shortages, flexible violations and unsupported capabilities with the relevant owners.",
+        "Record the selected scenario and why it was chosen over alternatives.",
+        "Use the available Plan Approvals workflow where applicable, keeping its prototype role controls and mock publication status visible.",
+        "Confirm operational actions through the organization's authorized systems; the application does not establish a live ERP/MES/WMS integration."
+      ],
+      "example": "Illustrative decision record: 'Recommend scenario B for management review because it improves fill rate by 2 pp at EUR 1,200 additional modeled cost; supplier timing and food-safety checks remain external.'",
+      "interpretation": "DRAFT, APPROVED and PUBLISHED_MOCK are different states. A completed solver execution and a successful report export are neither operational approval nor proof of production-system publication.",
+      "decision": "Make a conditional, evidence-linked business recommendation rather than treating a simulation as an execution instruction.",
+      "mistakes": [
+        "Calling a prototype approval business validation.",
+        "Assuming a mock publish sent instructions to an external system.",
+        "Skipping independent food-safety and feasibility review.",
+        "Sharing an outdated report after editing the scenario."
+      ],
+      "related": [
+        {
+          "chapter": "planning-routines",
+          "section": "handover",
+          "label": "Record decisions and handover"
+        },
+        {
+          "chapter": "scenarios",
+          "section": "compare-scenarios",
+          "label": "Select a defensible alternative"
+        }
+      ]
+    }
+  ]
+}
